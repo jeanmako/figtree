@@ -1,0 +1,23 @@
+import { SidebarProvider } from "@figtree/ui/components/sidebar"
+import { AppSidebar } from "@/components/layout/sidebar/app-sidebar"
+import { DashboardHeader } from "@/components/layout/header"
+
+type Props = { children: React.ReactNode }
+
+const layout = async ({ children }: Props) => {
+  return (
+    <div className="flex min-h-svh w-full flex-col bg-super">
+      <SidebarProvider className="contents">
+        <DashboardHeader />
+        <div className="fixed flex h-full w-full overflow-clip">
+          <AppSidebar />
+          <main className="mt-11 flex min-w-0 flex-auto items-stretch overflow-hidden! rounded-t-[12px] bg-surface ps-60">
+            <div className="flex h-full w-full">{children}</div>
+          </main>
+        </div>
+      </SidebarProvider>
+    </div>
+  )
+}
+
+export default layout
