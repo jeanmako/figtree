@@ -1,0 +1,29 @@
+{
+  "name": "@figtree/shared",
+  "version": "0.1.0",
+  "description": "Shared utilities and types for Figtree",
+  "type": "module",
+  "keywords": [
+    "schema",
+    "types",
+    "zod",
+    "utils"
+  ],
+  "devDependencies": {
+    "@figtree/eslint-config": "workspace:*",
+    "@figtree/typescript-config": "workspace:*",
+    "@types/node": "^25.9.5",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@sindresorhus/slugify": "^3.0.1",
+    "@t3-oss/env-core": "^0.13.11",
+    "decimal.js": "^10.6.0",
+    "libphonenumber-js": "^1.13.12",
+    "zod": "^4.5.4"
+  },
+  "exports": {
+    "./env/client": "./env/client.ts",
+    "./env/server": "./env/server.ts"
+  }
+}
