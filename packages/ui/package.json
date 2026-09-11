@@ -20,26 +20,26 @@
     "zod": "^4.5.4"
   },
   "peerDependencies": {
+    "@tanstack/react-form": "^1.29.1",
     "next-themes": "^0.4.6",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "@tanstack/react-form": "^1.29.1"
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "@figtree/eslint-config": "workspace:*",
+    "@figtree/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "^4.3.3",
+    "@tanstack/react-form": "^1.33.5",
     "@turbo/gen": "^2.10.12",
     "@types/node": "^20.19.43",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
-    "@figtree/eslint-config": "workspace:*",
-    "@figtree/typescript-config": "workspace:*",
     "eslint": "^9.39.5",
-    "tailwindcss": "^4.3.3",
-    "@tanstack/react-form": "^1.29.1",
     "next-themes": "^0.4.6",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "typescript": "^5.9.3"
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2"
   },
   "exports": {
     "./globals.css": "./src/styles/globals.css",
