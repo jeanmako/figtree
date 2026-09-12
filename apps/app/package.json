@@ -8,12 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
-    "check-types": "next typegen && tsc --noEmit",
-    "db:generate": "dotenv -e .env -- pnpm --filter=@figtree/db generate",
-    "db:push": "dotenv -e .env -- pnpm --filter=@figtree/db push",
-    "db:studio": "dotenv -e .env -- pnpm --filter=@figtree/db studio",
-    "db:validate": "dotenv -e .env -- pnpm --filter=@figtree/db validate",
-    "db:seed": "dotenv -e .env -- pnpm --filter=@figtree/db seed"
+    "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@figtree/auth": "workspace:*",
