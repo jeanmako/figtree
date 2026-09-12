@@ -1,4 +1,5 @@
 import { pgTable } from "drizzle-orm/pg-core"
+import { createSelectSchema } from "drizzle-zod"
 import { relations } from "drizzle-orm"
 import {
   timestampColumn,
@@ -8,6 +9,8 @@ import {
   foreignKeyColumn,
 } from "../helpers"
 import * as t from "drizzle-orm/pg-core"
+
+export const userRole = t.pgEnum("user_role", ["user", "client", "admin"])
 
 export const user = pgTable(
   "user",
@@ -19,7 +22,7 @@ export const user = pgTable(
     image: t.text("image"),
     defaultWorkspace: t.text("default_workspace"),
     twoFactorEnabled: t.boolean("two_factor_enabled"),
-    role: t.text("role"),
+    role: userRole().default("user").notNull(),
     locale: t.text().default("en"),
     weekStartsOnMonday: t.boolean("week_starts_on_monday").default(false),
     timezone: t.text(),
@@ -134,3 +137,14 @@ export const accountRelations = relations(account, ({ one }) => ({
     references: [user.id],
   }),
 }))
+
+export const twoFactorRelations = relations(twoFactor, ({ one }) => ({
+  user: one(user, {
+    fields: [twoFactor.userId],
+    references: [user.id],
+  }),
+}))
+
+export const UserSchema = createSelectSchema(user)
+
+export type UserResponse = ReturnType<typeof UserSchema.parse>
