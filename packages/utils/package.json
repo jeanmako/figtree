@@ -1,0 +1,27 @@
+{
+  "name": "@figtree/utils",
+  "version": "0.1.0",
+  "description": "Utility functions package",
+  "type": "module",
+  "dependencies": {
+    "base-x": "^5.0.1",
+    "date-fns": "^4.4.0",
+    "nanoid": "^5.1.16",
+    "zod": "^4.6.2"
+  },
+  "peerDependencies": {
+    "react": "^19.2.5",
+    "next": "16.3.5"
+  },
+  "devDependencies": {
+    "@figtree/eslint-config": "workspace:*",
+    "@figtree/typescript-config": "workspace:*",
+    "@types/node": "^25.9.6",
+    "next": "16.3.5",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    "./functions/*": "./src/functions/*.ts",
+    "./constants/*": "./src/constants/*.ts"
+  }
+}

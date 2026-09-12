@@ -1,7 +1,7 @@
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "@figtree/ui/globals.css"
-import { Providers } from "@/components/theme-provider"
+import { Providers } from "@/components/providers"
 import { cn } from "@figtree/ui/lib/utils"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
