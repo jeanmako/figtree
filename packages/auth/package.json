@@ -1,0 +1,25 @@
+{
+  "name": "@figtree/auth",
+  "version": "0.1.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext .ts,.js,.tsx,.jsx",
+    "lint:fix": "eslint . --ext .ts,.js,.tsx,.jsx --fix"
+  },
+  "dependencies": {
+    "@figtree/db": "workspace:*",
+    "@figtree/shared": "workspace:*",
+    "@node-rs/argon2": "^2.2.1",
+    "better-auth": "^1.7.4"
+  },
+  "devDependencies": {
+    "@figtree/eslint-config": "workspace:^",
+    "@figtree/typescript-config": "workspace:*",
+    "@types/node": "^25.9.6",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    "./*": "./lib/*.ts"
+  }
+}

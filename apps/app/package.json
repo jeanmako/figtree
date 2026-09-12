@@ -16,6 +16,7 @@
     "db:seed": "dotenv -e .env -- pnpm --filter=@figtree/db seed"
   },
   "dependencies": {
+    "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
     "@figtree/ui": "workspace:*",
     "lucide-react": "^1.41.0",
