@@ -18,7 +18,11 @@
   "dependencies": {
     "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
+    "@figtree/lib": "workspace:*",
+    "@figtree/shared": "workspace:*",
     "@figtree/ui": "workspace:*",
+    "@figtree/utils": "workspace:*",
+    "@tanstack/react-query": "^5.102.8",
     "lucide-react": "^1.41.0",
     "next": "16.2.6",
     "next-themes": "^0.4.6",
