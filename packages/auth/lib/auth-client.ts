@@ -1,10 +1,11 @@
 import { createAuthClient } from "better-auth/react"
 import { twoFactorClient } from "better-auth/plugins"
-import { emailOTPClient } from "better-auth/client/plugins"
+import { emailOTPClient, adminClient } from "better-auth/client/plugins"
 
 const authClient = createAuthClient({
   baseURL: "http://localhost:4000",
   plugins: [
+    adminClient(),
     emailOTPClient(),
     twoFactorClient({
       onTwoFactorRedirect({ twoFactorMethods }) {

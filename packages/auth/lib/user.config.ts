@@ -2,9 +2,9 @@ export const userConfig = {
   user: {
     additionalFields: {
       role: {
-        type: ["internal", "client", "admin"],
+        type: ["user", "client", "admin"],
         required: false,
-        defaultValue: "internal",
+        defaultValue: "user",
         input: false,
       },
     },

@@ -7,7 +7,7 @@ import {
   TOTP_EXPIRY_IN,
   PASSWORD_RESET_TOKEN_EXPIRY,
 } from "./constants"
-import { twoFactor, emailOTP } from "better-auth/plugins"
+import { twoFactor, emailOTP, admin } from "better-auth/plugins"
 import { createAuthMiddleware } from "better-auth/api"
 import { serverEnv } from "@figtree/shared/env/server"
 import { nextCookies } from "better-auth/next-js"
@@ -51,6 +51,9 @@ const authOptions = {
       secure: IS_PROD,
       sameSite: "lax",
     },
+    database: {
+      generateId: false,
+    },
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
@@ -61,6 +64,7 @@ const authOptions = {
     },
   },
   plugins: [
+    admin(),
     twoFactor({
       issuer: "Figtree",
       totpOptions: {
