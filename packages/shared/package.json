@@ -25,6 +25,7 @@
   "exports": {
     "./env/client": "./env/client.ts",
     "./env/server": "./env/server.ts",
-    "./schemas/auth": "./schemas/auth/index.ts"
+    "./schemas/auth": "./schemas/auth/index.ts",
+    "./constants/domain": "./constants/domain.ts"
   }
 }

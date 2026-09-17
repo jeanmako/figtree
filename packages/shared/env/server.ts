@@ -1,10 +1,9 @@
 import { createEnv } from "@t3-oss/env-core"
 import { z } from "zod"
-import { shared } from "./shared"
 
 export const serverEnv = createEnv({
   server: {
-    ...shared,
+    NODE_ENV: z.enum(["development", "test", "production"]),
     PORT: z.coerce.number().default(4000),
     CLIENT_ORIGIN: z.string().default("http://localhost:3000"),
     DATABASE_URL: z.url(),
