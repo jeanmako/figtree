@@ -4,6 +4,7 @@ import { z } from "zod"
 export const clientEnv = createEnv({
   clientPrefix: "NEXT_PUBLIC_",
   client: {
+    NEXT_PUBLIC_APP_DOMAIN: z.string().nonempty(),
     NEXT_PUBLIC_APP_URL: z.string().nonempty(),
     NEXT_PUBLIC_SERVER_URL: z.string().nonempty(),
     NEXT_PUBLIC_BETTER_AUTH_SERVER_URL: z.url(),
@@ -14,6 +15,7 @@ export const clientEnv = createEnv({
       .nonoptional(),
   },
   runtimeEnv: {
+    NEXT_PUBLIC_APP_DOMAIN: process.env.NEXT_PUBLIC_APP_DOMAIN,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL,
     NEXT_PUBLIC_BETTER_AUTH_SERVER_URL:

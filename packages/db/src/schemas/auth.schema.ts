@@ -20,7 +20,7 @@ export const user = pgTable(
     email: t.varchar("email", { length: 255 }).notNull().unique(),
     emailVerified: t.boolean("email_verified").notNull(),
     image: t.text("image"),
-    defaultWorkspace: t.text("default_workspace"),
+    defaultWorkspaceSlug: t.text("default_workspace_slug"),
     twoFactorEnabled: t.boolean("two_factor_enabled"),
     role: userRole().default("user").notNull(),
     locale: t.text().default("en"),
@@ -42,7 +42,7 @@ export const user = pgTable(
   },
   (table) => [
     t.index("user_email_idx").on(table.email),
-    t.index("user_defaultWorkspace_idx").on(table.defaultWorkspace),
+    t.index("user_defaultWorkspace_idx").on(table.defaultWorkspaceSlug),
     t.index("user_banned_idx").on(table.banned),
   ]
 )

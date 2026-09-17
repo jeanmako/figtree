@@ -1,3 +1,5 @@
+import type { BetterAuthOptions } from "better-auth"
+
 export const userConfig = {
   user: {
     additionalFields: {
@@ -7,6 +9,12 @@ export const userConfig = {
         defaultValue: "user",
         input: false,
       },
+
+      defaultWorkspaceSlug: {
+        type: "string",
+        required: false,
+        input: false,
+      },
     },
   },
-}
+} satisfies BetterAuthOptions
