@@ -4,7 +4,6 @@ import { AppMiddleware } from "./lib/middleware/app"
 import { parse } from "./lib/middleware/utils/parse-request"
 
 export const config = {
-  runtime: "nodejs",
   matcher: [
     /*
      * Match all paths except:

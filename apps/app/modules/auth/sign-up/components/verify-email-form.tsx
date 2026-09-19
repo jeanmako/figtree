@@ -72,12 +72,16 @@ export const VerifyEmailForm = (): ReactElement => {
         }}
         className="space-y-6"
       >
-        <form.AppField name="otp">{(field) => <field.OTP />}</form.AppField>
+        <form.AppField name="otp">
+          {(field) => (
+            <field.OTP className="*:data-[slot=otp-field-input]:aspect-square *:data-[slot=otp-field-input]:h-auto *:data-[slot=otp-field-input]:w-full" />
+          )}
+        </form.AppField>
         <Button
           type="submit"
           variant="secondary"
           className="w-full"
-          size="lg"
+          size="2xl"
           form={formId}
         >
           Continue

@@ -1,16 +1,16 @@
-"use client";
+"use client"
 
-import { type ReactElement } from "react";
-import { useAppForm } from "@figtree/ui/hooks/form-hook";
-import { Button } from "@figtree/ui/components/button";
-import { signUpSchema, SignUpPayload } from "@figtree/shared/schemas/auth";
-import { useSignupAndSendVerificationOtpMutation } from "@/modules/auth/sign-up/hooks/signup-and-verification-otp-send-mutation";
-import { Spinner } from "@figtree/ui/components/spinner";
+import { type ReactElement } from "react"
+import { useAppForm } from "@figtree/ui/hooks/form-hook"
+import { Button } from "@figtree/ui/components/button"
+import { signUpSchema, SignUpPayload } from "@figtree/shared/schemas/auth"
+import { useSignupAndSendVerificationOtpMutation } from "@/modules/auth/sign-up/hooks/signup-and-verification-otp-send-mutation"
+import { Spinner } from "@figtree/ui/components/spinner"
 
 export const SignUpEmailForm = (): ReactElement => {
   const { mutateAsync: signupAndSendVerificationOtp, isPending: loading } =
-    useSignupAndSendVerificationOtpMutation();
-  const formId = "email-signup-form";
+    useSignupAndSendVerificationOtpMutation()
+  const formId = "email-signup-form"
 
   const form = useAppForm({
     defaultValues: {
@@ -22,35 +22,47 @@ export const SignUpEmailForm = (): ReactElement => {
       onSubmit: signUpSchema,
     },
     onSubmit: async ({ value: payload }) => {
-      await signupAndSendVerificationOtp(payload);
+      await signupAndSendVerificationOtp(payload)
     },
-  });
+  })
 
   return (
     <form
       id={formId}
       onSubmit={(e) => {
-        e.preventDefault();
-        form.handleSubmit();
+        e.preventDefault()
+        form.handleSubmit()
       }}
-      className="space-y-4"
+      className="mb-4 space-y-4"
     >
-      <div className="flex flex-col items-start gap-y-2.5">
+      <div className="flex flex-col items-start gap-y-3">
         <form.AppField name="name">
           {(field) => (
-            <field.Input disabled={loading} placeholder="Enter your name..." />
+            <field.Input
+              size="lg"
+              disabled={loading}
+              label="Name"
+              placeholder="Enter your name..."
+            />
           )}
         </form.AppField>
         <form.AppField name="email">
           {(field) => (
-            <field.Input disabled={loading} placeholder="Enter your email..." />
+            <field.Input
+              size="lg"
+              disabled={loading}
+              label="Email"
+              placeholder="Enter your email..."
+            />
           )}
         </form.AppField>
         <form.AppField name="password">
           {(field) => (
             <field.Password
+              size="lg"
               withChecker
               disabled={loading}
+              label="Password"
               placeholder="Enter your password..."
             />
           )}
@@ -60,7 +72,7 @@ export const SignUpEmailForm = (): ReactElement => {
         type="submit"
         variant="secondary"
         className="w-full"
-        size="lg"
+        size="2xl"
         disabled={loading}
         form={formId}
       >
@@ -68,5 +80,5 @@ export const SignUpEmailForm = (): ReactElement => {
         {loading && <Spinner />}
       </Button>
     </form>
-  );
-};
+  )
+}

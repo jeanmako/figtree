@@ -1,31 +1,31 @@
-"use client";
+"use client"
 
-import { ComponentProps } from "react";
-import { ActionButton } from "@figtree/ui/components/action-button";
+import { ComponentProps } from "react"
+import { ActionButton } from "@figtree/ui/components/action-button"
 
 export function AuthActionButton({
   action,
   successMessage,
   ...props
 }: Omit<ComponentProps<typeof ActionButton>, "action"> & {
-  action: () => Promise<{ error: null | { message?: string } }>;
-  successMessage?: string;
+  action: () => Promise<{ error: null | { message?: string } }>
+  successMessage?: string
 }) {
   return (
     <ActionButton
       variant="secondary"
-      size="lg"
-      className="w-full relative"
+      size="2xl"
+      className="relative w-full"
       {...props}
       action={async () => {
-        const res = await action();
+        const res = await action()
 
         if (res.error) {
-          return { error: true, message: res.error.message || "Action failed" };
+          return { error: true, message: res.error.message || "Action failed" }
         } else {
-          return { error: false, message: successMessage };
+          return { error: false, message: successMessage }
         }
       }}
     />
-  );
+  )
 }

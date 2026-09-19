@@ -1,13 +1,13 @@
-import { cn } from "@figtree/ui/lib/utils";
-import { Text } from "../text";
+import { cn } from "@figtree/ui/lib/utils"
+import { Text } from "../text"
 
 type Props = {
-  title?: string;
-  description?: React.ReactNode;
-  className?: string;
-  variant?: "sm" | "lg";
-  addOn?: React.ReactNode;
-};
+  title?: string
+  description?: React.ReactNode
+  className?: string
+  variant?: "sm" | "lg"
+  addOn?: React.ReactNode
+}
 
 function Heading({
   title,
@@ -22,12 +22,12 @@ function Heading({
       <div
         data-slot="heading"
         className={cn(
-          "flex flex-row items-center justify-between gap-4 flex-initial w-full",
+          "flex w-full flex-initial flex-row items-center justify-between gap-4",
           withGap && "mb-6",
-          className,
+          className
         )}
       >
-        <div data-slot="heading-header" className="grow flex flex-col gap-0.5">
+        <div data-slot="heading-header" className="flex grow flex-col gap-0.5">
           <div
             data-slot="heading-title"
             className="flex flex-row items-center gap-1"
@@ -35,9 +35,7 @@ function Heading({
             <Text
               as="h3"
               variant={variant == "sm" ? "bodyLg" : "headingXl"}
-              className={cn(
-                variant == "sm" ? "leading-5.75" : "tracking-snug text-balance",
-              )}
+              className={cn(variant == "sm" ? "leading-5.75" : "text-balance")}
             >
               {title}
             </Text>
@@ -51,10 +49,8 @@ function Heading({
                 variant={variant == "sm" ? "bodyMd" : "bodyLg"}
                 alignment={"start"}
                 tone={"quiet"}
-                fontWeight={variant == "sm" ? "regular" : "medium"}
-                className={cn(
-                  variant == "sm" ? "leading-5.5" : "tracking-snug",
-                )}
+                fontWeight={variant == "sm" ? "regular" : "semibold"}
+                className={cn(variant == "sm" && "leading-5.5")}
               >
                 {description}
               </Text>
@@ -65,7 +61,7 @@ function Heading({
         {addOn && <div data-slot="heading-add-on">{addOn}</div>}
       </div>
     </div>
-  );
+  )
 }
 
-export { Heading };
+export { Heading }

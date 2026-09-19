@@ -1,61 +1,83 @@
-"use client";
+"use client"
 
-import { truncate } from "@figtree/utils/functions/truncate";
+import { truncate } from "@figtree/utils/functions/truncate"
 import {
   SignUpProvider,
   useSignUpContext,
-} from "@/modules/auth/sign-up/components/sign-up-context";
-import Link from "next/link";
-import { SignUpEmailForm } from "@/modules/auth/sign-up/components/signup-email-form";
-import { Heading } from "@figtree/ui/components/shared/heading";
-import { HrSeparator } from "@figtree/ui/components/hr-separator";
-import { SignUpOAuth } from "@/modules/auth/sign-up/components/signup-oauth";
-import { VerifyEmailForm } from "./components/verify-email-form";
+} from "@/modules/auth/sign-up/components/sign-up-context"
+import Link from "next/link"
+import { SignUpEmailForm } from "@/modules/auth/sign-up/components/signup-email-form"
+import { Heading } from "@figtree/ui/components/shared/heading"
+import { HrSeparator } from "@figtree/ui/components/hr-separator"
+import { SignUpOAuth } from "@/modules/auth/sign-up/components/signup-oauth"
+import { VerifyEmailForm } from "./components/verify-email-form"
+import { Card, CardContent } from "@figtree/ui/components/card"
+import { Icons } from "@figtree/ui/components/icons"
+import { Text } from "@figtree/ui/components/text"
 
 export function SignUpPageClient() {
   return (
     <SignUpProvider initialValues={{ email: "", name: "", password: "" }}>
       <SignUpFlow />
     </SignUpProvider>
-  );
+  )
 }
 
-type SignUpProps = {
-  methods?: ("email" | "google" | "github")[];
-};
-
-function SignUp({ methods = ["email", "google", "github"] }: SignUpProps) {
+const ExistingAccount = () => {
   return (
-    <div className="flex w-full flex-col">
+    <p className="text-center text-tiny font-semimedium text-quiet">
+      Already have a Figtree account?&nbsp;
+      <Link
+        href="/login"
+        className="inline-flex items-center text-primary hover:underline"
+      >
+        Log in
+        <Icons.arrowRight className="ml-0.5 size-4.75" />
+      </Link>
+    </p>
+  )
+}
+
+function ProviderSelect() {
+  return (
+    <>
       <Heading
         variant="lg"
         withGap={true}
-        title="Sign up to manage your work and understand your business."
-        description="By continuing, you agree to our Privacy policy."
-        className="mx-auto *:data-[slot=heading-header]:items-center **:data-[slot=heading-title]:text-center w-full max-w-md md:max-w-xl"
+        title="Create a Figtree account"
+        description="Try Figtree for free. No credit card required."
+        className="w-full"
+      />
+      <div className="flex flex-col items-start gap-y-2">
+        <SignUpOAuth methods={["google", "github", "email"]} />
+      </div>
+      <HrSeparator />
+      <ExistingAccount />
+    </>
+  )
+}
+
+function SignUp() {
+  return (
+    <>
+      <Heading
+        variant="lg"
+        withGap={true}
+        title="Create a Figtree account"
+        description="Try Figtree for free. No credit card required."
+        className="w-full"
       />
       <div className="mx-auto flex w-full max-w-sm flex-col">
-        <div className="mx-auto w-[80%]">
-          <div className="flex flex-col gap-y-2">
-            <SignUpOAuth methods={methods} />
-          </div>
-          <HrSeparator />
-          <SignUpEmailForm />
-          <p className="mt-3 text-center text-sm font-medium text-quiet">
-            Already have an account?&nbsp;
-            <Link href="/login" className="text-primary hover:underline">
-              Sign in
-            </Link>
-          </p>
-        </div>
+        <SignUpEmailForm />
+        <ExistingAccount />
       </div>
-    </div>
-  );
+    </>
+  )
 }
 
 function Verify() {
-  const { formValues } = useSignUpContext();
-  const { email } = formValues;
+  const { formValues } = useSignUpContext()
+  const { email } = formValues
 
   return (
     <>
@@ -63,9 +85,15 @@ function Verify() {
         <Heading
           variant="lg"
           withGap={true}
-          title="Verify your email address to get started"
+          title="Check your email inbox"
           description={
-            <p className="text-center text-base font-medium tracking-snug text-quiet">
+            <Text
+              as="p"
+              variant={"bodyLg"}
+              alignment={"start"}
+              tone={"quiet"}
+              fontWeight={"semibold"}
+            >
               Enter the 6-digit code we sent to{" "}
               <strong
                 className="font-semibold text-accent-foreground"
@@ -73,23 +101,42 @@ function Verify() {
               >
                 {truncate(email, 30)}
               </strong>
-            </p>
+            </Text>
           }
-          className="mx-auto mb-6 w-full max-w-md md:max-w-lg *:data-[slot=heading-header]:items-center **:data-[slot=heading-title]:text-center"
+          className="w-full"
         />
-        <div className="mx-auto mt-4 flex w-full max-w-sm flex-col">
-          <div className="mx-auto flex w-[90%] justify-center">
-            <VerifyEmailForm />
-          </div>
-        </div>
+        <VerifyEmailForm />
       </div>
     </>
-  );
+  )
 }
 
 const SignUpFlow = () => {
-  const { step } = useSignUpContext();
+  const { step } = useSignUpContext()
 
-  if (step === "signup") return <SignUp />;
-  if (step === "verify") return <Verify />;
-};
+  return (
+    <Card className="min-h-155 w-full max-w-5xl border-0">
+      <CardContent className="grid p-0 md:grid-cols-2">
+        <div className="flex w-full flex-col items-start justify-between p-6 md:p-8">
+          <Icons.logoWithText className="h-6 w-auto" />
+          <div className="mx-auto my-4 flex w-full max-w-sm flex-col">
+            <div className="mx-auto flex w-[95%] flex-col justify-center">
+              {step === "provider" && <ProviderSelect />}
+              {step === "signup" && <SignUp />}
+              {step === "verify" && <Verify />}
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-semimedium">
+              By proceeding, you agree to the Terms of Service and Privacy
+              Policy
+            </p>
+          </div>
+        </div>
+        <div className="py-1.5 pr-1.5">
+          <div className="h-full w-full rounded-lg bg-blue-700"></div>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
