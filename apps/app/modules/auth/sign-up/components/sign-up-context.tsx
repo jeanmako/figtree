@@ -11,8 +11,8 @@ import React, {
 } from "react"
 
 interface SignUpContextType {
-  step: "signup" | "verify"
-  setStep: (step: "signup" | "verify") => void
+  step: "signup" | "verify" | "provider"
+  setStep: (step: "signup" | "verify" | "provider") => void
   formValues: SignUpPayload
   setFormValues: (
     values: SignUpPayload | ((prev: SignUpPayload) => SignUpPayload)
@@ -25,7 +25,7 @@ const SignUpContext = createContext<SignUpContextType | undefined>(undefined)
 export const SignUpProvider: React.FC<
   PropsWithChildren<{ lockEmail?: boolean; initialValues: SignUpPayload }>
 > = ({ lockEmail, children, initialValues }) => {
-  const [step, setStep] = useState<"signup" | "verify">("signup")
+  const [step, setStep] = useState<"signup" | "verify" | "provider">("verify")
   const [formValues, setFormValues] = useState<SignUpPayload>(initialValues)
 
   const value = useMemo(
