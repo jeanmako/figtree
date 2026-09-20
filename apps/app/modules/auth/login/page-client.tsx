@@ -1,54 +1,97 @@
-"use client";
+"use client"
 
-import { LoginEmailForm } from "@/modules/auth/login/components/login-email-form";
-import { Heading } from "@figtree/ui/components/shared/heading";
-import { HrSeparator } from "@figtree/ui/components/hr-separator";
-import Link from "next/link";
-
-import { LoginOAuth } from "@/modules/auth/login/components/login-oauth";
-import { AuthMethods, authMethods } from "@figtree/auth/types";
-import { useLoginContext } from "./components/login-context";
+import { LoginEmailForm } from "@/modules/auth/login/components/forms/login-email-form"
+import { Heading } from "@figtree/ui/components/shared/heading"
+import { HrSeparator } from "@figtree/ui/components/hr-separator"
+import Link from "next/link"
+import { LoginOAuth } from "@/modules/auth/login/components/login-oauth"
+import { AuthMethods, authMethods } from "@figtree/auth/types"
+import { Card, CardContent } from "@figtree/ui/components/card"
+import { Text } from "@figtree/ui/components/text"
+import { Icons } from "@figtree/ui/components/icons"
+import { useAppForm } from "@figtree/ui/hooks/form-hook"
+import { loginFormOpts } from "./components/forms/shared-form"
+import { signIn } from "@figtree/auth/auth-client"
+import { toastManager } from "@figtree/ui/components/toast"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useLoginContext } from "./components/login-context"
 
 export function LoginPageClient({
   methods = [...authMethods],
-  next,
 }: Readonly<{
-  methods?: AuthMethods[];
-  next?: string;
+  methods?: AuthMethods[]
 }>) {
-  const { formValues } = useLoginContext();
+  const { clickedMethod } = useLoginContext()
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const callbackUrl = searchParams?.get("callbackUrl")
+  const form = useAppForm({
+    ...loginFormOpts,
+    onSubmit: async ({ value: payload }) => {
+      await signIn.email(
+        {
+          email: payload.email,
+          password: payload.password as string,
+          callbackURL: callbackUrl || "/onboarding/workspace",
+        },
+        {
+          onError: (error) => {
+            if (error.error.code === "EMAIL_NOT_VERIFIED") {
+              toastManager.add({
+                title: "Email not verified",
+                description: "Please verify your email before signing in.",
+                type: "error",
+              })
+            }
+
+            toastManager.add({
+              title: error.error.message || "Failed to sign in",
+            })
+          },
+
+          onSuccess: () => {
+            router.push("/onboarding")
+          },
+        }
+      )
+    },
+  })
+
+  const pending = form.state.isSubmitting
   return (
-    <div className="flex w-full flex-col">
-      <Heading
-        variant="lg"
-        withGap={true}
-        title="Sign in to Figtree"
-        description="Welcome back! Please sign in to continue"
-        className="mx-auto w-full max-w-md md:max-w-xl *:data-[slot=heading-header]:items-center **:data-[slot=heading-title]:text-center"
-      />
-      <div className="mx-auto flex w-full max-w-sm flex-col">
-        <div className="mx-auto w-[80%]">
-          <div className="flex flex-col gap-y-2">
-            <LoginOAuth methods={methods} />
-          </div>
-          <HrSeparator />
-          <LoginEmailForm />
-          <div className="mt-6 flex flex-col items-center gap-y-2">
-            <Link
-              href={`/forgot-password?email=${encodeURIComponent(formValues.email)}`}
-              className="text-sm font-medium text-quiet hover:underline"
-            >
-              Forgot Password?
-            </Link>
-            <p className="text-center text-sm font-medium text-quiet">
-              Don&apos;t have an account?&nbsp;
-              <Link href="/signup" className="text-primary hover:underline">
-                Sign up
+    <Card className="w-full max-w-100 border-0">
+      <CardContent>
+        <div className="flex w-full flex-col">
+          <Heading
+            variant="lg"
+            withGap={true}
+            title="Log in"
+            description="Continue to Figtree"
+            className="w-full"
+          />
+          <div className="flex w-full flex-col">
+            <LoginEmailForm
+              form={form}
+              pending={pending}
+              disabled={clickedMethod && clickedMethod !== "email"}
+            />
+            <HrSeparator />
+            <div className="mb-4 grid w-full grid-cols-2 gap-x-2">
+              <LoginOAuth methods={methods} disabled={pending} />
+            </div>
+            <Text as="p" variant="headingSm" tone="quiet" fontWeight="medium">
+              New to Figtree?{" "}
+              <Link
+                href="/signup"
+                className="inline-flex items-center text-link transition-colors duration-300 hover:text-link-hover"
+              >
+                Get started
+                <Icons.arrowRight className="ml-0.5 size-4" />
               </Link>
-            </p>
+            </Text>
           </div>
         </div>
-      </div>
-    </div>
-  );
+      </CardContent>
+    </Card>
+  )
 }

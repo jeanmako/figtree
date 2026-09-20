@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef } from "react"
+import React, { ReactNode, useEffect, useRef } from "react"
 
 import { useFieldContext } from "@figtree/ui/hooks/form-hook"
 
@@ -14,7 +14,7 @@ import { cn } from "@figtree/ui/lib/utils"
 
 export type FormControlProps = {
   label?: string
-  description?: string
+  description?: string | React.ReactElement
   id?: string
   size?: "default" | "sm" | "lg" | number
   disabled?: boolean

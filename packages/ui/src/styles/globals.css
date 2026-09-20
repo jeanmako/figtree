@@ -30,12 +30,15 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-chill: var(--destructive-chill);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --color-border: var(--border);
   --color-border-subtler: var(--border-subtler);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-disabled: var(--disabled);
   --color-quiet: var(--quiet);
+  --color-quiet-inverse: var(--quiet-inverse);
   --color-quieter: var(--quieter);
   --color-quietest: var(--quietest);
   --color-subtle: var(--subtle);
@@ -121,11 +124,14 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --destructive-chill: oklch(0.6565 0.2349 13.34 / 8%);
+  --link: oklch(0.5043 0.1992 259.39);
+  --link-hover: oklch(0.4018 0.1543 258.81);
   --border: oklch(0.8836 0 0);
   --border-subtler: oklch(0.9767 0 0);
   --input: oklch(0.8945 0 0);
   --ring: oklch(0.2891 0 0);
   --quiet: oklch(0.4829 0.0026 282.54);
+  --quiet-inverse: oklch(0.88 0.006 205.9);
   --quieter: oklch(0.6534 0 0);
   --quietest: oklch(0.9702 0 0);
   --subtle: oklch(0.252 0 0);
@@ -244,5 +250,9 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  a {
+    @apply text-link transition-colors duration-300 hover:text-link-hover;
   }
 }

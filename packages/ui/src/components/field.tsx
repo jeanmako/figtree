@@ -6,7 +6,7 @@ import { cn } from "@figtree/ui/lib/utils"
 import { cva, VariantProps } from "class-variance-authority"
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-1.5 data-[invalid=true]:text-destructive",
+  "group/field flex w-full gap-1 data-[invalid=true]:text-destructive",
   {
     variants: {
       orientation: {

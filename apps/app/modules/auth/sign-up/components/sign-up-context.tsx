@@ -25,7 +25,7 @@ const SignUpContext = createContext<SignUpContextType | undefined>(undefined)
 export const SignUpProvider: React.FC<
   PropsWithChildren<{ lockEmail?: boolean; initialValues: SignUpPayload }>
 > = ({ lockEmail, children, initialValues }) => {
-  const [step, setStep] = useState<"signup" | "verify" | "provider">("verify")
+  const [step, setStep] = useState<"signup" | "verify" | "provider">("provider")
   const [formValues, setFormValues] = useState<SignUpPayload>(initialValues)
 
   const value = useMemo(

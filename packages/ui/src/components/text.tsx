@@ -1,7 +1,7 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@figtree/ui/lib/utils";
+import { cn } from "@figtree/ui/lib/utils"
 
 export const textVariants = cva("", {
   variants: {
@@ -12,8 +12,8 @@ export const textVariants = cva("", {
       headingLg: "text-xl leading-6 font-semibold",
       headingXl:
         "text-xl leading-6 font-semibold md:text-2xl md:leading-8 md:font-bold",
-      heading2xl: "text-2xl leading-8 md:text-3xl md:leading-9 font-bold",
-      heading3xl: "text-3xl leading-9 md:text-4xl md:leading-12 font-bold",
+      heading2xl: "text-2xl leading-8 font-bold md:text-3xl md:leading-9",
+      heading3xl: "text-3xl leading-9 font-bold md:text-4xl md:leading-12",
 
       bodyXs: "text-[11px] leading-3 font-normal",
       bodySm: "text-xs leading-4 font-normal",
@@ -34,9 +34,11 @@ export const textVariants = cva("", {
       default: "text-foreground",
       inverse: "text-foreground-inverse",
       quiet: "text-quiet",
+      "quiet-on-dark": "text-quiet-inverse",
       destructive: "text-destructive",
       success: "text-success",
       warning: "text-warning",
+      link: "text-link",
     },
 
     alignment: {
@@ -87,18 +89,18 @@ export const textVariants = cva("", {
     textDecorationLine: "none",
     block: false,
   },
-});
+})
 
 type TextOwnProps = VariantProps<typeof textVariants> & {
-  className?: string;
-  children?: React.ReactNode;
-};
+  className?: string
+  children?: React.ReactNode
+}
 
 type PolymorphicProps<E extends React.ElementType> = TextOwnProps & {
-  as?: E;
-} & Omit<React.ComponentPropsWithoutRef<E>, keyof TextOwnProps | "as">;
+  as?: E
+} & Omit<React.ComponentPropsWithoutRef<E>, keyof TextOwnProps | "as">
 
-const DEFAULT_ELEMENT = "span";
+const DEFAULT_ELEMENT = "span"
 
 export function Text<E extends React.ElementType = typeof DEFAULT_ELEMENT>({
   as,
@@ -114,7 +116,7 @@ export function Text<E extends React.ElementType = typeof DEFAULT_ELEMENT>({
   className,
   ...props
 }: PolymorphicProps<E>) {
-  const Component = as ?? DEFAULT_ELEMENT;
+  const Component = as ?? DEFAULT_ELEMENT
 
   return (
     <Component
@@ -131,9 +133,9 @@ export function Text<E extends React.ElementType = typeof DEFAULT_ELEMENT>({
           visuallyHidden,
           block: Boolean(alignment || truncate),
         }),
-        className,
+        className
       )}
       {...props}
     />
-  );
+  )
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = constructMetadata({
 const LoginPage = () => {
   return (
     <LoginProvider initialValues={{ email: "", password: "" }}>
-      <div className="flex w-full flex-1 flex-col justify-center">
+      <div className="flex w-full flex-1 flex-col items-center justify-center">
         <LoginPageClient />
       </div>
     </LoginProvider>
