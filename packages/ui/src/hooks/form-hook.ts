@@ -16,6 +16,7 @@ import {
   FormTimezoneSelector,
   FormMultiSelect,
   FormSwitch,
+  SubscribeButton,
 } from "@figtree/ui/components/shared/form"
 
 const { fieldContext, formContext, useFieldContext, useFormContext } =
@@ -38,7 +39,9 @@ const { useAppForm, withForm } = createFormHook({
     CurrencySelector: FormCurrencySelector,
     TimezoneSelector: FormTimezoneSelector,
   },
-  formComponents: {},
+  formComponents: {
+    SubscribeButton,
+  },
   fieldContext,
   formContext,
 })

@@ -27,12 +27,9 @@ const ExistingAccount = () => {
   return (
     <p className="text-center text-tiny font-semimedium text-quiet">
       Already have a Figtree account?&nbsp;
-      <Link
-        href="/login"
-        className="inline-flex items-center text-primary hover:underline"
-      >
+      <Link href="/login" className="inline-flex items-center">
         Log in
-        <Icons.arrowRight className="ml-0.5 size-4.75" />
+        <Icons.arrowRight className="ml-0.5 size-4" />
       </Link>
     </p>
   )
@@ -115,10 +112,9 @@ const SignUpFlow = () => {
   const { step } = useSignUpContext()
 
   return (
-    <Card className="min-h-155 w-full max-w-5xl border-0">
+    <Card className="min-h-140 w-full max-w-4xl border-0">
       <CardContent className="grid p-0 md:grid-cols-2">
-        <div className="flex w-full flex-col items-start justify-between p-6 md:p-8">
-          <Icons.logoWithText className="h-6 w-auto" />
+        <div className="flex w-full flex-col items-center justify-center p-6 md:p-8">
           <div className="mx-auto my-4 flex w-full max-w-sm flex-col">
             <div className="mx-auto flex w-[95%] flex-col justify-center">
               {step === "provider" && <ProviderSelect />}
@@ -126,12 +122,12 @@ const SignUpFlow = () => {
               {step === "verify" && <Verify />}
             </div>
           </div>
-          <div>
+          {/* <div>
             <p className="text-xs font-semimedium">
               By proceeding, you agree to the Terms of Service and Privacy
               Policy
             </p>
-          </div>
+          </div> */}
         </div>
         <div className="py-1.5 pr-1.5">
           <div className="h-full w-full rounded-lg bg-blue-700"></div>

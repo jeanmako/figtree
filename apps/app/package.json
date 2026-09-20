@@ -17,6 +17,7 @@
     "@figtree/shared": "workspace:*",
     "@figtree/ui": "workspace:*",
     "@figtree/utils": "workspace:*",
+    "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "^5.102.8",
     "better-auth": "^1.7.4",
     "lucide-react": "^1.41.0",
