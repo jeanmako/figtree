@@ -32,11 +32,16 @@ const generate = customAlphabet(
 export const IdPrefixes = {
   // Auth & Identity
   user: "usr_",
-  workspace: "ws_", // For Better Auth Organization
+  organization: "org_",
+  workspace: "ws_",
+  businessEntity: "be_",
   session: "ses_",
   account: "acc_",
   twoFactor: "2fa_",
   verification: "ver_",
+  member: "mem_",
+  invitation: "invi_",
+  organizationRole: "orgrole_",
 
   // Core Domain
   business: "biz_",
@@ -44,6 +49,7 @@ export const IdPrefixes = {
   engagement: "eng_",
   milestone: "ms_",
   requirement: "req_",
+  policy: "pol_",
 
   // Financials
   invoice: "inv_",
@@ -73,9 +79,6 @@ export function idColumn(prefix: Prefix) {
     .$defaultFn(() => createId(prefix))
 }
 
-export function foreignKeyColumn(
-  columnName: string,
-  length: number = ID_LENGTH
-) {
+export function foreignKeyColumn(columnName: string, length: number = 255) {
   return t.varchar(columnName, { length })
 }
