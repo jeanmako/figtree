@@ -8,6 +8,7 @@ import {
 } from "../../../helpers"
 import * as t from "drizzle-orm/pg-core"
 import { member, organization } from "./organization"
+import { createSelectSchema } from "drizzle-zod"
 
 type addressType = {
   address1?: string
@@ -81,10 +82,9 @@ export const workspaceServiceType = pgTable(
   "workspace_service_type",
   {
     workspaceId: foreignKeyColumn("workspace_id")
-      .primaryKey()
       .notNull()
       .references(() => workspace.id, { onDelete: "cascade" }),
-    serviceType: t.text("service_type").primaryKey().notNull(),
+    serviceType: t.text("service_type").notNull(),
     primary: t.boolean("primary").default(false).notNull(),
   },
   (table) => [
@@ -96,6 +96,7 @@ export const workspaceServiceType = pgTable(
     t
       .unique("workspace_primary_unique_idx")
       .on(table.workspaceId, table.primary),
+    t.primaryKey({ columns: [table.workspaceId, table.serviceType] }),
   ]
 )
 
@@ -150,3 +151,20 @@ export const workspacePolicy = pgTable(
     t.index("workspace_policies_type_idx").on(table.type),
   ]
 )
+
+export const WorkspaceSchema = createSelectSchema(workspace)
+export const WorkspaceServiceTypeSchema =
+  createSelectSchema(workspaceServiceType)
+export const BusinessEntitySchema = createSelectSchema(businessEntity)
+export const WorkspacePolicySchema = createSelectSchema(workspacePolicy)
+
+export type WorkspaceResponse = ReturnType<typeof WorkspaceSchema.parse>
+export type WorkspaceServiceTypeResponse = ReturnType<
+  typeof WorkspaceServiceTypeSchema.parse
+>
+export type BusinessEntityResponse = ReturnType<
+  typeof BusinessEntitySchema.parse
+>
+export type WorkspacePolicyResponse = ReturnType<
+  typeof WorkspacePolicySchema.parse
+>

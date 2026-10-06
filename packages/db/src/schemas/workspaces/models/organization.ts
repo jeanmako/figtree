@@ -7,6 +7,7 @@ import {
 } from "../../../helpers"
 import { user } from "../../auth.schema"
 import * as t from "drizzle-orm/pg-core"
+import { createSelectSchema } from "drizzle-zod"
 
 export const organization = pgTable("organization", {
   id: idColumn(IdPrefixes.organization).notNull(),
@@ -38,6 +39,7 @@ export const invitation = pgTable("invitation", {
   role: t.text("role"),
   status: t.text("status").default("pending").notNull(),
   expiresAt: timestampColumn("expires_at").notNull(),
+  createdAt: timestampColumn("created_at").defaultNow().notNull(),
   inviterId: foreignKeyColumn("inviter_id")
     .notNull()
     .references(() => user.id, { onDelete: "cascade" }),
@@ -55,3 +57,15 @@ export const organizationRole = pgTable("organization_role", {
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
 })
+
+export const OrganizationSchema = createSelectSchema(organization)
+export const MemberSchema = createSelectSchema(member)
+export const InvitationSchema = createSelectSchema(invitation)
+export const OrganizationRoleSchema = createSelectSchema(organizationRole)
+
+export type OrganizationResponse = ReturnType<typeof OrganizationSchema.parse>
+export type MemberResponse = ReturnType<typeof MemberSchema.parse>
+export type InvitationResponse = ReturnType<typeof InvitationSchema.parse>
+export type OrganizationRoleResponse = ReturnType<
+  typeof OrganizationRoleSchema.parse
+>

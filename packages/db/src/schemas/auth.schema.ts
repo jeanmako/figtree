@@ -59,6 +59,7 @@ export const session = pgTable(
     ipAddress: t.text("ip_address"),
     userAgent: t.text("user_agent"),
     impersonatedBy: t.text("impersonated_by"),
+    activeOrganizationId: t.text("active_organization_id"),
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
       .$onUpdate(() => /* @__PURE__ */ new Date())
