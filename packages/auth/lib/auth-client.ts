@@ -1,10 +1,15 @@
 import { createAuthClient } from "better-auth/react"
 import { twoFactorClient } from "better-auth/plugins"
-import { emailOTPClient, adminClient } from "better-auth/client/plugins"
+import {
+  emailOTPClient,
+  adminClient,
+  organizationClient,
+} from "better-auth/client/plugins"
 
 const authClient = createAuthClient({
   baseURL: "http://localhost:4000",
   plugins: [
+    organizationClient(),
     adminClient(),
     emailOTPClient(),
     twoFactorClient({
