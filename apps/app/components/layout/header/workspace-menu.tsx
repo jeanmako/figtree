@@ -1,5 +1,6 @@
 "use client"
 
+import React from "react"
 import { Button } from "@figtree/ui/components/button"
 import { Icons } from "@figtree/ui/components/icons"
 import { cn } from "@figtree/ui/lib/utils"
@@ -8,82 +9,108 @@ import {
   MenuItem,
   MenuPopup,
   MenuTrigger,
-  MenuSeparator,
   MenuGroup,
+  MenuSeparator,
 } from "@figtree/ui/components/menu"
+import { signOut } from "@figtree/auth/auth-client"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { Text } from "@figtree/ui/components/text"
+
+type Props = {
+  group: {
+    items: {
+      name: string
+      href?: string
+      action?: () => void
+    }[]
+  }[]
+}
 
 export const WorkspaceMenu = () => {
+  const router = useRouter()
+  const slug = "figtree" // Replace with actual slug logic
+  const name = "Figtree" // Replace with actual workspace name logic
+
+  const links: Props = {
+    group: [
+      {
+        items: [
+          {
+            name: "Settings",
+            href: `/${slug}/settings`,
+          },
+          {
+            name: "Invite and manage members",
+            href: `/${slug}/settings/members`,
+          },
+        ],
+      },
+      {
+        items: [
+          {
+            name: "Switch workspace",
+            href: `/${slug}/settings`,
+          },
+          {
+            name: "Log out",
+            action: async () =>
+              await signOut({
+                fetchOptions: {
+                  onSuccess: () => {
+                    router.push("/login") // redirect to login page
+                  },
+                },
+              }),
+          },
+        ],
+      },
+    ],
+  }
+
   return (
     <Menu>
-      <div className="relative me-2 flex h-full items-center">
-        <MenuTrigger
-          render={
-            <Button
-              variant="inverse"
-              size="xl"
-              className={cn("w-fit max-w-52 min-w-9 justify-start px-0 py-0")}
-            />
-          }
-        >
-          <div className="flex h-full w-full items-center p-1 pe-2">
-            <Icons.logo className="size-6" />
-            <div className="ml-1 inline-flex h-full flex-1 items-center overflow-hidden">
-              <span className="truncate text-sm leading-6 font-semimedium text-foreground-inverse">
-                Figtree
-              </span>
-            </div>
-          </div>
-        </MenuTrigger>
-        <MenuPopup className="w-68">
-          {/* <MenuGroup>
-          {workspaces?.map((workspace) => (
-            <MenuItem
-              className="justify-between"
-              key={workspace.slug}
-              render={<Link href={`/${workspace.slug}`} />}
-            >
-              {workspace.name}
-              {workspace.slug === slug && (
-                <Icons.checkFill className="size-3.75" />
-              )}
-            </MenuItem>
-          ))}
-        </MenuGroup> */}
-          <MenuGroup>
-            <MenuItem render={<Link href="/onboarding/workspace" />}>
-              <Icons.plus />
-              New workspace
-            </MenuItem>
-          </MenuGroup>
-          <MenuSeparator />
-          <MenuGroup>
-            <MenuItem>
-              <Icons.user />
-              Account settings
-            </MenuItem>
-            <MenuItem render={<Link href={`/settings`} />}>
-              <Icons.settings />
-              Workspace settings
-            </MenuItem>
-          </MenuGroup>
-          <MenuSeparator />
-          <MenuItem
-          // onClick={async () =>
-          //   await signOut({
-          //     fetchOptions: {
-          //       onSuccess: () => {
-          //         router.push("/login")
-          //       },
-          //     },
-          //   })
-          // }
-          >
-            <Icons.logout />
-            Sign out
-          </MenuItem>
-        </MenuPopup>
-      </div>
+      <MenuTrigger
+        render={
+          <Button
+            variant="inverse"
+            size="xl"
+            className={cn("w-fit max-w-52 min-w-9 justify-start px-0 py-0")}
+          />
+        }
+      >
+        <Icons.logo className="size-5 rounded-md" />
+        <div className="inline-flex flex-1 items-center overflow-hidden">
+          <Text truncate variant="headingMd" className="mr-1">
+            {name}
+          </Text>
+          <Icons.chevronSelector className="size-3.5 shrink-0 text-duper" />
+        </div>
+      </MenuTrigger>
+      <MenuPopup className="min-w-57!">
+        {links.group.map((group, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && <MenuSeparator />}
+
+            <MenuGroup>
+              {group.items.map((item, i) => (
+                <MenuItem
+                  key={i}
+                  render={
+                    item.href ? (
+                      <Link href={item.href} />
+                    ) : (
+                      <span onClick={item.action} />
+                    )
+                  }
+                >
+                  {item.name}
+                </MenuItem>
+              ))}
+            </MenuGroup>
+          </React.Fragment>
+        ))}
+      </MenuPopup>
     </Menu>
   )
 }

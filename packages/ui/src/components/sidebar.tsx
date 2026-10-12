@@ -26,7 +26,7 @@ import { mergeProps, useRender } from "@base-ui/react"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-const SIDEBAR_WIDTH = "15rem"
+const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
@@ -201,9 +201,9 @@ function Sidebar({
     return (
       <div
         data-slot="sidebar"
+        data-side={side}
         className={cn(
-          "flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground",
-
+          "flex h-full w-(--sidebar-width) flex-col border-border bg-sidebar text-sidebar-foreground",
           className
         )}
         {...props}
@@ -387,7 +387,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-header"
       data-sidebar="header"
       className={cn(
-        "relative flex flex-col gap-2 px-3 group-data-[state=collapsed]:items-center",
+        "relative flex flex-col gap-2 border-b group-data-[state=collapsed]:items-center",
         className
       )}
       {...props}
@@ -458,7 +458,7 @@ function SidebarGroupLabel({
     props: mergeProps<"div">(
       {
         className: cn(
-          "mb-1.5 flex shrink-0 items-center px-3 text-xs leading-4 font-medium tracking-snug text-quiet outline-hidden transition-[margin,opacity] duration-300 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+          "mb-1.5 flex shrink-0 items-center px-2 text-xs leading-4 font-medium tracking-snug text-quiet outline-hidden transition-[margin,opacity] duration-300 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
           "group-data-[state=collapsed]:-mt-7 group-data-[state=collapsed]:opacity-0",
           className
         ),

@@ -23,7 +23,7 @@ export const LoginOAuth = ({
   const appUrl = clientEnv.NEXT_PUBLIC_APP_URL
   const { setClickedMethod } = useLoginContext()
   const [lastUsed, setLastUsed] = useLastLogin()
-  const callbackURL = next && next.length > 0 ? `${appUrl}${next}` : ""
+  const callbackURL = next && next.length > 0 ? `${appUrl}${next}` : appUrl
 
   return (
     <>
