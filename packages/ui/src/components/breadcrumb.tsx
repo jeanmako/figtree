@@ -5,6 +5,9 @@ import type * as React from "react"
 
 import { cn } from "@figtree/ui/lib/utils"
 import { Icons } from "@figtree/ui/components/icons"
+import { Text } from "./text"
+import { buttonVariants } from "./button"
+import { TooltipContent } from "./tooltip"
 
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
@@ -37,9 +40,15 @@ function BreadcrumbLink({
   className,
   render,
   ...props
-}: useRender.ComponentProps<"a">) {
+}: useRender.ComponentProps<"a"> & {
+  tooltip?: string | React.ComponentProps<typeof TooltipContent>
+}) {
   const defaultProps = {
-    className: cn("transition-colors hover:text-foreground", className),
+    className: cn(
+      buttonVariants({ size: "sm", variant: "ghost" }),
+      "-mx-1 my-1.25 rounded-md px-1 py-0 text-tiny text-foreground",
+      className
+    ),
     "data-slot": "breadcrumb-link",
   }
 
@@ -52,11 +61,15 @@ function BreadcrumbLink({
 
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    // biome-ignore lint(a11y/useFocusableInteractive): known
-    <span
+    <Text
+      as="span"
+      variant="headingSm"
+      fontWeight="medium"
+      truncate
+      alignment="start"
       aria-current="page"
       aria-disabled="true"
-      className={cn("font-normal text-foreground", className)}
+      className={className}
       data-slot="breadcrumb-page"
       role="link"
       {...props}

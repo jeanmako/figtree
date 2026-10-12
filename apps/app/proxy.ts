@@ -1,7 +1,6 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextRequest } from "next/server"
 
 import { AppMiddleware } from "./lib/middleware/app"
-import { parse } from "./lib/middleware/utils/parse-request"
 
 export const config = {
   matcher: [
@@ -16,20 +15,5 @@ export const config = {
 }
 
 export default async function proxy(req: NextRequest) {
-  const { surface } = parse(req)
-
-  if (surface === "app") {
-    return AppMiddleware(req)
-  }
-
-  if (surface === "public") {
-    return NextResponse.next()
-  }
-
-  if (surface === "api") {
-    // API middleware will go here.
-    return NextResponse.next()
-  }
-
-  return NextResponse.next()
+  return AppMiddleware(req)
 }

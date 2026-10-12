@@ -35,15 +35,15 @@ export function ActivityControl() {
     <div className="flex w-full flex-col gap-4">
       <Button
         onClick={() => setOpen(true)}
-        variant="inverse"
+        variant="secondary"
         size="xl"
-        className="w-full justify-start bg-subtle px-0 py-0 shadow-box [:hover,[data-pressed]]:bg-subtle/60"
+        className="w-full justify-start bg-quietest px-0 py-0 shadow-box"
       >
         <div className="me-auto flex items-center overflow-hidden p-2">
           <span className="mr-1">
-            <Icons.kButton className="size-4 shrink-0 opacity-80 **:data-[slot=bg]:fill-super **:data-[slot=letter-k]:text-secondary" />
+            <Icons.kButton className="size-4 shrink-0 text-quiet opacity-80 **:data-[slot=bg]:fill-super **:data-[slot=letter-k]:text-input" />
           </span>
-          <Text variant="bodyMd" className="text-input" truncate>
+          <Text variant="bodyMd" truncate>
             Quick actions
           </Text>
         </div>

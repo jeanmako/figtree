@@ -46,7 +46,7 @@ const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 data-pressed:bg-secondary/80",
         inverse:
-          "text-input [:hover,:active,[data-pressed]]:bg-subtle [:hover,:active,[data-pressed]]:shadow-box",
+          "text-input [:hover,:active,[data-pressed]]:bg-subtlest [:hover,:active,[data-pressed]]:text-foreground [:hover,:active,[data-pressed]]:shadow-box",
       },
     },
   }

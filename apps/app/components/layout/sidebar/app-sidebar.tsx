@@ -35,7 +35,7 @@ export function AppSidebar(): React.ReactElement {
   return (
     <Sidebar
       collapsible="none"
-      className="fixed inset-y-0 top-11 h-[calc(100%-2.75rem)] rounded-ss-[12px] group-data-[side=left]:border-r-0"
+      className="fixed inset-y-0 top-11 h-[calc(100%-2.75rem)] border-r"
     >
       {isSettings && (
         <SidebarHeader>
