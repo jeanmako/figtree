@@ -16,6 +16,7 @@ import { signOut } from "@figtree/auth/auth-client"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Text } from "@figtree/ui/components/text"
+import { useSidebar } from "@figtree/ui/components/sidebar"
 
 type Props = {
   group: {
@@ -29,9 +30,9 @@ type Props = {
 
 export const WorkspaceMenu = () => {
   const router = useRouter()
+  const { state } = useSidebar()
   const slug = "figtree" // Replace with actual slug logic
   const name = "Figtree" // Replace with actual workspace name logic
-
   const links: Props = {
     group: [
       {
@@ -73,9 +74,11 @@ export const WorkspaceMenu = () => {
       <MenuTrigger
         render={
           <Button
-            variant="inverse"
-            size="xl"
-            className={cn("w-fit max-w-52 min-w-9 justify-start px-0 py-0")}
+            variant="ghost"
+            className={cn(
+              "justify-start rounded-lg px-1.5 py-0 [:hover,[data-pressed]]:bg-sidebar-accent-hover",
+              state === "collapsed" && "h-9.75"
+            )}
           />
         }
       >

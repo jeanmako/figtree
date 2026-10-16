@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@figtree/ui/lib/utils"
 
 const badgeVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center gap-1 rounded-sm border border-transparent font-medium whitespace-nowrap transition-all duration-300 outline-none disabled:pointer-events-none disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-3.5 sm:[&_svg:not([class*='size-'])]:size-3 [button,a&]:cursor-pointer [button,a&]:pointer-coarse:after:absolute [button,a&]:pointer-coarse:after:size-full [button,a&]:pointer-coarse:after:min-h-11 [button,a&]:pointer-coarse:after:min-w-11",
+  "relative inline-flex shrink-0 items-center justify-center gap-1 rounded-md border border-transparent font-medium whitespace-nowrap transition-all duration-300 outline-none disabled:pointer-events-none disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-3.5 sm:[&_svg:not([class*='size-'])]:size-3 [button,a&]:cursor-pointer [button,a&]:pointer-coarse:after:absolute [button,a&]:pointer-coarse:after:size-full [button,a&]:pointer-coarse:after:min-h-11 [button,a&]:pointer-coarse:after:min-w-11",
   {
     defaultVariants: {
       size: "default",
@@ -13,13 +13,11 @@ const badgeVariants = cva(
     },
     variants: {
       size: {
-        default: "h-6 min-w-6 px-1 text-sm",
-        lg: "h-6.5 min-w-6.5 px-1.5 text-base",
-        sm: "h-5 min-w-5 rounded-sm px-1 text-xs",
+        default: "h-5 min-w-5 px-2 text-xs leading-4",
+        lg: "h-7 min-w-6.5 px-1.5 text-tiny",
       },
       variant: {
-        default:
-          "bg-primary text-primary-foreground [button,a&]:hover:bg-primary/90",
+        default: "bg-secondary text-quiet [button,a&]:hover:bg-secondary/90",
         destructive:
           "bg-destructive text-white [button,a&]:hover:bg-destructive/90",
         error:
@@ -27,7 +25,7 @@ const badgeVariants = cva(
         info: "bg-info/8 text-info-foreground dark:bg-info/16",
         outline:
           "border-border bg-transparent hover:bg-secondary [button,a&]:hover:bg-accent/50 dark:[button,a&]:hover:bg-input/48",
-        ghost: "bg-tranparent hover:bg-secondary",
+        ghost: "bg-transparent hover:bg-secondary",
         secondary:
           "bg-subtlest text-foreground [button,a&]:hover:bg-subtlest/90",
         success: "bg-success text-success-foreground dark:bg-success",

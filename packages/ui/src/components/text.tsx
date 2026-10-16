@@ -20,6 +20,7 @@ export const textVariants = cva("", {
       bodyMd: "text-tiny leading-5 font-normal",
       bodyLg: "text-sm leading-5 font-medium",
       bodyXl: "text-base/5.75 font-semibold",
+      body2xl: "text-lg leading-6 font-semibold tracking-tight",
     },
 
     fontWeight: {

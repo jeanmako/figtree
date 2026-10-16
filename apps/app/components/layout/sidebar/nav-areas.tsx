@@ -1,102 +1,113 @@
 import { Icons } from "@figtree/ui/components/icons"
+import type { NavigationSectionProps } from "@figtree/ui/components/shared/navigation"
 
 export type NavAreaKey = "main" | "settings"
-
-export type NavItem = {
-  name: string
-  href: string
-  icon?: React.ReactNode
-  badge?: number | string
-  exact?: boolean
-  isActive?: (pathname: string, href: string) => boolean
-}
-
-export type NavGroup = {
-  name?: string
-  items: NavItem[]
-}
 
 export type NavArea = {
   title: string
   backHref?: string
-  content: NavGroup[]
+  /** Sections for the scrolling part of the sidebar. */
+  sections: NavigationSectionProps[]
+  /** Section pinned to the bottom of the sidebar. */
+  footer: NavigationSectionProps
 }
 
 export type NavAreaData = {
   slug: string
-  pathname: string
   inboxCount?: number
 }
 
 export type NavAreas = Record<NavAreaKey, (data: NavAreaData) => NavArea>
 
+/** Shown at the bottom of every area. */
+const workspaceFooter = (slug: string): NavigationSectionProps => ({
+  items: [
+    {
+      label: "Settings",
+      url: `/${slug}/settings`,
+      icon: Icons.settings,
+    },
+    {
+      label: "Invite your team",
+      url: `/${slug}/members`,
+      icon: Icons.users,
+    },
+  ],
+})
+
 export const NAV_AREAS: NavAreas = {
   main: ({ slug }) => ({
     title: "Figtree",
-    content: [
+    footer: workspaceFooter(slug),
+    sections: [
       {
         items: [
           {
-            name: "Home",
-            href: `/`,
-            icon: <Icons.home />,
-            exact: true,
+            label: "Home",
+            url: `/`,
+            icon: Icons.home,
+            exactMatch: true,
+            subNavigationItems: [
+              { label: "Collections", url: "/products/collections" },
+              { label: "Brands", url: "/products/brands" },
+              { label: "Inventory", url: "/products/inventory" },
+            ],
           },
           // {
-          //   name: "Inbox",
-          //   href: `/${slug}/inbox`,
-          //   icon: <Icons.inbox />,
+          //   label: "Inbox",
+          //   url: `/${slug}/inbox`,
+          //   icon: Icons.inbox,
           //   badge: inboxCount,
           // },
           {
-            name: "Priorities",
-            href: `/${slug}/priorities`,
-            icon: <Icons.cursor />,
+            label: "Priorities",
+            url: `/${slug}/priorities`,
+            icon: Icons.cursor,
           },
           {
-            name: "Projects",
-            href: `/${slug}/projects`,
-            icon: <Icons.box />,
+            label: "Projects",
+            url: `/${slug}/projects`,
+            icon: Icons.box,
           },
           {
-            name: "Proposals",
-            href: `/${slug}/proposals`,
-            icon: <Icons.blog />,
+            label: "Proposals",
+            url: `/${slug}/proposals`,
+            icon: Icons.blog,
           },
           {
-            name: "Contracts",
-            href: `/${slug}/contracts`,
-            icon: <Icons.contract />,
+            label: "Contracts",
+            url: `/${slug}/contracts`,
+            icon: Icons.contract,
           },
           {
-            name: "Contacts",
-            href: `/${slug}/clients`,
-            icon: <Icons.users />,
+            label: "Contacts",
+            url: `/${slug}/clients`,
+            icon: Icons.users,
           },
           {
-            name: "Companies",
-            href: `/${slug}/companies`,
-            icon: <Icons.building />,
+            label: "Companies",
+            url: `/${slug}/companies`,
+            icon: Icons.building,
           },
           {
-            name: "Pipeline",
-            href: `/${slug}/pipeline`,
-            icon: <Icons.kanban />,
+            label: "Pipeline",
+            url: `/${slug}/pipeline`,
+            icon: Icons.kanban,
           },
           {
-            name: "Services",
-            href: `/${slug}/services`,
-            icon: <Icons.briefcase />,
+            label: "Services",
+            url: `/${slug}/services`,
+            icon: Icons.briefcase,
           },
           {
-            name: "Invoices",
-            href: `/${slug}/invoices`,
-            icon: <Icons.invoice />,
+            label: "Invoices",
+            url: `/${slug}/invoices`,
+            icon: Icons.invoice,
           },
           {
-            name: "Analytics",
-            href: `/${slug}/analytics`,
-            icon: <Icons.chart />,
+            label: "Analytics",
+            url: `/${slug}/analytics`,
+            icon: Icons.chart,
           },
         ],
       },
@@ -106,65 +117,66 @@ export const NAV_AREAS: NavAreas = {
   settings: ({ slug }) => ({
     title: "Back to app",
     backHref: `/${slug}`,
-    content: [
+    footer: workspaceFooter(slug),
+    sections: [
       {
-        name: "Workspace",
+        title: "Workspace",
         items: [
           {
-            name: "General",
-            href: `/${slug}/settings`,
-            icon: <Icons.layout />,
-            exact: true,
+            label: "General",
+            url: `/${slug}/settings`,
+            icon: Icons.layout,
+            exactMatch: true,
           },
           {
-            name: "Billing",
-            href: `/${slug}/settings/billing`,
-            icon: <Icons.receiptDollar />,
+            label: "Billing",
+            url: `/${slug}/settings/billing`,
+            icon: Icons.receiptDollar,
           },
           {
-            name: "Services",
-            href: `/${slug}/settings/services`,
-            icon: <Icons.briefcase />,
+            label: "Services",
+            url: `/${slug}/settings/services`,
+            icon: Icons.briefcase,
           },
           {
-            name: "Scope engine",
-            href: `/${slug}/settings/scope`,
-            icon: <Icons.boundary />,
+            label: "Scope engine",
+            url: `/${slug}/settings/scope`,
+            icon: Icons.boundary,
           },
           {
-            name: "Members",
-            href: `/${slug}/settings/members`,
-            icon: <Icons.users />,
+            label: "Members",
+            url: `/${slug}/settings/members`,
+            icon: Icons.users,
           },
           {
-            name: "Notifications",
-            href: `/${slug}/settings/notifications`,
-            icon: <Icons.bell />,
+            label: "Notifications",
+            url: `/${slug}/settings/notifications`,
+            icon: Icons.bell,
           },
           {
-            name: "Applications",
-            href: `/${slug}/settings/apps`,
-            icon: <Icons.apps />,
+            label: "Applications",
+            url: `/${slug}/settings/apps`,
+            icon: Icons.apps,
           },
           {
-            name: "Security",
-            href: `/${slug}/settings/security`,
-            icon: <Icons.key />,
+            label: "Security",
+            url: `/${slug}/settings/security`,
+            icon: Icons.key,
           },
         ],
       },
       {
-        name: "Portal",
+        title: "Portal",
         items: [
           {
-            name: "Branding",
-            href: `/${slug}/settings/branding`,
-            icon: <Icons.colors />,
+            label: "Branding",
+            url: `/${slug}/settings/branding`,
+            icon: Icons.colors,
           },
           {
-            name: "Domains",
-            href: `/${slug}/settings/domains`,
-            icon: <Icons.domains />,
+            label: "Domains",
+            url: `/${slug}/settings/domains`,
+            icon: Icons.domains,
           },
         ],
       },

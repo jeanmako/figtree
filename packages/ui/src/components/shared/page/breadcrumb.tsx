@@ -1,46 +1,52 @@
-import React from "react";
+import React from "react"
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
-  BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@figtree/ui/components/breadcrumb";
+} from "@figtree/ui/components/breadcrumb"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@figtree/ui/components/tooltip";
+} from "@figtree/ui/components/tooltip"
+import { cn } from "@figtree/ui/lib/utils"
 
-export type PageBreadcrumbProps = {
+export type PageBreadcrumbProps = React.ComponentProps<typeof Breadcrumb> & {
   backLink?: {
-    label?: string;
-    accessibilityLabel?: string;
-    render?: React.ReactElement;
-    tooltip?: string | React.ComponentProps<typeof TooltipContent>;
-  }[];
-  title: string;
-};
+    label?: string
+    accessibilityLabel?: string
+    render?: React.ReactElement
+    tooltip?: string | React.ComponentProps<typeof TooltipContent>
+  }[]
+}
 
-export const PageBreadcrumb = ({ backLink, title }: PageBreadcrumbProps) => {
+export const PageBreadcrumb = ({
+  backLink,
+  className,
+  ...props
+}: PageBreadcrumbProps) => {
+  if (!backLink?.length) return null
+
   return (
     <TooltipProvider>
-      <Breadcrumb className="ps-2.5 pe-1">
+      <Breadcrumb className={cn(className)} {...props}>
         <BreadcrumbList>
-          {backLink?.map((link, index) => {
-            // 1. Scope protection: Derive tooltip props without mutating the original object
+          {backLink.map((link, index) => {
+            // Derive tooltip props without mutating the original object
             const tooltipProps =
               typeof link.tooltip === "string"
                 ? { children: link.tooltip }
-                : link.tooltip || {};
+                : link.tooltip || {}
 
-            // 2. Unique key resolution: Prefer label, fallback to index
-            const key = link.label ?? `breadcrumb-link-${index}`;
+            // Prefer label, fall back to index
+            const key = link.label ?? `breadcrumb-link-${index}`
 
             return (
-              // 3. The key MUST be on the Fragment, as it is the top-level element returned by map
+              // The key must be on the Fragment: it is the top-level element
+              // returned by map
               <React.Fragment key={key}>
                 <BreadcrumbItem>
                   <Tooltip>
@@ -54,23 +60,21 @@ export const PageBreadcrumb = ({ backLink, title }: PageBreadcrumbProps) => {
                         </BreadcrumbLink>
                       }
                     />
-                    <TooltipContent
-                      side="bottom"
-                      align="center"
-                      {...tooltipProps}
-                    />
+                    {link.tooltip && (
+                      <TooltipContent
+                        side="bottom"
+                        align="center"
+                        {...tooltipProps}
+                      />
+                    )}
                   </Tooltip>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator />
+                <BreadcrumbSeparator className="my-auto" />
               </React.Fragment>
-            );
+            )
           })}
-
-          <BreadcrumbItem>
-            <BreadcrumbPage>{title}</BreadcrumbPage>
-          </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
     </TooltipProvider>
-  );
-};
+  )
+}
