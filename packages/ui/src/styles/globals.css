@@ -23,6 +23,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
   --color-muted-lighter: var(--muted-lighter);
   --color-accent: var(--accent);
   --color-accent-active: var(--accent-active);
@@ -97,92 +99,92 @@
 }
 
 :root {
+  --link: oklch(0.5043 0.1992 259.39);
+  --link-hover: oklch(0.4018 0.1543 258.81);
   --background: oklch(1 0 0);
-  --background-inverse: oklch(0.3092 0 0);
+  --background-inverse: oklch(0.2241 0 0);
   --alternative: oklch(1 0 0);
-  --surface: oklch(0.9718 0.0041 301.42);
-  --alternative-foreground: oklch(0.9674 0.0013 286.38);
-  --foreground: oklch(0.3092 0 0);
+  --surface: oklch(0.9824 0.0013 286.38);
+  --alternative-foreground: oklch(0.9655 0 0);
+  --foreground: oklch(0.2241 0 0);
   --foreground-inverse: oklch(1 0 0);
-  --super: oklch(1 0 0);
+  --super: oklch(0.3105 0.0026 282.4);
   --super-foreground: oklch(1 0 0);
-  --primary: oklch(0.2891 0 0);
+  --primary: oklch(0.252 0 0);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.9502 0 0);
-  --secondary-foreground: oklch(0.3211 0 0);
-  --accent: oklch(1 0 0 / 12.2%);
+  --secondary: oklch(0.9702 0 0);
+  --secondary-foreground: oklch(0.2241 0 0);
+  --tertiary: oklch(0.9642 0 0);
+  --tertiary-foreground: oklch(0.3087 0.0033 282.3);
+  --accent: oklch(0.9554 0.0013 286.37);
   --accent-active: oklch(0.9557 0 0);
-  --accent-foreground: oklch(0.3092 0 0);
+  --accent-foreground: oklch(0.2241 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --destructive-chill: oklch(0.6565 0.2349 13.34 / 8%);
-  --link: oklch(0.5043 0.1992 259.39);
-  --link-hover: oklch(0.4018 0.1543 258.81);
-  --border: oklch(0.949 0 0);
-  --border-subtler: oklch(0.9767 0 0);
-  --input: oklch(0.7674 0 0);
-  --ring: oklch(0.2891 0 0);
+  --border: oklch(0.9676 0 0);
+  --border-subtler: oklch(0.9158 0 0);
+  --input: oklch(0.8945 0 0);
+  --ring: oklch(0.9519 0.0029 264.54);
   --quiet: oklch(0.4829 0.0026 282.54);
-  --quiet-inverse: oklch(0.88 0.006 205.9);
-  --quieter: oklch(0.6534 0 0);
+  --quieter: oklch(0.683 0 0);
   --quietest: oklch(0.9702 0 0);
-  --subtle: oklch(0.9502 0 0);
-  --subtler: oklch(0 0 0 / 5.1%);
-  --subtlest: oklch(0.9612 0 0);
-  --duper: oklch(0.4091 0 0);
-  --thumb: oklch(0.9189 0 0);
-  --platinum: oklch(0.9761 0 0);
-  --info: var(--color-blue-500);
-  --info-foreground: var(--color-blue-700);
+  --subtle: oklch(0.252 0 0);
+  --subtler: oklch(0.4829 0.0026 282.54);
+  --subtlest: oklch(0.9764 0 0);
+  --duper: oklch(0.469 0.0033 282.47);
+  --thumb: oklch(0.9431 0 0);
+  --platinum: oklch(0.9851 0 0);
+  --pointer: oklch(0.7071 0.0026 282.62);
+  --info: oklch(0.93 0.0359 245.62);
+  --info-foreground: oklch(0.3331 0.0777 241.04);
   --success: oklch(0.9297 0.1154 150.02);
-  --success-foreground: oklch(0.3938 0.1056 150.22);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-700);
+  --success-foreground: oklch(0.3697 0.0673 178.59);
+  --warning: oklch(0.8993 0.0792 72.08);
+  --warning-foreground: oklch(0.3998 0.0825 81.18);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
-  --sidebar: oklch(0.9718 0.0041 301.42);
+  --sidebar: oklch(0.9524 0.0013 286.37);
   --sidebar-foreground: oklch(0.1579 0 0);
   --sidebar-primary: oklch(0.947 0 0);
   --sidebar-primary-foreground: oklch(0.1579 0 0);
-  --sidebar-accent: oklch(0.9401 0 0);
+  --sidebar-accent: oklch(0.9099 0.0013 282.73);
   --sidebar-accent-hover: oklch(0.928 0.0013 282.73);
   --sidebar-accent-foreground: oklch(0.3092 0 0);
   --sidebar-border: oklch(0.8724 0.0091 258.34);
   --sidebar-ring: oklch(0.708 0 0);
-  --sh-border-b: oklch(0.949 0 0) 0px 1px 0px;
+  --shadow-bottom: rgba(0, 0, 0, 0.04) 0px 1px 0px;
   --button-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -1px 1.2px 0.35px rgba(18, 18, 18, 1),
     0 2px 4px -1px rgba(13, 13, 13, 0.5), 0 0 0 1px rgba(51, 51, 51, 1);
-
-  --outline-shadow:
-    0rem -0.0625rem 0rem 0rem #b5b5b5 inset,
-    0rem 0rem 0rem 0.0625rem #0000001a inset,
-    0rem 0.03125rem 0rem 0.09375rem #fff inset;
+  --shadow-100:
+    0 0 0 1px oklch(0 0 0 / 2.9%), 0px 3px 6px -2px oklch(0 0 0 / 2%),
+    0px 1px 1px oklch(0 0 0 / 4%);
+  --shadow-popup-overlay:
+    0 6px 18px oklch(0 0 0 / 2%), 0 3px 9px oklch(0 0 0 / 4%),
+    0 1px 1px oklch(0 0 0 / 4%);
+  --shadow-sub-popup-overlay:
+    0 9px 48px oklch(0 0 0 / 8%), 0 6px 24px oklch(0 0 0 / 10%),
+    0 1px 1px oklch(0 0 0 / 4%);
   --modal-inner-shadow: rgb(238, 239, 241) 0px 0px 0px 1px;
   --square-shadow:
     oklch(0 0 0 / 8%) 0px 0px 0px 1px inset,
-    oklch(0 0 0 / 15%) 0px -2px 0px 0px inset;
-  --box-shadow:
-    inset 0 1px 0 oklch(0 0 0 / 6.2%),
-    /* top */ inset 0 -1px 0 oklch(0 0 0 / 2.9%),
-    /* bottom */ inset 1px 0 0 oklch(0 0 0 / 6.2%),
-    /* left */ inset -1px 0 0 oklch(0 0 0 / 2.9%); /* right */
-  --box-shadow-3xl:
-    rgba(255, 255, 255, 0) 0px 0px 0px 1px inset,
-    rgba(28, 40, 64, 0.12) 0px 8px 28px -6px,
-    rgba(28, 40, 64, 0.16) 0px 18px 88px -4px;
-  --box-shadow-combo:
-    rgb(37, 37, 40) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.16) 0px 0px 0px 1px,
-    rgba(0, 0, 0, 0.48) 0px 4px 8px -4px, rgba(0, 0, 0, 0.64) 0px 4px 12px -2px;
-  --box-shadow-primary:
-    0 1px 1px rgba(91, 41, 255, 0.8), 0 0 0 1px #6e5bff,
-    inset 0 4px 12px rgba(155, 142, 255, 0.3),
-    inset 0 1px 0 rgba(155, 142, 255, 0.6);
+    oklch(0 0 0 / 15%) 0px -1px 0px 0px inset;
+  --shadow-btn-overlay:
+    0 0 0 1px oklch(0 0 0 / 10.4%), 0px 3px 6px -2px oklch(0 0 0 / 2%),
+    0px 1px 1px oklch(0 0 0 / 4%);
+  --shadow-toggle-overlay:
+    0 0 0 1px oklch(0 0 0 / 3%), 0px 3px 6px -2px oklch(0 0 0 / 2%),
+    0px 1px 1px oklch(0 0 0 / 4%);
+  --shadow-toggle-hover-overlay:
+    0 0 0 1px oklch(0 0 0 / 15%), 0px 3px 6px -2px oklch(0 0 0 / 2%),
+    0px 1px 1px oklch(0 0 0 / 4%);
+  --shadow-subtle: 0 0 0 1px oklch(0 0 0 / 10%), 0 0 0 0 transparent;
 }
 
 .dark {
@@ -253,9 +255,5 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-
-  a {
-    @apply text-link transition-colors duration-300 hover:text-link-hover;
   }
 }

@@ -27,7 +27,10 @@ const ExistingAccount = () => {
   return (
     <p className="text-center text-tiny font-semimedium text-quiet">
       Already have a Figtree account?&nbsp;
-      <Link href="/login" className="inline-flex items-center">
+      <Link
+        href="/login"
+        className="inline-flex items-center text-link transition-colors duration-300 hover:text-link-hover"
+      >
         Log in
         <Icons.arrowRight className="ml-0.5 size-4" />
       </Link>

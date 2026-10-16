@@ -45,8 +45,8 @@ function BreadcrumbLink({
 }) {
   const defaultProps = {
     className: cn(
-      buttonVariants({ size: "sm", variant: "ghost" }),
-      "-mx-1 my-1.25 rounded-md px-1 py-0 text-tiny text-foreground",
+      buttonVariants({ size: "default", variant: "ghost" }),
+      "rounded-md px-1 py-0 text-tiny text-foreground",
       className
     ),
     "data-slot": "breadcrumb-link",

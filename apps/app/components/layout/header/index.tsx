@@ -1,6 +1,6 @@
 import { Icons } from "@figtree/ui/components/icons"
 import React from "react"
-import { WorkspaceMenu } from "./workspace-menu"
+import { WorkspaceMenu } from "../sidebar/workspace-menu"
 import { ActivityControl } from "./activity-control"
 import { Button } from "@figtree/ui/components/button"
 
