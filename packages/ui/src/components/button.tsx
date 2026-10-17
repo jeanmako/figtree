@@ -37,17 +37,15 @@ const buttonVariants = cva(
           "bg-primary text-primary-foreground shadow-button hover:bg-primary/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         destructive:
           "bg-destructive text-white shadow-xs shadow-destructive/24 hover:bg-destructive/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
-        "destructive-outline":
-          "border-border bg-transparent text-destructive-foreground shadow-xs dark:bg-input/32 dark:not-in-data-[slot=group]:bg-clip-border [&:is(:disabled,:active,[data-pressed])]:shadow-none [&:is(:hover,[data-pressed])]:border-destructive/32 [&:is(:hover,[data-pressed])]:bg-destructive/4",
         ghost:
           "text-quiet [:hover,[data-pressed]]:bg-accent [:hover,[data-pressed]]:text-accent-foreground",
-        link: "border-transparent underline-offset-4 hover:underline",
+        link: "text-link underline-offset-4 hover:underline [:hover,[data-pressed]]:text-link-hover",
         outline:
-          "after:shadow-btn-overlay border bg-background after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:content-[''] dark:not-in-data-[slot=group]:bg-clip-border [&:is(:disabled,:active,[data-pressed])]:shadow-none [&:is(:hover,[data-pressed])]:bg-subtlest",
+          "after:shadow-overlay border bg-background after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:content-[''] dark:not-in-data-[slot=group]:bg-clip-border [&:is(:disabled,:active,[data-pressed])]:shadow-none [&:is(:hover,[data-pressed])]:bg-subtlest",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 data-pressed:bg-secondary/80",
-        inverse:
-          "text-input [:hover,:active,[data-pressed]]:bg-subtlest [:hover,:active,[data-pressed]]:text-foreground [:hover,:active,[data-pressed]]:shadow-box",
+        critical:
+          "text-destructive-foreground [:hover,:active,[data-pressed]]:bg-destructive",
       },
     },
   }

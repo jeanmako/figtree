@@ -112,10 +112,11 @@ export function CurrencySelector({
         render={
           <Button
             className={cn(
-              "w-full justify-between rounded-md px-3 font-normal",
+              "w-full justify-between rounded-md px-2 text-tiny font-medium! after:rounded-md",
               className
             )}
-            variant="secondary"
+            variant="outline"
+            size="lg"
           />
         }
         id={id}
@@ -125,14 +126,14 @@ export function CurrencySelector({
       >
         <ComboboxValue placeholder={placeholder} />
 
-        <Icons.chevronSelector className="size-3.5 opacity-50" />
+        <Icons.chevronSelector className="size-4 text-quiet" />
       </ComboboxTrigger>
 
       <ComboboxPopup aria-label="Select currency" className={popupClassName}>
         <div className="border-b px-2 py-1">
           <ComboboxInput
             size="sm"
-            className="w-full border-none text-sm focus:ring-0"
+            className="w-full border-none focus:ring-0"
             placeholder="Search currency..."
             showTrigger={false}
             value={query}

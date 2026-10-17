@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
+import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 
-import { cn } from "@figtree/ui/lib/utils";
+import { cn } from "@figtree/ui/lib/utils"
 
-const TooltipCreateHandle = TooltipPrimitive.createHandle;
+const TooltipCreateHandle = TooltipPrimitive.createHandle
 
-const TooltipProvider = TooltipPrimitive.Provider;
+const TooltipProvider = TooltipPrimitive.Provider
 
-const Tooltip = TooltipPrimitive.Root;
+const Tooltip = TooltipPrimitive.Root
 
 function TooltipTrigger(props: TooltipPrimitive.Trigger.Props) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
 function TooltipPopup({
@@ -22,9 +22,9 @@ function TooltipPopup({
   children,
   ...props
 }: TooltipPrimitive.Popup.Props & {
-  align?: TooltipPrimitive.Positioner.Props["align"];
-  side?: TooltipPrimitive.Positioner.Props["side"];
-  sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"];
+  align?: TooltipPrimitive.Positioner.Props["align"]
+  side?: TooltipPrimitive.Positioner.Props["side"]
+  sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"]
 }) {
   return (
     <TooltipPrimitive.Portal>
@@ -37,8 +37,8 @@ function TooltipPopup({
       >
         <TooltipPrimitive.Popup
           className={cn(
-            "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md bg-background bg-clip-padding text-xs font-medium tracking-snug text-left text-foreground border shadow-xs after:absolute after:content-[''] after:rounded-md after:inset-0 after:pointer-events-none after:shadow-btn-overlay transition-[width,height,scale,opacity] data-ending-style:scale-98 data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-98 data-starting-style:opacity-0 dark:bg-clip-border",
-            className,
+            "after:shadow-overlay relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-md border bg-background bg-clip-padding text-left text-xs font-medium tracking-snug text-foreground shadow-xs transition-[width,height,scale,opacity] after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:content-[''] data-ending-style:scale-98 data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-98 data-starting-style:opacity-0 dark:bg-clip-border",
+            className
           )}
           data-slot="tooltip-popup"
           {...props}
@@ -52,7 +52,7 @@ function TooltipPopup({
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
-  );
+  )
 }
 
 export {
@@ -62,4 +62,4 @@ export {
   TooltipTrigger,
   TooltipPopup,
   TooltipPopup as TooltipContent,
-};
+}

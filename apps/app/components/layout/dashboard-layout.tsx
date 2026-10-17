@@ -16,7 +16,7 @@ export const DashboardLayout = ({ children }: PropsWithChildren) => {
         <div className="relative flex min-h-0 min-w-0 flex-[1_1_0%] flex-col bg-sidebar">
           <main
             className={cn(
-              "shadow-100 relative my-1.5 me-1.5 flex flex-auto flex-col place-items-stretch overflow-hidden rounded-[12px] border bg-background",
+              "relative my-1.5 me-1.5 flex flex-auto flex-col place-items-stretch overflow-hidden rounded-[12px] bg-background shadow-100",
               state === "collapsed" && "ms-1.5"
             )}
           >
@@ -32,7 +32,7 @@ export const DashboardLayout = ({ children }: PropsWithChildren) => {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="py-0 ps-2.5 pe-3 text-quiet hover:text-foreground [:hover,[data-pressed]]:bg-sidebar-accent"
+                      className="py-0 ps-2.5 pe-3 text-quiet hover:text-sidebar-accent-foreground [:hover,[data-pressed]]:bg-sidebar-accent"
                     >
                       <Icons.leaf className="size-4" />
                       Ask Fig

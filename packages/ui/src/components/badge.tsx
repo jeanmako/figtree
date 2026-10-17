@@ -20,16 +20,15 @@ const badgeVariants = cva(
         default: "bg-secondary text-quiet [button,a&]:hover:bg-secondary/90",
         destructive:
           "bg-destructive text-white [button,a&]:hover:bg-destructive/90",
-        error:
-          "bg-destructive/8 text-destructive-foreground dark:bg-destructive/16",
-        info: "bg-info/8 text-info-foreground dark:bg-info/16",
+        error: "bg-destructive text-destructive-foreground dark:bg-destructive",
+        info: "bg-info text-info-foreground dark:bg-info",
         outline:
           "border-border bg-transparent hover:bg-secondary [button,a&]:hover:bg-accent/50 dark:[button,a&]:hover:bg-input/48",
         ghost: "bg-transparent hover:bg-secondary",
         secondary:
           "bg-subtlest text-foreground [button,a&]:hover:bg-subtlest/90",
         success: "bg-success text-success-foreground dark:bg-success",
-        warning: "bg-warning/8 text-warning-foreground dark:bg-warning/16",
+        warning: "bg-warning text-warning-foreground dark:bg-warning",
       },
     },
   }
