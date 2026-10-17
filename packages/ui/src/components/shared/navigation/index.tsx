@@ -220,7 +220,6 @@ function NavigationItem({
         }}
         // Keep the label clear of the badge and the action.
         className={cn(
-          "data-active:font-semibold",
           hasAction && "pr-8",
           hasBadge && "pr-10",
           hasAction && hasBadge && "pr-16"

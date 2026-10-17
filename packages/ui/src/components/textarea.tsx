@@ -21,8 +21,14 @@ function Textarea({
     <span
       className={
         cn(
-          !unstyled &&
-            "relative inline-flex w-full rounded-md bg-quietest bg-clip-padding text-tiny! font-medium shadow-xs ring ring-border transition-shadow has-focus-visible:ring-ring has-disabled:opacity-64 has-aria-invalid:border-destructive/80 has-aria-invalid:bg-destructive-chill! has-aria-invalid:text-destructive has-aria-invalid:ring-destructive/40 has-focus-visible:has-aria-invalid:border-destructive has-focus-visible:has-aria-invalid:ring-destructive/16 has-[:disabled,:focus-visible,[aria-invalid]]:shadow-none dark:bg-clip-border dark:has-aria-invalid:ring-destructive/24 has-aria-invalid:[&_[data-slot=textarea]::placeholder]:text-destructive/70",
+          !unstyled && [
+            "relative inline-flex w-full rounded-md bg-quietest bg-clip-padding text-tiny font-medium has-disabled:opacity-64",
+            "shadow-input transition-shadow has-[:disabled,:focus-visible]:shadow-none",
+            "has-focus-visible:ring-1 has-focus-visible:ring-ring",
+            "has-aria-invalid:bg-destructive-chill has-aria-invalid:text-destructive-foreground has-aria-invalid:shadow-input-critical",
+            "has-focus-visible:has-aria-invalid:ring-critical",
+            "has-aria-invalid:[&_[data-slot=input]::placeholder]:text-destructive-foreground",
+          ],
           className
         ) || undefined
       }

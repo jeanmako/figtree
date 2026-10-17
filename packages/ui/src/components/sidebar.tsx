@@ -280,7 +280,7 @@ function Sidebar({
             : hovered
               ? // ::before creates an invisible hover safe zone: extends left to cover the margin gap and right for a generous buffer
                 cn(
-                  "z-50 m-2 h-[calc(100svh-1rem)] w-(--sidebar-width) rounded-lg border border-sidebar-border opacity-100 shadow-3xl transition-[opacity,width] duration-300 ease-in-out",
+                  "shadow-3xl z-50 m-2 h-[calc(100svh-1rem)] w-(--sidebar-width) rounded-lg border border-sidebar-border opacity-100 transition-[opacity,width] duration-300 ease-in-out",
                   "before:absolute before:-inset-2 before:inset-y-0 before:-right-8 before:content-['']"
                 )
               : // Collapsed: zero width, ::after hover zone extends out
@@ -545,7 +545,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-tiny font-medium text-sidebar-foreground ring-0 outline-hidden transition-[width,height,padding,background] duration-300 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-0 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4.5 [&>svg]:shrink-0 [&>svg]:text-duper data-[active=true]:[&>svg]:text-sidebar-accent-foreground!",
+  "peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-tiny font-medium text-duper ring-0 outline-hidden transition-[width,height,padding,background] duration-300 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-0 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4.5 [&>svg]:shrink-0",
   {
     variants: {
       variant: {

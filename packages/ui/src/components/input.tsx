@@ -23,7 +23,9 @@ export function Input({
   ...props
 }: InputProps): React.ReactElement {
   const inputClassName = cn(
-    "h-7.5 w-full min-w-0 rounded-[inherit] px-2 outline-none placeholder:text-quieter",
+    "h-7.5 w-full min-w-0 rounded-[inherit] px-2",
+    "placeholder:text-quieter",
+    "outline-none",
     size === "sm" && "h-7 text-tiny",
     size === "lg" && "h-10 px-2.5 text-sm",
     props.type === "search" &&
@@ -36,8 +38,15 @@ export function Input({
     <span
       className={
         cn(
-          !unstyled &&
-            "relative inline-flex w-full rounded-md bg-quietest text-tiny font-medium transition-shadow has-focus-visible:ring-1 has-focus-visible:ring-ring has-disabled:opacity-64 has-aria-invalid:bg-destructive-chill has-aria-invalid:text-destructive has-aria-invalid:ring-destructive/40 has-focus-visible:has-aria-invalid:ring-destructive has-[:disabled,:focus-visible,[aria-invalid]]:shadow-none dark:not-in-data-[slot=group]:bg-clip-border dark:has-aria-invalid:ring-destructive-foreground/50 has-aria-invalid:[&_[data-slot=input]::placeholder]:text-destructive/70",
+          !unstyled && [
+            "relative inline-flex w-full rounded-md bg-quietest text-tiny font-medium has-disabled:opacity-64 dark:not-in-data-[slot=group]:bg-clip-border",
+            "shadow-input transition-shadow has-[:disabled,:focus-visible]:shadow-none",
+            "has-focus-visible:ring-1 has-focus-visible:ring-ring",
+            "has-aria-invalid:bg-destructive-chill has-aria-invalid:text-destructive-foreground has-aria-invalid:shadow-input-critical",
+            "has-focus-visible:has-aria-invalid:ring-critical",
+            "has-aria-invalid:[&_[data-slot=input]::placeholder]:text-destructive-foreground",
+          ],
+
           className
         ) || undefined
       }

@@ -39,7 +39,7 @@ export function CountrySelector({
   isInvalid = false,
   placeholder = "Select country",
   className,
-  searchPlaceholder = "Search...",
+  searchPlaceholder = "Search country...",
   emptyMessage = "No country found.",
   popupClassName,
 }: Props) {
@@ -57,8 +57,12 @@ export function CountrySelector({
       <ComboboxTrigger
         render={
           <Button
-            className={cn("w-full justify-between px-2", className)}
+            className={cn(
+              "w-full justify-between rounded-md px-2 text-tiny font-medium! after:rounded-md",
+              className
+            )}
             variant="outline"
+            size="lg"
           />
         }
         id={id}
@@ -67,24 +71,27 @@ export function CountrySelector({
         aria-invalid={isInvalid}
       >
         {value ? (
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-2 truncate">
             <span>{countries[value].emoji}</span>
             <span>{countries[value].name}</span>
           </span>
         ) : (
-          <span className="text-muted-foreground">{placeholder}</span>
+          <span className="truncate text-secondary-foreground">
+            {placeholder}
+          </span>
         )}
 
-        <Icons.chevronSelector className="text-quiet" />
+        <Icons.chevronSelector className="size-4 text-quiet" />
       </ComboboxTrigger>
 
       <ComboboxPopup aria-label={placeholder} className={popupClassName}>
-        <div className="border-b p-2">
+        <div className="border-b px-2 py-1">
           <ComboboxInput
             className="w-full border-none focus:ring-0"
             placeholder={searchPlaceholder}
             showTrigger={false}
             startAddon={<Icons.search className="text-quieter" />}
+            size="sm"
           />
         </div>
 

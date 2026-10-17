@@ -197,7 +197,7 @@ function PageMetadata({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="page-metadata"
       className={cn(
-        "flex h-full flex-wrap items-center text-sm text-quiet",
+        "flex h-full flex-wrap items-center text-tiny font-medium text-quiet",
         className
       )}
       {...props}

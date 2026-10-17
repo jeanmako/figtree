@@ -57,7 +57,7 @@ function ComboboxInput({
     return (
       <ComboboxPrimitive.Input
         className={cn(
-          "min-w-12 flex-1 text-base outline-none sm:text-sm [[data-slot=combobox-chip]+&]:ps-0.5",
+          "min-w-12 flex-1 text-sm outline-none [[data-slot=combobox-chip]+&]:ps-0.5",
           sizeValue === "sm" ? "ps-1.5" : "ps-2",
           className
         )}
@@ -75,7 +75,7 @@ function ComboboxInput({
       {startAddon && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 inset-s-px z-10 flex items-center has-[+[data-size=sm]]:ps-2.5 [&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4"
+          className="pointer-events-none absolute inset-y-0 inset-s-px z-10 flex items-center has-[+[data-size=sm]]:ps-1.5 [&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-5"
           data-slot="combobox-start-addon"
         >
           {startAddon}
@@ -93,7 +93,7 @@ function ComboboxInput({
         data-slot="combobox-input"
         render={
           <Input
-            className="bg-tranparent h-6 shadow-none! has-focus-visible:border-none has-focus-visible:ring-0 has-disabled:opacity-100"
+            className="bg-tranparent h-full shadow-none! has-focus-visible:border-none has-focus-visible:ring-0 has-disabled:opacity-100"
             size={sizeValue}
           />
         }
@@ -154,10 +154,7 @@ function ComboboxTrigger({
 }: ComboboxPrimitive.Trigger.Props) {
   return (
     <ComboboxPrimitive.Trigger
-      className={cn(
-        "overflow-hidden **:data-[slot=combobox-value]:truncate",
-        className
-      )}
+      className={cn("**:data-[slot=combobox-value]:truncate", className)}
       data-slot="combobox-trigger"
       {...props}
     />
@@ -182,7 +179,7 @@ function ComboboxPopup({
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
         anchor={chipsRef}
-        className="z-50 bg-background select-none"
+        className="z-50 bg-transparent select-none"
         data-slot="combobox-positioner"
         sideOffset={sideOffset}
         side={side}
@@ -190,7 +187,7 @@ function ComboboxPopup({
       >
         <span
           className={cn(
-            "relative flex max-h-full origin-(--transform-origin) rounded-[12px] border bg-alternative bg-clip-padding transition-[scale,opacity] has-data-starting-style:scale-98 has-data-starting-style:opacity-0 dark:shadow-combo dark:not-in-data-[slot=group]:bg-clip-border",
+            "dark:shadow-combo relative flex max-h-full origin-(--transform-origin) overflow-hidden rounded-[12px] border bg-alternative bg-clip-padding transition-[scale,opacity] has-data-starting-style:scale-98 has-data-starting-style:opacity-0 dark:not-in-data-[slot=group]:bg-clip-border",
             className
           )}
         >
@@ -215,7 +212,7 @@ function ComboboxItem({
   return (
     <ComboboxPrimitive.Item
       className={cn(
-        "grid min-h-8 cursor-default grid-cols-[1fr_1rem] items-center gap-2 overflow-hidden rounded-md py-1 ps-2 pe-4 text-sm font-medium outline-none in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-alternative-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.75",
+        "grid min-h-8 cursor-default grid-cols-[1fr_1rem] items-center gap-2 overflow-hidden rounded-md py-1 ps-2 pe-4 text-tiny font-medium outline-none in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] data-highlighted:bg-alternative-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.75",
         className
       )}
       data-slot="combobox-item"

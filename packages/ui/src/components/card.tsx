@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type React from "react"
 import { cn } from "@figtree/ui/lib/utils"
+import { Text } from "./text"
 
 export function Card({
   className,
@@ -12,7 +13,8 @@ export function Card({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "relative flex flex-col rounded-[12px] border bg-background text-foreground shadow-xs/5 not-dark:bg-clip-padding",
+      "relative flex flex-col overflow-hidden rounded-xl bg-background text-foreground shadow-100 not-dark:bg-clip-padding",
+      "before:pointer-events-none before:absolute before:inset-0 before:z-2 before:rounded-[12px] before:shadow-box before:content-['']",
       className
     ),
     "data-slot": "card",
@@ -143,7 +145,7 @@ export function CardHeader({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6 in-[[data-slot=card]:has(>[data-slot=card-panel])]:pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto]",
+      "flex flex-row items-center justify-between gap-2 px-4 pt-4",
       className
     ),
     "data-slot": "card-header",
@@ -158,18 +160,20 @@ export function CardHeader({
 
 export function CardTitle({
   className,
-  render,
+  variant = "headingSm",
   ...props
-}: useRender.ComponentProps<"div">): React.ReactElement {
+}: useRender.ComponentProps<"span"> & {
+  variant?: "headingSm" | "headingMd"
+}): React.ReactElement {
   const defaultProps = {
-    className: cn("text-lg leading-none font-semibold", className),
+    className: cn("flex grow items-center", className),
     "data-slot": "card-title",
   }
 
   return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(defaultProps, props),
-    render,
+    defaultTagName: "span",
+    props: mergeProps<"span">(defaultProps, props),
+    render: <Text as="h2" fontWeight="semibold" variant={variant} />,
   })
 }
 
@@ -217,7 +221,7 @@ export function CardPanel({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "flex-1 p-6 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0",
+      "in-[[data-slot=card]:has(>[data-slot=card-footer]:pb-2 flex-1 px-4 pt-2 pb-4",
       className
     ),
     "data-slot": "card-panel",
@@ -236,10 +240,7 @@ export function CardFooter({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn(
-      "flex items-center p-6 in-[[data-slot=card]:has(>[data-slot=card-panel])]:pt-4",
-      className
-    ),
+    className: cn("flex items-center justify-end px-4 pb-4", className),
     "data-slot": "card-footer",
   }
 

@@ -20,10 +20,10 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       className={cn(
         buttonVariants({ size: size, variant: "outline" }),
-        "min-h-8 min-w-36 justify-between text-left",
-        size === "sm" && "min-h-7.5 gap-1.5 px-2",
+        "min-h-7.5 min-w-36 justify-between rounded-md text-left text-tiny font-medium! after:rounded-md",
+        size === "sm" && "min-h-7 gap-1.5 px-2",
         size === "xs" && "min-h-6 min-w-18",
-        size === "lg" && "min-h-9",
+        size === "lg" && "min-h-8",
         className
       )}
       data-slot="select-trigger"
@@ -31,7 +31,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon data-slot="select-icon">
-        <Icons.chevronSelector className="text-quiet" />
+        <Icons.chevronSelector className="size-4 text-quiet" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -107,7 +107,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "grid min-h-8 cursor-default grid-cols-[1fr_1rem] items-center gap-2 overflow-hidden rounded-md py-1 ps-2 pe-4 text-sm font-medium outline-none in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-alternative-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.75",
+        "grid min-h-8 cursor-default grid-cols-[1fr_1rem] items-center gap-2 overflow-hidden rounded-md py-1 ps-2 pe-4 text-tiny font-medium outline-none in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] data-highlighted:bg-alternative-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.75",
         className
       )}
       data-slot="select-item"
