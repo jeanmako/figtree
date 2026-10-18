@@ -34,14 +34,14 @@ const buttonVariants = cva(
       },
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-button hover:bg-primary/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
+          "bg-primary text-primary-foreground hover:bg-primary/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         destructive:
           "bg-destructive text-white shadow-xs shadow-destructive/24 hover:bg-destructive/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         ghost:
           "text-quiet [:hover,[data-pressed]]:bg-accent [:hover,[data-pressed]]:text-accent-foreground",
         link: "text-link underline-offset-4 hover:underline [:hover,[data-pressed]]:text-link-hover",
         outline:
-          "after:shadow-overlay border bg-background after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:content-[''] dark:not-in-data-[slot=group]:bg-clip-border [&:is(:disabled,:active,[data-pressed])]:shadow-none [&:is(:hover,[data-pressed])]:bg-subtlest",
+          "border bg-background text-quiet after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-overlay after:content-[''] dark:not-in-data-[slot=group]:bg-clip-border [&:is(:disabled,:active,[data-pressed])]:shadow-none [&:is(:hover,[data-pressed])]:bg-subtlest [&:is(:hover,[data-pressed])]:text-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 data-pressed:bg-secondary/80",
         critical:
