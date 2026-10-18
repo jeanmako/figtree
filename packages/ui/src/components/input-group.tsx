@@ -15,7 +15,15 @@ function InputGroup({
   return (
     <div
       className={cn(
-        "relative inline-flex w-full min-w-0 items-center rounded-md bg-quietest text-base text-foreground shadow-xs/5 transition-shadow not-dark:bg-clip-padding has-autofill:bg-foreground/4 has-aria-invalid:bg-destructive-chill has-aria-invalid:shadow-none has-aria-invalid:ring-destructive/40 has-data-[align=block-end]:h-auto has-data-[align=block-end]:flex-col has-data-[align=block-start]:h-auto has-data-[align=block-start]:flex-col has-[input:disabled,textarea:disabled]:opacity-64 has-[input:disabled,textarea:disabled,input:focus-visible,textarea:focus-visible]:shadow-none has-[input:focus-visible,textarea:focus-visible]:ring has-[input:focus-visible,textarea:focus-visible]:ring-ring has-[input:focus-visible,textarea:focus-visible]:has-aria-invalid:ring-destructive/40 has-[textarea]:h-auto dark:has-autofill:bg-foreground/8 dark:has-aria-invalid:ring-destructive-foreground/50 has-aria-invalid:[&_[data-slot=input-group-control]::placeholder,&_[data-slot=textarea]::placeholder]:text-destructive/70 has-data-[align=inline-end]:**:[[data-size=sm]_input]:pe-1.5 has-data-[align=inline-start]:**:[[data-size=sm]_input]:ps-1.5 *:[[data-slot=input-control],[data-slot=textarea-control]]:contents *:[[data-slot=input-control],[data-slot=textarea-control]]:before:hidden has-data-[align=block-end]:**:[input]:pt-1.5 has-data-[align=block-start]:**:[input]:pb-1.5 has-data-[align=inline-end]:**:[input]:pe-2 has-data-[align=inline-start]:**:[input]:ps-2 has-[[data-align=block-start],[data-align=block-end]]:**:[input]:h-auto **:[textarea_button]:rounded-md **:[textarea]:min-h-20.5 **:[textarea]:resize-none **:[textarea]:py-3 **:[textarea]:max-sm:min-h-23.5",
+        "relative inline-flex w-full min-w-0 items-center rounded-md bg-quietest text-base text-foreground not-dark:bg-clip-padding has-autofill:bg-foreground/4 has-[input:disabled,textarea:disabled]:opacity-64 has-[textarea]:h-auto *:[[data-slot=input-control],[data-slot=textarea-control]]:contents *:[[data-slot=input-control],[data-slot=textarea-control]]:before:hidden has-data-[align=block-end]:**:[input]:pt-1.5 has-data-[align=block-start]:**:[input]:pb-1.5 has-data-[align=inline-end]:**:[input]:pe-2 has-data-[align=inline-start]:**:[input]:ps-2 has-[[data-align=block-start],[data-align=block-end]]:**:[input]:h-auto",
+        "shadow-input transition-shadow has-[input:disabled,textarea:disabled,input:focus-visible,textarea:focus-visible]:shadow-none",
+        "has-[input:focus-visible,textarea:focus-visible]:ring has-[input:focus-visible,textarea:focus-visible]:ring-ring",
+        "has-aria-invalid:bg-destructive-chill has-aria-invalid:text-destructive-foreground has-aria-invalid:shadow-input-critical",
+        "has-focus-visible:has-aria-invalid:ring-critical",
+        "has-aria-invalid:[&_[data-slot=input-group-control]::placeholder,&_[data-slot=textarea]::placeholder]:text-destructive-foreground",
+        "has-data-[align=block-end]:h-auto has-data-[align=block-end]:flex-col has-data-[align=block-start]:h-auto has-data-[align=block-start]:flex-col",
+        "has-data-[align=inline-end]:**:[[data-size=sm]_input]:pe-1.5 has-data-[align=inline-start]:**:[[data-size=sm]_input]:ps-1.5",
+        "**:[textarea_button]:rounded-md **:[textarea]:min-h-20.5 **:[textarea]:resize-none **:[textarea]:py-3 **:[textarea]:max-sm:min-h-23.5",
         className
       )}
       data-slot="input-group"
@@ -71,10 +79,9 @@ const inputGroupButtonVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+        xs: "h-6 gap-1 rounded-sm px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
         sm: "",
-        "icon-xs":
-          "size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0",
+        "icon-xs": "size-6 rounded-sm p-0 has-[>svg]:p-0",
         "icon-sm": "size-8 p-0 has-[>svg]:p-0",
       },
     },

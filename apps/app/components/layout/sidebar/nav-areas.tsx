@@ -47,67 +47,74 @@ export const NAV_AREAS: NavAreas = {
             url: `/`,
             icon: Icons.home,
             exactMatch: true,
-            subNavigationItems: [
-              { label: "Collections", url: "/products/collections" },
-              { label: "Brands", url: "/products/brands" },
-              { label: "Inventory", url: "/products/inventory" },
-            ],
           },
-          // {
-          //   label: "Inbox",
-          //   url: `/${slug}/inbox`,
-          //   icon: Icons.inbox,
-          //   badge: inboxCount,
-          // },
           {
             label: "Priorities",
-            url: `/${slug}/priorities`,
+            url: `/priorities`,
             icon: Icons.cursor,
           },
           {
+            label: "Clients",
+            url: `/clients`,
+            icon: Icons.users,
+            subNavigationItems: [
+              {
+                label: "Companies",
+                url: `/clients/companies`,
+              },
+            ],
+          },
+          {
+            label: "Commitments",
+            url: `/commitments`,
+            icon: Icons.contract,
+          },
+          {
+            label: "Scope Changes",
+            url: `/scope-changes`,
+            icon: Icons.boundary,
+          },
+          {
             label: "Projects",
-            url: `/${slug}/projects`,
+            url: `/projects`,
             icon: Icons.box,
           },
           {
             label: "Proposals",
-            url: `/${slug}/proposals`,
+            url: `/proposals`,
             icon: Icons.blog,
           },
           {
-            label: "Contracts",
-            url: `/${slug}/contracts`,
-            icon: Icons.contract,
-          },
-          {
-            label: "Contacts",
-            url: `/${slug}/clients`,
-            icon: Icons.users,
-          },
-          {
-            label: "Companies",
-            url: `/${slug}/companies`,
-            icon: Icons.building,
-          },
-          {
-            label: "Pipeline",
-            url: `/${slug}/pipeline`,
-            icon: Icons.kanban,
-          },
-          {
             label: "Services",
-            url: `/${slug}/services`,
+            url: `/services`,
             icon: Icons.briefcase,
           },
           {
-            label: "Invoices",
-            url: `/${slug}/invoices`,
-            icon: Icons.invoice,
+            label: "Pipeline",
+            url: `/pipeline`,
+            icon: Icons.kanban,
+          },
+          {
+            label: "Finance",
+            url: `/finance`,
+            icon: Icons.bank,
+            subNavigationItems: [
+              {
+                label: "Invoices",
+                url: `/finances/invoices`,
+              },
+            ],
           },
           {
             label: "Analytics",
-            url: `/${slug}/analytics`,
+            url: `/analytics`,
             icon: Icons.chart,
+            subNavigationItems: [
+              {
+                label: "Reports",
+                url: `/analytics/reports`,
+              },
+            ],
           },
         ],
       },

@@ -35,9 +35,7 @@ export async function AppMiddleware(req: NextRequest) {
 
     if (
       !["/onboarding", "/account"].some((p) => path.startsWith(p)) &&
-      path !== "/" &&
-      !["/products"].some((p) => path.startsWith(p))
-      // !defaultWorkspace
+      !defaultWorkspace
       /*
        * TODO: Add a check for pending invites here.
        */
