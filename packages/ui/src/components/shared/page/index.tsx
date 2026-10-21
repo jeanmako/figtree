@@ -1,3 +1,4 @@
+"use client"
 /**
  *      <Page
  *        backAction={{ content: "Products", url: "/products" }}
@@ -62,7 +63,7 @@ function PageContainer({ className, ...props }: PageContainerProps) {
   return (
     <div
       data-slot="page"
-      className={cn("@container w-full bg-surface", className)}
+      className={cn("@container h-full w-full bg-surface", className)}
       {...props}
     />
   )
