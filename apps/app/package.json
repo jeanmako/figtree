@@ -17,14 +17,17 @@
     "@figtree/shared": "workspace:*",
     "@figtree/ui": "workspace:*",
     "@figtree/utils": "workspace:*",
+    "@sindresorhus/slugify": "^3.0.1",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "^5.102.8",
     "better-auth": "^1.7.4",
     "lucide-react": "^1.41.0",
     "next": "16.3.5",
     "next-themes": "^0.4.6",
+    "nuqs": "^2.10.2",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@figtree/eslint-config": "workspace:^",
