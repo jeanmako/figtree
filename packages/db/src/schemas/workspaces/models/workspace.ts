@@ -19,12 +19,12 @@ type addressType = {
   country?: string
 }
 
-export const workspaceStatus = t.pgEnum("workspace_status", [
+export const workspaceStatusEnum = t.pgEnum("workspace_statuses", [
   "active",
   "archived",
 ])
 
-export const policyType = t.pgEnum("policy_type", [
+export const policyTypeEnum = t.pgEnum("policy_types", [
   "service_terms",
   "payment_terms",
   "cancelation_termination",
@@ -37,6 +37,28 @@ export const policyType = t.pgEnum("policy_type", [
   "other",
 ])
 
+export const businessStageEnum = t.pgEnum("business_stages", [
+  "starting_new_business",
+  "existing_business",
+  "new_business_line",
+])
+
+export const onboardingGoalEnum = t.pgEnum("onboarding_goals", [
+  "prevent_scope_creep",
+  "clarify_scope",
+  "manage_change_requests",
+  "protect_profitability",
+  "protect_timelines",
+  "track_commitments",
+  "other",
+])
+
+export const deliveryModelEnum = t.pgEnum("delivery_models", [
+  "fixed_scope",
+  "time_and_materials",
+  "retainer",
+])
+
 // TODO: The rest of the workspace schema will be added here later as we go and lock down the necessary configurations and defaults.
 
 export const workspace = pgTable(
@@ -46,7 +68,7 @@ export const workspace = pgTable(
       .primaryKey()
       .notNull()
       .references(() => organization.id, { onDelete: "cascade" }),
-    status: workspaceStatus("status").default("active").notNull(),
+    status: workspaceStatusEnum("status").default("active").notNull(),
     accountOwnerId: foreignKeyColumn("account_owner_id")
       .notNull()
       .references(() => member.id, { onDelete: "cascade" }),
@@ -54,6 +76,14 @@ export const workspace = pgTable(
     currencyCode: t.text("currency_code").default("usd").notNull(),
     countryCode: t.text("country_code").default("US").notNull(),
     fiscalYearStartMonth: t.smallint("fiscal_year_start_month"),
+    businessStage: businessStageEnum("business_stage")
+      .default("starting_new_business")
+      .notNull(),
+    goals: onboardingGoalEnum("goals").array().notNull().default([]),
+    deliveryModel: deliveryModelEnum("delivery_model")
+      .array()
+      .notNull()
+      .default([]),
     contactEmail: t.text("contact_email").notNull(), // The public-facing contact email address for the workspace. Clients will use this email to communicate with the workspace.
     email: t.text("email").notNull(), // The workspace owner's email address. Figtree will use this email address to communicate with the workspace owner.
     phone: t.text("phone"),
@@ -139,7 +169,7 @@ export const workspacePolicy = pgTable(
       .references(() => workspace.id, { onDelete: "cascade" }),
     title: t.text("title").notNull(),
     url: t.text("url"), // The public URL of the policy, if applicable.
-    type: policyType("type").notNull(),
+    type: policyTypeEnum("type").notNull(),
     body: t.jsonb("body").notNull(), // The content of the policy in JSON format.
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
