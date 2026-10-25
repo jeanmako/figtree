@@ -245,6 +245,9 @@ importers:
       '@figtree/lib':
         specifier: workspace:*
         version: link:../../packages/lib
+      '@figtree/modules':
+        specifier: workspace:*
+        version: link:../../packages/modules
       '@figtree/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -326,7 +329,7 @@ importers:
         version: 2.2.1
       better-auth:
         specifier: ^1.7.4
-        version: 1.7.4(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(next@16.3.5(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0))(pg@8.23.0)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
+        version: 1.7.4(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0))(pg@8.23.0)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
     devDependencies:
       '@figtree/eslint-config':
         specifier: workspace:^
@@ -354,7 +357,7 @@ importers:
         version: 0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0)
       drizzle-zod:
         specifier: ^0.8.3
-        version: 0.8.3(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(zod@4.6.2)
+        version: 0.8.3(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(zod@4.6.7)
       nanoid:
         specifier: ^6.0.1
         version: 6.0.1
@@ -461,7 +464,38 @@ importers:
         version: 19.3.0
       next:
         specifier: 16.3.5
-        version: 16.3.5(@babel/core@7.29.7)(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
+        version: 16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
+  packages/modules:
+    dependencies:
+      '@figtree/db':
+        specifier: workspace:*
+        version: link:../db
+      '@figtree/lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@figtree/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@figtree/utils':
+        specifier: workspace:*
+        version: link:../utils
+      zod:
+        specifier: ^4.6.2
+        version: 4.6.7
+    devDependencies:
+      '@figtree/eslint-config':
+        specifier: workspace:^
+        version: link:../eslint-config
+      '@figtree/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: ^25.9.9
+        version: 25.9.9
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -616,7 +650,7 @@ importers:
         version: 25.9.6
       next:
         specifier: 16.3.5
-        version: 16.3.5(@babel/core@7.29.7)(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
+        version: 16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -2343,6 +2377,9 @@ packages:
 
   '@types/node@25.9.6':
     resolution: {integrity: sha512-JR6Q/PV5DKFvjrGFVqQJdeG0qvsqQQLDa3TzFrqVwhqRXqwNaxPo2KYCtCQXpOdIulCouKwT7a6in9nFthBAzw==}
+
+  '@types/node@25.9.9':
+    resolution: {integrity: sha512-b4e2xxj/yMeT2hNlD6x7zNFiQK2Dlmkb9CQ6v3/1G2RezKN4YS2lcEv8lzGm1mhs4f2lM4yNAMI/zUDBZBBt7w==}
 
   '@types/pg@8.23.1':
     resolution: {integrity: sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==}
@@ -6636,6 +6673,10 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
+  '@types/node@25.9.9':
+    dependencies:
+      undici-types: 7.24.6
+
   '@types/pg@8.23.1':
     dependencies:
       '@types/node': 25.9.6
@@ -7003,7 +7044,7 @@ snapshots:
       - '@cloudflare/workers-types'
       - '@opentelemetry/api'
 
-  better-auth@1.7.4(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(next@16.3.5(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0))(pg@8.23.0)(react-dom@19.2.8(react@19.3.0))(react@19.3.0):
+  better-auth@1.7.4(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0))(pg@8.23.0)(react-dom@19.2.8(react@19.3.0))(react@19.3.0):
     dependencies:
       '@better-auth/core': 1.7.4(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(better-call@1.4.0(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3)
       '@better-auth/drizzle-adapter': 1.7.4(@better-auth/core@1.7.4(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(better-call@1.4.0(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.4.2)(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))
@@ -7025,7 +7066,7 @@ snapshots:
     optionalDependencies:
       drizzle-kit: 0.31.10
       drizzle-orm: 0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0)
-      next: 16.3.5(@babel/core@7.29.7)(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
+      next: 16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0)
       pg: 8.23.0
       react: 19.3.0
       react-dom: 19.2.8(react@19.3.0)
@@ -7332,10 +7373,10 @@ snapshots:
       kysely: 0.29.5
       pg: 8.23.0
 
-  drizzle-zod@0.8.3(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(zod@4.6.2):
+  drizzle-zod@0.8.3(drizzle-orm@0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0))(zod@4.6.7):
     dependencies:
       drizzle-orm: 0.45.2(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.0)
-      zod: 4.6.2
+      zod: 4.6.7
 
   dunder-proto@1.0.1:
     dependencies:
@@ -8492,7 +8533,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  next@16.3.5(@babel/core@7.29.7)(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0):
+  next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@25.9.6)(react-dom@19.2.8(react@19.3.0))(react@19.3.0):
     dependencies:
       '@next/env': 16.3.5
       '@swc/helpers': 0.5.23
@@ -8501,7 +8542,7 @@ snapshots:
       postcss: 8.5.23
       react: 19.3.0
       react-dom: 19.2.8(react@19.3.0)
-      styled-jsx: 5.1.6(@babel/core@7.29.7)(react@19.3.0)
+      styled-jsx: 5.1.6(@babel/core@7.29.7(supports-color@7.2.0))(react@19.3.0)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.3.5
       '@next/swc-darwin-x64': 16.3.5
@@ -9336,7 +9377,7 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
 
-  styled-jsx@5.1.6(@babel/core@7.29.7)(react@19.3.0):
+  styled-jsx@5.1.6(@babel/core@7.29.7(supports-color@7.2.0))(react@19.3.0):
     dependencies:
       client-only: 0.0.1
       react: 19.3.0

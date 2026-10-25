@@ -1,0 +1,24 @@
+{
+  "name": "@figtree/modules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared modules for Figtree",
+  "dependencies": {
+    "@figtree/db": "workspace:*",
+    "@figtree/lib": "workspace:*",
+    "@figtree/shared": "workspace:*",
+    "@figtree/utils": "workspace:*",
+    "zod": "^4.6.2"
+  },
+  "devDependencies": {
+    "@figtree/eslint-config": "workspace:^",
+    "@figtree/typescript-config": "workspace:*",
+    "@types/node": "^25.9.9",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    "./workspace/types": "./workspace/types/index.ts",
+    "./workspace/validators": "./workspace/validators/index.ts"
+  }
+}

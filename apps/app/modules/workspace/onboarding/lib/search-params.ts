@@ -1,13 +1,21 @@
-import { parseAsString, parseAsStringLiteral, type inferParserType } from "nuqs"
-import { ONBOARDING_STEPS } from "./types"
+import {
+  parseAsArrayOf,
+  parseAsString,
+  parseAsStringLiteral,
+  type inferParserType,
+} from "nuqs"
+
+import {
+  OnboardingGoal,
+  BusinessStage,
+  DeliveryModel,
+} from "@figtree/modules/workspace/types"
 
 export const onboardingParsers = {
-  step: parseAsStringLiteral([...ONBOARDING_STEPS, "completed"] as const),
-  stage: parseAsString,
+  stage: parseAsStringLiteral(BusinessStage),
   industry: parseAsString,
-  model: parseAsString,
-  goals: parseAsString,
-  workspace: parseAsString,
+  model: parseAsArrayOf(parseAsStringLiteral(DeliveryModel)),
+  goals: parseAsArrayOf(parseAsStringLiteral(OnboardingGoal)),
 }
 
 export type OnboardingParams = Partial<

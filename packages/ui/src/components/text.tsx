@@ -35,6 +35,7 @@ export const textVariants = cva("", {
       default: "text-foreground",
       inverse: "text-foreground-inverse",
       quiet: "text-quiet",
+      special: "text-super",
       "quiet-on-dark": "text-quiet-inverse",
       destructive: "text-destructive",
       success: "text-success",

@@ -17,6 +17,8 @@ import {
   FormMultiSelect,
   FormSwitch,
   SubscribeButton,
+  FormCheckboxCardGroup,
+  FormRadioCardGroup,
 } from "@figtree/ui/components/shared/form"
 
 const { fieldContext, formContext, useFieldContext, useFormContext } =
@@ -38,6 +40,8 @@ const { useAppForm, withForm } = createFormHook({
     MultiToggleGroupSelector: FormMultiToggleGroupSelector,
     CurrencySelector: FormCurrencySelector,
     TimezoneSelector: FormTimezoneSelector,
+    CheckboxCardGroup: FormCheckboxCardGroup,
+    RadioCardGroup: FormRadioCardGroup,
   },
   formComponents: {
     SubscribeButton,

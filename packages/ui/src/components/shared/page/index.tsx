@@ -47,9 +47,9 @@ import { Pagination, type PaginationProps } from "./pagination"
 const pageVariants = cva("mx-auto flow-root w-full px-4 pt-4 sm:px-6 lg:px-6", {
   variants: {
     width: {
-      default: "max-w-5xl",
+      default: "max-w-none",
       narrow: "max-w-2xl",
-      full: "max-w-none",
+      medium: "max-w-4xl",
     },
   },
   defaultVariants: {
@@ -272,6 +272,10 @@ interface PageProps
    * "{title}. This page is ready". Pass your own string to localise it.
    */
   pageReadyLabel?: string
+  /**
+   * Whether the background of the page container should be transparent
+   */
+  glass?: boolean
 }
 
 function toBreadcrumbLink(action: PageBackAction) {
@@ -300,6 +304,7 @@ function Page({
   pageReadyLabel,
   width,
   className,
+  glass = false,
   children,
   ...props
 }: PageProps) {
@@ -369,7 +374,7 @@ function Page({
     pageReadyLabel ?? (title ? `${title}. This page is ready` : undefined)
 
   return (
-    <PageContainer {...props}>
+    <PageContainer className={cn(glass && "bg-transparent")} {...props}>
       {hasHeader ? (
         <PageHeader visuallyHidden={titleHidden}>
           {readyLabel ? (

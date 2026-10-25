@@ -10,15 +10,15 @@ import { VariantProps } from "class-variance-authority"
 import { toggleVariants } from "@figtree/ui/components/toggle"
 
 export type Option = {
-  name: string
-  slug: string
+  title: string
+  value: string
 }
 
 type Props = Omit<ToggleGroupPrimitive.Props, "value" | "onChange"> &
   VariantProps<typeof toggleVariants> & {
     options: Option[]
     value?: string | null
-    onChange: (slug: string | null) => void
+    onChange: (value: string | null) => void
     allowDeselect?: boolean
   }
 
@@ -41,17 +41,17 @@ export function ToggleGroupSelector({
         }
         onChange(next[0]!)
       }}
-      className={cn("flex-wrap gap-1.25", className)}
+      className={cn("w-full flex-wrap gap-1.25", className)}
       size={size}
       variant={variant}
     >
       {options.map((option) => (
         <ToggleGroupItem
-          className="tracking-snug sm:text-tiny"
-          key={option.slug}
-          value={option.slug}
+          className="tracking-snug"
+          key={option.value}
+          value={option.value}
         >
-          {option.name}
+          {option.title}
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
@@ -92,11 +92,11 @@ export function MultiToggleGroupSelector({
     >
       {options.map((option) => (
         <ToggleGroupItem
-          key={option.slug}
-          value={option.slug}
+          key={option.value}
+          value={option.value}
           className="tracking-snug"
         >
-          {option.name}
+          {option.title}
         </ToggleGroupItem>
       ))}
     </ToggleGroup>

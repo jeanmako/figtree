@@ -1,11 +1,9 @@
-type Props = { children: React.ReactNode }
+import { AuthLayoutWrapper } from "@/components/auth/auth-layout"
 
-const layout = async ({ children }: Props) => {
-  return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-surface">
-      {children}
-    </div>
-  )
+export default function AuthLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return <AuthLayoutWrapper>{children}</AuthLayoutWrapper>
 }
-
-export default layout
