@@ -21,14 +21,16 @@ export const AuthLayoutWrapper = ({ children }: Props) => {
         <header
           className={cn(
             "flex shrink-0 flex-col items-center pt-24",
-            pathname === "/login" && "pt-30"
+            pathname === "/login"
+              ? "pt-30"
+              : pathname.startsWith("/onboarding") && "pt-12"
           )}
         >
-          <div className="inset-s-9 absolute top-8">
+          <div className="inset-s-9 absolute top-6">
             <Icons.logoWithText className="h-6 w-auto text-foreground-inverse" />
           </div>
         </header>
-        <main className="mt-7 flex shrink-0 flex-col items-center">
+        <main className="mt-7 flex flex-1 shrink-0 flex-col items-center">
           {children}
         </main>
         {pathname === "/signup" && (

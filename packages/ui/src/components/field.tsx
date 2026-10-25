@@ -68,7 +68,7 @@ function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {
   return (
     <FieldPrimitive.Error
       className={cn(
-        "text-xs/tight font-medium text-destructive-foreground!",
+        "text-xs/tight font-medium text-destructive-foreground",
         className
       )}
       data-slot="field-error"
