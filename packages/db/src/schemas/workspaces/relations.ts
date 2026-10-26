@@ -1,16 +1,10 @@
 import { relations } from "drizzle-orm"
-import {
-  businessEntity,
-  workspaceServiceType,
-  workspace,
-  workspacePolicy,
-} from "./models/workspace"
+import { businessEntity, workspace, workspacePolicy } from "./models/workspace"
 import { organization, member } from "./models/organization"
 
 // WORKSPACE RELATIONS
 
 export const workspaceRelations = relations(workspace, ({ many, one }) => ({
-  serviceTypes: many(workspaceServiceType),
   businessEntities: many(businessEntity),
   organization: one(organization, {
     fields: [workspace.id],
@@ -29,16 +23,6 @@ export const businessEntityRelations = relations(businessEntity, ({ one }) => ({
     references: [workspace.id],
   }),
 }))
-
-export const workspaceServiceTypeRelations = relations(
-  workspaceServiceType,
-  ({ one }) => ({
-    workspace: one(workspace, {
-      fields: [workspaceServiceType.workspaceId],
-      references: [workspace.id],
-    }),
-  })
-)
 
 export const workspacePolicyRelations = relations(
   workspacePolicy,
