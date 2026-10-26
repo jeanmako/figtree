@@ -10,7 +10,7 @@ import * as t from "drizzle-orm/pg-core"
 import { member, organization } from "./organization"
 import { createSelectSchema } from "drizzle-zod"
 
-type addressType = {
+export type addressType = {
   address1?: string
   address2?: string
   city?: string
@@ -38,9 +38,8 @@ export const policyTypeEnum = t.pgEnum("policy_types", [
 ])
 
 export const businessStageEnum = t.pgEnum("business_stages", [
-  "starting_new_business",
+  "new_business",
   "existing_business",
-  "new_business_line",
 ])
 
 export const onboardingGoalEnum = t.pgEnum("onboarding_goals", [
@@ -48,15 +47,32 @@ export const onboardingGoalEnum = t.pgEnum("onboarding_goals", [
   "clarify_scope",
   "manage_change_requests",
   "protect_profitability",
-  "protect_timelines",
   "track_commitments",
-  "other",
 ])
 
 export const deliveryModelEnum = t.pgEnum("delivery_models", [
   "fixed_scope",
   "time_and_materials",
   "retainer",
+])
+
+export const industryEnum = t.pgEnum("industry", [
+  "software_development",
+  "it_services",
+  "design_creative",
+  "marketing_advertising",
+  "writing_content",
+  "photography_video",
+  "architecture",
+  "interior_design",
+  "engineering",
+  "consulting",
+  "accounting_bookkeeping",
+  "legal_services",
+  "event_planning",
+  "virtual_assistance",
+  "coaching_training",
+  "other",
 ])
 
 // TODO: The rest of the workspace schema will be added here later as we go and lock down the necessary configurations and defaults.
@@ -76,8 +92,9 @@ export const workspace = pgTable(
     currencyCode: t.text("currency_code").default("usd").notNull(),
     countryCode: t.text("country_code").default("US").notNull(),
     fiscalYearStartMonth: t.smallint("fiscal_year_start_month"),
+    industry: industryEnum("industry").notNull(),
     businessStage: businessStageEnum("business_stage")
-      .default("starting_new_business")
+      .default("new_business")
       .notNull(),
     goals: onboardingGoalEnum("goals").array().notNull().default([]),
     deliveryModel: deliveryModelEnum("delivery_model")
@@ -105,28 +122,6 @@ export const workspace = pgTable(
     t.index("workspaces_countryCode_idx").on(table.countryCode),
     t.index("workspaces_setupRequired_idx").on(table.setupRequired),
     t.index("workspaces_archivedAt_idx").on(table.archivedAt),
-  ]
-)
-
-export const workspaceServiceType = pgTable(
-  "workspace_service_type",
-  {
-    workspaceId: foreignKeyColumn("workspace_id")
-      .notNull()
-      .references(() => workspace.id, { onDelete: "cascade" }),
-    serviceType: t.text("service_type").notNull(),
-    primary: t.boolean("primary").default(false).notNull(),
-  },
-  (table) => [
-    t.index("workspace_service_type_workspaceId_idx").on(table.serviceType),
-    t.index("workspace_service_type_primary_idx").on(table.primary),
-    t
-      .unique("workspace_service_type_unique_idx")
-      .on(table.workspaceId, table.serviceType),
-    t
-      .unique("workspace_primary_unique_idx")
-      .on(table.workspaceId, table.primary),
-    t.primaryKey({ columns: [table.workspaceId, table.serviceType] }),
   ]
 )
 
@@ -183,15 +178,10 @@ export const workspacePolicy = pgTable(
 )
 
 export const WorkspaceSchema = createSelectSchema(workspace)
-export const WorkspaceServiceTypeSchema =
-  createSelectSchema(workspaceServiceType)
 export const BusinessEntitySchema = createSelectSchema(businessEntity)
 export const WorkspacePolicySchema = createSelectSchema(workspacePolicy)
 
 export type WorkspaceResponse = ReturnType<typeof WorkspaceSchema.parse>
-export type WorkspaceServiceTypeResponse = ReturnType<
-  typeof WorkspaceServiceTypeSchema.parse
->
 export type BusinessEntityResponse = ReturnType<
   typeof BusinessEntitySchema.parse
 >
