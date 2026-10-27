@@ -23,6 +23,7 @@ type Props = {
   disabled?: boolean
   isInvalid?: boolean
   placeholder?: string
+  size?: "default" | "lg" | "2xl"
   className?: string
   popupClassName?: string
   searchPlaceholder?: string
@@ -38,6 +39,7 @@ export function CountrySelector({
   disabled = false,
   isInvalid = false,
   placeholder = "Select country",
+  size = "lg",
   className,
   searchPlaceholder = "Search country...",
   emptyMessage = "No country found.",
@@ -58,11 +60,12 @@ export function CountrySelector({
         render={
           <Button
             className={cn(
-              "w-full justify-between rounded-md px-2 text-tiny font-medium! after:rounded-md",
+              "w-full justify-between rounded-md px-2 text-tiny font-medium! after:rounded-md data-[size=2xl]:rounded-lg data-[size=2xl]:text-sm data-[size=2xl]:after:rounded-lg",
               className
             )}
             variant="outline"
-            size="lg"
+            size={size}
+            data-size={size}
           />
         }
         id={id}
@@ -71,7 +74,7 @@ export function CountrySelector({
         aria-invalid={isInvalid}
       >
         {value ? (
-          <span className="flex items-center gap-2 truncate">
+          <span className="flex items-center gap-2 truncate text-foreground">
             <span>{countries[value].emoji}</span>
             <span>{countries[value].name}</span>
           </span>

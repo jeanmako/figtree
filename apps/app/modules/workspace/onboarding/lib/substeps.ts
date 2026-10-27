@@ -1,6 +1,6 @@
 import type { OnboardingParams } from "./search-params"
 
-export const ANSWER_SUBSTEPS = ["model", "industry", "goals", "stage"] as const
+export const ANSWER_SUBSTEPS = ["stage", "industry", "model", "goals"] as const
 export type AnswerSubstep = (typeof ANSWER_SUBSTEPS)[number]
 export type WorkspaceSubstep = AnswerSubstep | "details"
 

@@ -37,16 +37,16 @@ export function OnboardingStepCard({
           <div className="flex items-center justify-between">
             <Button
               type="button"
-              disabled={canGoBackSubstep}
+              disabled={!canGoBackSubstep}
               variant="ghost"
               onClick={backSubstep}
             >
-              <Icons.chevronLeft className="size-3.75" />
+              <Icons.arrowLeft className="size-3.75" />
               Back
             </Button>
             <Button type="submit" form={formId} variant="ghost">
               {nextLabel}
-              <Icons.chevronRight className="size-3.75" />
+              <Icons.arrowRight className="size-3.75" />
             </Button>
           </div>
         }
