@@ -50,7 +50,7 @@ export const onboardingGoalEnum = t.pgEnum("onboarding_goals", [
   "track_commitments",
 ])
 
-export const deliveryModelEnum = t.pgEnum("delivery_models", [
+export const engagementModelEnum = t.pgEnum("engagement_models", [
   "fixed_scope",
   "time_and_materials",
   "retainer",
@@ -97,7 +97,7 @@ export const workspace = pgTable(
       .default("new_business")
       .notNull(),
     goals: onboardingGoalEnum("goals").array().notNull().default([]),
-    deliveryModel: deliveryModelEnum("delivery_model")
+    deliveryModel: engagementModelEnum("delivery_model")
       .array()
       .notNull()
       .default([]),

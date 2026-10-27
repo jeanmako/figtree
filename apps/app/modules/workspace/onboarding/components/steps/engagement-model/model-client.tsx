@@ -36,7 +36,7 @@ export const ModelClient = withForm({
                 e.stopPropagation()
                 group.handleSubmit()
               }}
-              className="mb-4 w-full space-y-4"
+              className="mb-4 w-full"
             >
               <form.AppField name="model.deliveryModel">
                 {(field) => (

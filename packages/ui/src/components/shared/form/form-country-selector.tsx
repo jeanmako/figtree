@@ -11,13 +11,14 @@ import { useFieldContext } from "@figtree/ui/hooks/form-hook"
 
 import type { CountryCode } from "@figtree/utils/constants/countries"
 
-type CountrySelectorProps = FormControlProps & {
+type CountrySelectorProps = Omit<FormControlProps, "size"> & {
+  size?: "default" | "lg" | "2xl"
   searchPlaceholder?: string
   emptyMessage?: string
   popupClassName?: string
 }
 
-export function FormCountrySelector(props: CountrySelectorProps) {
+export function FormCountrySelector({ size, ...props }: CountrySelectorProps) {
   const field = useFieldContext<CountryCode>()
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
 
@@ -25,6 +26,7 @@ export function FormCountrySelector(props: CountrySelectorProps) {
     <FormBase {...props}>
       <CountrySelector
         name={field.name}
+        size={size}
         id={props.id ?? field.name}
         disabled={props.disabled}
         isInvalid={isInvalid}

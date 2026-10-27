@@ -27,7 +27,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "antialiased",
+        "overflow-hidden antialiased",
         fontMono.variable,
         "font-sans",
         inter.variable

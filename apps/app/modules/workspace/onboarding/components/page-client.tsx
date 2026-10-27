@@ -6,6 +6,8 @@ import {
   GoalsClient,
   StageClient,
   ModelClient,
+  IndustryClient,
+  DetailsClient,
 } from "@/modules/workspace/onboarding/components/steps"
 import { useOnboardingProgress } from "@/modules/workspace/onboarding/hooks/use-onboarding-progress"
 import type { WorkspaceSubstep } from "@/modules/workspace/onboarding/lib/substeps"
@@ -18,10 +20,10 @@ type StepProps = ComponentProps<typeof GoalsClient>
 
 const SUBSTEPS: Record<WorkspaceSubstep, ComponentType<StepProps>> = {
   stage: StageClient,
-  industry: StageClient,
+  industry: IndustryClient,
   model: ModelClient,
   goals: GoalsClient,
-  details: GoalsClient,
+  details: DetailsClient,
 }
 
 export function WorkspaceOnboarding() {

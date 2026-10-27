@@ -17,7 +17,7 @@ export const StackedCard = ({
   footer,
 }: CardProps) => {
   return (
-    <div className="relative mt-5 h-fit w-full">
+    <div className="relative mt-3 h-fit w-full">
       {/* decorative back layers */}
       <div
         aria-hidden
@@ -42,7 +42,7 @@ export const StackedCard = ({
 
       {/* real card */}
       <div
-        className={`${surface} z-3 flex flex-col justify-start px-7 pt-7 pb-4`}
+        className={`${surface} z-3 flex flex-col justify-start px-7 pt-5 pb-4`}
       >
         <div>
           <Text as="h2" variant="bodyXl" fontWeight="bold" tone="special">
@@ -59,7 +59,7 @@ export const StackedCard = ({
             </Text>
           )}
         </div>
-        <div className="mt-5">{children}</div>
+        <div className="mt-4">{children}</div>
         {footer && <div className="mt-auto">{footer}</div>}
       </div>
     </div>

@@ -1,4 +1,8 @@
 import { Goal, Model, Stage } from "@figtree/modules/workspace/types"
+import {
+  supportedIndustries,
+  SupportedIndustrySlug,
+} from "@figtree/utils/constants/industries"
 
 export const GOAL_OPTIONS: {
   value: Goal
@@ -22,12 +26,6 @@ export const GOAL_OPTIONS: {
     description: "Handle new requests and changes to agreed work.",
   },
   {
-    value: "protect_timelines",
-    title: "Protect profitability and timelines",
-    description:
-      "Keep changes from quietly affecting your margins or deadlines.",
-  },
-  {
     value: "track_commitments",
     title: "Keep agreements and responsibilities clear",
     description:
@@ -36,7 +34,7 @@ export const GOAL_OPTIONS: {
 ]
 
 export const STAGE_OPTIONS: { value: Stage; title: string }[] = [
-  { value: "starting_new_business", title: "New business or idea" },
+  { value: "new_business", title: "New business or idea" },
   { value: "existing_business", title: "Existing business" },
 ]
 
@@ -62,3 +60,23 @@ export const MODEL_OPTIONS: {
       "Work billed based on time spent and materials or expenses incurred, as agreed.",
   },
 ]
+
+const INDUSTRIES = {
+  software_development:
+    "Web applications, mobile apps, custom software, API development",
+  it_services:
+    "IT implementation, system integration, cloud setup, technical support",
+  design_creative:
+    "Brand identity, graphic design, UI/UX design, illustration, motion, animation",
+  marketing_advertising:
+    "Digital marketing, advertising campaigns, SEO, marketing strategy",
+  writing_content: "Website copy, blog articles, technical writing, editing",
+  photography_video:
+    "Commercial photography, product photography, video shoots, video editing",
+  other: "Services that don’t fit into the listed industries",
+} satisfies Record<SupportedIndustrySlug, string>
+
+export const INDUSTRY_OPTIONS = supportedIndustries.map((industry) => ({
+  ...industry,
+  description: INDUSTRIES[industry.value],
+}))

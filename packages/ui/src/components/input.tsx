@@ -27,7 +27,7 @@ export function Input({
     "placeholder:text-quieter",
     "outline-none",
     size === "sm" && "h-7 text-tiny",
-    size === "lg" && "h-10 px-2.5 text-sm",
+    size === "lg" && "h-11 px-2.5 text-sm",
     props.type === "search" &&
       "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
     props.type === "file" &&
@@ -39,7 +39,7 @@ export function Input({
       className={
         cn(
           !unstyled && [
-            "relative inline-flex w-full rounded-md bg-quietest text-tiny font-medium has-disabled:opacity-64 dark:not-in-data-[slot=group]:bg-clip-border",
+            "relative inline-flex w-full rounded-md bg-quietest text-tiny font-medium has-disabled:opacity-64 data-[size=lg]:rounded-lg dark:not-in-data-[slot=group]:bg-clip-border",
             "shadow-input transition-shadow has-[:disabled,:focus-visible]:shadow-none",
             "has-focus-visible:ring-1 has-focus-visible:ring-ring",
             "has-aria-invalid:bg-destructive-chill has-aria-invalid:text-destructive-foreground has-aria-invalid:shadow-input-critical",

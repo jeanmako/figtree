@@ -29,7 +29,7 @@ const buttonVariants = cva(
         sm: "h-6 px-2",
         xl: "h-8 px-4 text-base [&_svg:not([class*='size-'])]:size-4.5",
         "2xl":
-          "h-11 rounded-md px-4 text-sm font-semibold [&_svg:not([class*='size-'])]:size-5",
+          "h-11 rounded-lg px-4 text-sm font-semibold [&_svg:not([class*='size-'])]:size-5",
         xs: "h-5 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
       },
       variant: {
