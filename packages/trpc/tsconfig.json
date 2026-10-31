@@ -1,0 +1,12 @@
+{
+  "extends": "@figtree/typescript-config/base.json",
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true
+  },
+  "exclude": ["node_modules"]
+}

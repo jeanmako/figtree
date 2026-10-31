@@ -20,13 +20,11 @@ export const AuthLayoutWrapper = ({ children }: Props) => {
       <div className="flex min-h-screen w-full flex-col">
         <header
           className={cn(
-            "flex shrink-0 flex-col items-center pt-24",
-            pathname === "/login"
-              ? "pt-30"
-              : pathname.startsWith("/onboarding") && "pt-12"
+            "flex shrink-0 flex-col items-center pt-12",
+            pathname === "/login" && "pt-10"
           )}
         >
-          <div className="inset-s-9 absolute top-6">
+          <div className="inset-s-8 absolute top-5">
             <Icons.logoWithText className="h-6 w-auto text-foreground-inverse" />
           </div>
         </header>

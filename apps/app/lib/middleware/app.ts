@@ -17,6 +17,8 @@ export async function AppMiddleware(req: NextRequest) {
     forceDb,
   })
 
+  console.log(session?.user.id)
+
   const defaultWorkspace = session?.user.defaultWorkspaceSlug
 
   if (!session && !isAuthRoute(path)) {

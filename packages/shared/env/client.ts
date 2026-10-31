@@ -3,6 +3,7 @@ import { z } from "zod"
 
 export const clientEnv = createEnv({
   clientPrefix: "NEXT_PUBLIC_",
+  emptyStringAsUndefined: true,
   client: {
     NEXT_PUBLIC_APP_DOMAIN: z.string().nonempty(),
     NEXT_PUBLIC_APP_URL: z.string().nonempty(),

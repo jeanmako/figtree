@@ -11,9 +11,9 @@
     "@figtree/shared": "workspace:*",
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.38.4",
-    "react": "^19.3.0",
+    "react": "catalog:",
     "resend": "6.6.0",
-    "zod": "^4.6.2"
+    "zod": "catalog:"
   },
   "peerDependencies": {
     "next": "16.3.5"
@@ -21,10 +21,10 @@
   "devDependencies": {
     "@figtree/eslint-config": "workspace:*",
     "@figtree/typescript-config": "workspace:*",
-    "@types/node": "^25.9.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
     "next": "16.3.5",
-    "typescript": "^7.0.2"
+    "typescript": "catalog:"
   },
   "exports": {
     "./*": "./*.ts",
