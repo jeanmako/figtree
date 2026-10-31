@@ -12,15 +12,15 @@
   "devDependencies": {
     "@figtree/eslint-config": "workspace:*",
     "@figtree/typescript-config": "workspace:*",
-    "@types/node": "^25.9.5",
-    "typescript": "^7.0.2"
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
   },
   "dependencies": {
     "@sindresorhus/slugify": "^3.0.1",
     "@t3-oss/env-core": "^0.13.11",
     "decimal.js": "^10.6.0",
     "libphonenumber-js": "^1.13.12",
-    "zod": "^4.5.4"
+    "zod": "catalog:"
   },
   "exports": {
     "./env/client": "./env/client.ts",

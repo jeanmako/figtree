@@ -20,18 +20,21 @@
     "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
     "@figtree/shared": "workspace:*",
-    "fastify": "^5.8.5",
+    "@figtree/trpc": "workspace:*",
+    "better-auth": "catalog:",
+    "fastify": "catalog:",
     "fastify-plugin": "^5.1.0",
     "fastify-type-provider-zod": "^6.1.0",
-    "tsx": "^4.21.0",
-    "zod": "^4.6.2"
+    "@trpc/server": "catalog:",
+    "tsx": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@figtree/eslint-config": "workspace:^",
     "@figtree/typescript-config": "workspace:*",
-    "@types/node": "^24.12.2",
+    "@types/node": "catalog:",
     "dotenv": "^17.4.2",
     "dotenv-cli": "^11.0.0",
-    "typescript": "^7.0.2"
+    "typescript": "catalog:"
   }
 }

@@ -7,7 +7,7 @@ import {
 } from "better-auth/client/plugins"
 
 const authClient = createAuthClient({
-  baseURL: "http://localhost:4000",
+  // baseURL: "http://localhost:4000",
   plugins: [
     organizationClient(),
     adminClient(),

@@ -60,7 +60,7 @@ export function LoginPageClient({
   const pending = form.state.isSubmitting
   return (
     <Card className="w-full max-w-100 border-0">
-      <CardContent>
+      <CardContent className="px-5 pt-4">
         <div className="flex w-full flex-col">
           <Heading
             variant="lg"

@@ -2,10 +2,12 @@ import { createEnv } from "@t3-oss/env-core"
 import { z } from "zod"
 
 export const serverEnv = createEnv({
+  emptyStringAsUndefined: true,
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]),
     PORT: z.coerce.number().default(4000),
     CLIENT_ORIGIN: z.string().default("http://localhost:3000"),
+    SERVER_API_URL: z.string().nonempty(),
     DATABASE_URL: z.url(),
     DATABASE_PASSWORD: z.string().nonempty(),
     UPSTASH_REDIS_REST_URL: z.url(),
@@ -22,6 +24,7 @@ export const serverEnv = createEnv({
     NODE_ENV: process.env.NODE_ENV,
     PORT: process.env.PORT,
     CLIENT_ORIGIN: process.env.CLIENT_ORIGIN,
+    SERVER_API_URL: process.env.SERVER_API_URL,
     DATABASE_URL: process.env.DATABASE_URL,
     DATABASE_PASSWORD: process.env.DATABASE_PASSWORD,
     UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
