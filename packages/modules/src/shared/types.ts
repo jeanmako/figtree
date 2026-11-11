@@ -1,0 +1,20 @@
+import { Auth } from "@figtree/auth/types"
+import type { Database } from "@figtree/db"
+
+export type Logger = { error: (obj: object, msg?: string) => void }
+
+export type Actor = { userId: string; email: string; headers: Headers }
+
+export type AuthApi<K extends keyof Auth["api"]> = { api: Pick<Auth["api"], K> }
+
+export type WorkspaceActor = Actor & {
+  workspaceId: string
+  role: string
+  memberId: string
+}
+
+export type Deps = {
+  db: Database
+  auth: Auth
+  logger: Logger
+}

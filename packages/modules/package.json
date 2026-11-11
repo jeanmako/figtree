@@ -5,10 +5,15 @@
   "type": "module",
   "description": "Shared modules for Figtree",
   "dependencies": {
+    "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
     "@figtree/lib": "workspace:*",
     "@figtree/shared": "workspace:*",
     "@figtree/utils": "workspace:*",
+    "@sindresorhus/slugify": "catalog:",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "unique-username-generator": "^1.5.1",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -18,7 +23,9 @@
     "typescript": "catalog:"
   },
   "exports": {
-    "./workspace/types": "./workspace/types/index.ts",
-    "./workspace/validators": "./workspace/validators/index.ts"
+    "./workspace/types": "./src/workspace/types/index.ts",
+    "./workspace/validators": "./src/workspace/validators/index.ts",
+    ".": "./src/index.ts",
+    "./shared/types": "./src/shared/types.ts"
   }
 }

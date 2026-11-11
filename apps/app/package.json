@@ -19,7 +19,7 @@
     "@figtree/trpc": "workspace:*",
     "@figtree/ui": "workspace:*",
     "@figtree/utils": "workspace:*",
-    "@sindresorhus/slugify": "^3.0.1",
+    "@sindresorhus/slugify": "catalog:",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "catalog:",
     "@trpc/client": "catalog:",

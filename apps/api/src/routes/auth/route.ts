@@ -1,7 +1,14 @@
 import { FastifyPluginAsync } from "fastify"
-import { auth } from "@figtree/auth/auth"
+import { Auth } from "@figtree/auth/types"
 
-const authRoutes: FastifyPluginAsync = async (fastify) => {
+type AuthRoutesOptions = {
+  auth: Auth
+}
+
+const authRoutes: FastifyPluginAsync<AuthRoutesOptions> = async (
+  fastify,
+  { auth }
+) => {
   fastify.route({
     method: ["GET", "POST"],
     url: "/*",

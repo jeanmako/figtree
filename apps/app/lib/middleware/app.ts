@@ -13,12 +13,18 @@ export async function AppMiddleware(req: NextRequest) {
 
   const forceDb = isSensitiveRoute(path)
 
-  const session = await getMiddlewareSession(req, {
-    forceDb,
-  })
+  const lookup = await getMiddlewareSession(req, { forceDb })
 
-  console.log(session?.user.id)
+  // API unreachable: a 503 is honest. Redirecting to /login would be wrong, since
+  // login depends on the same API and the user did nothing wrong.
+  if (!lookup.ok) {
+    return new NextResponse("Service temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "5" },
+    })
+  }
 
+  const session = lookup.session
   const defaultWorkspace = session?.user.defaultWorkspaceSlug
 
   if (!session && !isAuthRoute(path)) {

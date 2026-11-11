@@ -9,39 +9,44 @@ export const DetailsClient = withForm({
   ...wizardFormOpts,
   render: function Render({ form }) {
     return (
-      <OnboardingStepCard
-        formId="details-step"
-        title="Almost done! Let's set up your workspace"
-        description="You can change this anytime"
-        nextLabel="Get started"
-      >
-        <form.FormGroup
-          name="details"
-          validators={{ onDynamic: createWorkspaceWithOrgNameSchema }}
-          onGroupSubmit={() => form.handleSubmit()}
-        >
-          {(group) => (
-            <form
-              id="details-step"
-              onSubmit={(e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                group.handleSubmit()
-              }}
-              className="mb-4 w-full space-y-5"
+      <form.Subscribe selector={(s) => s.isSubmitting}>
+        {(isSubmitting) => (
+          <OnboardingStepCard
+            formId="details-step"
+            title="Almost done! Let's set up your workspace"
+            description="You can change this anytime"
+            nextLabel={isSubmitting ? "Creating…" : "Create workspace"}
+            disabled={isSubmitting}
+          >
+            <form.FormGroup
+              name="details"
+              validators={{ onDynamic: createWorkspaceWithOrgNameSchema }}
+              onGroupSubmit={() => form.handleSubmit()}
             >
-              <form.AppField name="details.name">
-                {(field) => (
-                  <field.Input size="lg" placeholder="Workspace name" />
-                )}
-              </form.AppField>
-              <form.AppField name="details.countryCode">
-                {(field) => <field.CountrySelector size="2xl" />}
-              </form.AppField>
-            </form>
-          )}
-        </form.FormGroup>
-      </OnboardingStepCard>
+              {(group) => (
+                <form
+                  id="details-step"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    group.handleSubmit()
+                  }}
+                  className="mb-4 w-full space-y-5"
+                >
+                  <form.AppField name="details.name">
+                    {(field) => (
+                      <field.Input size="lg" placeholder="Workspace name" />
+                    )}
+                  </form.AppField>
+                  <form.AppField name="details.countryCode">
+                    {(field) => <field.CountrySelector size="2xl" />}
+                  </form.AppField>
+                </form>
+              )}
+            </form.FormGroup>
+          </OnboardingStepCard>
+        )}
+      </form.Subscribe>
     )
   },
 })

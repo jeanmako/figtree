@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import "server-only"
+
 import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query"
 import { createTRPCClient, httpLink, loggerLink } from "@trpc/client"
 import {
@@ -35,7 +35,7 @@ async function forwardedHeaders() {
   return cookie ? { cookie } : {}
 }
 
-function makeServerClient() {
+function makeServerClient(extraHeaders: Record<string, string> = {}) {
   return createTRPCClient<AppRouter>({
     links: [
       // Must come first: terminating links never call next()
@@ -49,19 +49,37 @@ function makeServerClient() {
         url: `${API_URL}/trpc`,
         transformer: superjson,
         fetch: fetchWithTimeout,
-        headers: forwardedHeaders, // resolved per call, so one module-level client is safe
+        // Resolved per call, so one module-level client is safe
+        headers: async () => ({
+          ...(await forwardedHeaders()),
+          ...extraHeaders,
+        }),
       }),
     ],
   })
 }
 
-// For route handlers and auth callbacks: serverClient.service.create.mutate(...)
+// For route handlers and auth callbacks: serverClient.workspace.create.mutate(...)
+// No workspace header: only for protectedProcedure calls.
 export const serverClient = makeServerClient()
 
+// Non-workspace server prefetches (onboarding, account)
 export const trpc = createTRPCOptionsProxy<AppRouter>({
   client: serverClient,
   queryClient: getQueryClient,
 })
+
+/**
+ * Server-side tRPC scoped to ONE workspace. Use inside app/[workspace]/**:
+ *   const trpc = workspaceTrpc(slug)
+ * One request = one URL = one slug, so sharing the per-request QueryClient is safe here.
+ */
+export function workspaceTrpc(slug: string) {
+  return createTRPCOptionsProxy<AppRouter>({
+    client: makeServerClient({ "x-workspace-slug": slug }),
+    queryClient: getQueryClient,
+  })
+}
 
 export function HydrateClient({ children }: { children: React.ReactNode }) {
   return (

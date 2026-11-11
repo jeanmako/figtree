@@ -3,6 +3,11 @@ import {
   supportedIndustries,
   SupportedIndustrySlug,
 } from "@figtree/utils/constants/industries"
+import { WizardValues } from "./wizard"
+import {
+  CreateWorkspaceInput,
+  createWorkspaceInputSchema,
+} from "@figtree/modules/workspace/validators"
 
 export const GOAL_OPTIONS: {
   value: Goal
@@ -80,3 +85,15 @@ export const INDUSTRY_OPTIONS = supportedIndustries.map((industry) => ({
   ...industry,
   description: INDUSTRIES[industry.value],
 }))
+
+export function toCreateWorkspaceInput(
+  values: WizardValues
+): CreateWorkspaceInput {
+  return createWorkspaceInputSchema.parse({
+    ...values.stage,
+    ...values.goals,
+    ...values.model,
+    ...values.industry,
+    ...values.details,
+  })
+}

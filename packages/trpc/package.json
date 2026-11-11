@@ -5,13 +5,16 @@
   "description": "The tRPC package for Figtree. It includes the server and client setup.",
   "type": "module",
   "dependencies": {
+    "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
+    "@figtree/lib": "workspace:*",
     "@figtree/utils": "workspace:*",
     "@figtree/shared": "workspace:*",
     "@figtree/modules": "workspace:*",
     "@trpc/server": "catalog:",
     "@trpc/client": "catalog:",
     "@trpc/tanstack-react-query": "catalog:",
+    "better-auth": "catalog:",
     "superjson": "^2.2.6",
     "zod": "catalog:"
   },

@@ -1,0 +1,209 @@
+import type { Database } from "@figtree/db"
+import { FigtreeApiError } from "@figtree/lib/errors"
+import { APIError } from "better-auth/api"
+import { createRepos } from "../../repos"
+import { randomSlug, slugFromName } from "../../shared/slug"
+import type { Actor, AuthApi, Logger } from "../../shared/types"
+import type { CreateWorkspaceInput } from "../validators"
+
+type WorkspaceServiceDeps = {
+  db: Database
+  logger: Logger
+  auth: AuthApi<
+    "createOrganization" | "deleteOrganization" | "checkOrganizationSlug"
+  >
+}
+
+const MAX_RANDOM_SLUG_ATTEMPTS = 5
+
+function mapAuthError(error: unknown, fallback: string): FigtreeApiError {
+  if (error instanceof APIError) {
+    switch (error.statusCode) {
+      case 400:
+        return new FigtreeApiError({
+          code: "bad_request",
+          message: "Invalid request",
+          cause: error,
+        })
+      case 401:
+        return new FigtreeApiError({
+          code: "unauthorized",
+          message: "Sign in required",
+          cause: error,
+        })
+      case 403:
+        return new FigtreeApiError({
+          code: "forbidden",
+          message: "You don't have permission to do this",
+          cause: error,
+        })
+      case 404:
+        return new FigtreeApiError({
+          code: "not_found",
+          message: "Workspace not found",
+          cause: error,
+        })
+      case 409:
+        return new FigtreeApiError({
+          code: "conflict",
+          message: "That workspace URL is taken, try again",
+          cause: error,
+        })
+      case 429:
+        return new FigtreeApiError({
+          code: "rate_limit_exceeded",
+          message: "Too many requests, try again shortly",
+          cause: error,
+        })
+    }
+  }
+  return new FigtreeApiError({
+    code: "internal_server_error",
+    message: fallback,
+    cause: error,
+  })
+}
+
+export function createWorkspaceService({
+  db,
+  auth,
+  logger,
+}: WorkspaceServiceDeps) {
+  function isSlugTakenError(error: unknown): boolean {
+    if (!(error instanceof APIError) || error.statusCode !== 400) return false
+    const code = (error.body as { code?: string } | undefined)?.code
+    // If this version sends a code, it must be the slug one; if it sends none, trust the 400
+    return code === undefined || /SLUG/i.test(code)
+  }
+
+  async function isSlugAvailable(
+    headers: Headers,
+    slug: string
+  ): Promise<boolean> {
+    try {
+      await auth.api.checkOrganizationSlug({ body: { slug }, headers })
+      return true
+    } catch (error) {
+      if (isSlugTakenError(error)) return false
+      throw mapAuthError(error, "Failed to create workspace")
+    }
+  }
+
+  // Name-derived slug first; if empty or taken, random slugs until one is free.
+  async function generateSlug(actor: Actor, name: string): Promise<string> {
+    const fromName = slugFromName(name)
+    if (fromName && (await isSlugAvailable(actor.headers, fromName)))
+      return fromName
+
+    for (let attempt = 0; attempt < MAX_RANDOM_SLUG_ATTEMPTS; attempt++) {
+      const candidate = randomSlug()
+      if (await isSlugAvailable(actor.headers, candidate)) return candidate
+    }
+    throw new FigtreeApiError({
+      code: "conflict",
+      message: "Couldn't find a free workspace URL, try again",
+    })
+  }
+
+  /**
+   * Two systems are written, so this is NOT atomic: Better Auth owns the org and
+   * the owner membership, we own the workspace row. Everything after the org exists
+   * sits inside one try block, so ANY failure compensates by deleting the org.
+   */
+  async function create(actor: Actor, input: CreateWorkspaceInput) {
+    const slug = await generateSlug(actor, input.name)
+
+    // 1. Better Auth creates the org AND the creator's membership (as `creatorRole`)
+    const organization = await auth.api
+      .createOrganization({
+        body: {
+          name: input.name,
+          slug,
+          logo: `https://api.dicebear.com/9.x/thumbs/svg?seed=${encodeURIComponent(slug)}`,
+        },
+        headers: actor.headers,
+      })
+      .catch((error) => {
+        // Check-then-create is racy: someone can claim the slug in between. The name
+        // is already validated, so a 400 here is almost certainly that race.
+        if (isSlugTakenError(error)) {
+          throw new FigtreeApiError({
+            code: "conflict",
+            message: "That workspace URL was just taken, please try again",
+            cause: error,
+          })
+        }
+        throw mapAuthError(error, "Failed to create workspace")
+      })
+
+    if (!organization?.id) {
+      throw new FigtreeApiError({
+        code: "internal_server_error",
+        message: "Failed to create workspace",
+      })
+    }
+
+    try {
+      // accountOwnerId references member.id, not user.id. The membership already
+      // exists, created by step 1, so we read its id from the response.
+      const ownerMember = organization.members?.find(
+        (m) => m?.userId === actor.userId
+      )
+      if (!ownerMember) {
+        throw new FigtreeApiError({
+          code: "internal_server_error",
+          message: "Failed to create workspace",
+        })
+      }
+
+      return await db.transaction(async (tx) => {
+        const repos = createRepos(tx)
+
+        await repos.workspace.insert({
+          email: actor.email,
+          contactEmail: actor.email,
+          ...input.workspace,
+          id: organization.id,
+          accountOwnerId: ownerMember.id,
+        })
+
+        // Re-read so the result has the joined org fields (name, slug, logo).
+        const created = await repos.workspace.findById(organization.id)
+        if (!created) {
+          throw new FigtreeApiError({
+            code: "internal_server_error",
+            message: "Failed to create workspace",
+          })
+        }
+
+        await repos.workspace.setDefaultForUser(actor.userId, created.slug)
+
+        return created
+      })
+    } catch (cause) {
+      await auth.api
+        .deleteOrganization({
+          body: { organizationId: organization.id },
+          headers: actor.headers,
+        })
+        .catch((error) => {
+          logger.error(
+            { err: error, organizationId: organization.id },
+            "Failed to clean up organization after workspace creation failure"
+          )
+        })
+
+      if (cause instanceof FigtreeApiError) throw cause
+
+      throw new FigtreeApiError({
+        code: "internal_server_error",
+        message: "Failed to create workspace",
+        cause,
+      })
+    }
+  }
+
+  return { create }
+}
+
+export type WorkspaceService = ReturnType<typeof createWorkspaceService>

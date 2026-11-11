@@ -2,6 +2,7 @@ import z from "zod"
 import { formOptions, revalidateLogic } from "@tanstack/react-form"
 import type { OnboardingParams } from "./search-params"
 import {
+  createWorkspaceInputSchema,
   createWorkspaceWithOrgNameSchema,
   goalsSchema,
   modelSchema,
@@ -20,20 +21,32 @@ export const industryNullableSchema = z.object({
   industry: z.enum(WorkspaceIndustry).nullable(),
 })
 
-export const wizardSchema = z.object({
-  stage: stageNullableSchema,
-  goals: goalsSchema,
-  model: modelSchema,
-  industry: industryNullableSchema,
-  details: createWorkspaceWithOrgNameSchema,
-})
+export const wizardSchema = z
+  .object({
+    stage: stageNullableSchema,
+    goals: goalsSchema,
+    model: modelSchema,
+    industry: industryNullableSchema,
+    details: createWorkspaceWithOrgNameSchema,
+  })
+  .transform((data) => ({
+    name: data.details.name,
+    workspace: {
+      countryCode: data.details.countryCode,
+      businessStage: data.stage.businessStage,
+      goals: data.goals.goals,
+      engagementModel: data.model.engagementModel,
+      industry: data.industry.industry,
+    },
+  }))
+  .pipe(createWorkspaceInputSchema)
 
-export type WizardValues = z.infer<typeof wizardSchema>
+export type WizardValues = z.input<typeof wizardSchema>
 
 const defaults: WizardValues = {
   stage: { businessStage: null },
   goals: { goals: [] },
-  model: { deliveryModel: [] },
+  model: { engagementModel: [] },
   industry: { industry: null },
   details: { name: "", countryCode: "US" },
 }
@@ -50,7 +63,7 @@ export function toWizardValues(answers: OnboardingParams): WizardValues {
     ...defaults,
     stage: { businessStage: answers.stage ?? defaults.stage.businessStage },
     goals: { goals: answers.goals ?? defaults.goals.goals },
-    model: { deliveryModel: answers.model ?? defaults.model.deliveryModel },
+    model: { engagementModel: answers.model ?? defaults.model.engagementModel },
     industry: { industry: answers.industry ?? defaults.industry.industry },
   }
 }

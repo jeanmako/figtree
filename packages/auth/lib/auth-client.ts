@@ -7,7 +7,7 @@ import {
 } from "better-auth/client/plugins"
 
 const authClient = createAuthClient({
-  // baseURL: "http://localhost:4000",
+  // No baseURL: defaults to this origin + /api/auth, which the rewrite forwards.
   plugins: [
     organizationClient(),
     adminClient(),

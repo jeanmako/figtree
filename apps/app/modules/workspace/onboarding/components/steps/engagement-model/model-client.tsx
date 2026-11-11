@@ -24,7 +24,7 @@ export const ModelClient = withForm({
           validators={{ onDynamic: modelSchema }}
           onGroupSubmit={async () => {
             await answerSubstep({
-              model: form.getFieldValue("model.deliveryModel"),
+              model: form.getFieldValue("model.engagementModel"),
             })
           }}
         >
@@ -38,7 +38,7 @@ export const ModelClient = withForm({
               }}
               className="mb-4 w-full"
             >
-              <form.AppField name="model.deliveryModel">
+              <form.AppField name="model.engagementModel">
                 {(field) => (
                   <field.CheckboxCardGroup>
                     {MODEL_OPTIONS.map((item) => (
