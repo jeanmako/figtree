@@ -12,6 +12,7 @@ type Props = {
   description: string
   formId: string
   nextLabel?: string
+  disabled?: boolean
   children: ReactNode
 }
 
@@ -20,6 +21,7 @@ export function OnboardingStepCard({
   description,
   formId,
   nextLabel = "Next",
+  disabled = false,
   children,
 }: Props) {
   const { canGoBackSubstep, backSubstep } = useOnboardingProgress()
@@ -37,14 +39,19 @@ export function OnboardingStepCard({
           <div className="flex items-center justify-between">
             <Button
               type="button"
-              disabled={!canGoBackSubstep}
+              disabled={!canGoBackSubstep || disabled}
               variant="ghost"
               onClick={backSubstep}
             >
               <Icons.arrowLeft className="size-3.75" />
               Back
             </Button>
-            <Button type="submit" form={formId} variant="ghost">
+            <Button
+              type="submit"
+              form={formId}
+              variant="ghost"
+              disabled={disabled}
+            >
               {nextLabel}
               <Icons.arrowRight className="size-3.75" />
             </Button>

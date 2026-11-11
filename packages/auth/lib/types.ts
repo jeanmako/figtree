@@ -1,7 +1,8 @@
-import { auth } from "./auth"
+import { createAuth } from "./auth"
 
-export type AuthSession = typeof auth.$Infer.Session.session
-export type AuthUser = typeof auth.$Infer.Session.user
+export type Auth = ReturnType<typeof createAuth>
+export type AuthSession = Auth["$Infer"]["Session"]["session"]
+export type AuthUser = Auth["$Infer"]["Session"]["user"]
 
 export type MiddlewareSession = {
   session: AuthSession

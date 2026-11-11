@@ -16,7 +16,7 @@
     "typescript": "catalog:"
   },
   "dependencies": {
-    "@sindresorhus/slugify": "^3.0.1",
+    "@sindresorhus/slugify": "catalog:",
     "@t3-oss/env-core": "^0.13.11",
     "decimal.js": "^10.6.0",
     "libphonenumber-js": "^1.13.12",

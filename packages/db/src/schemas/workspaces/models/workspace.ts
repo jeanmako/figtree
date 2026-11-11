@@ -8,7 +8,11 @@ import {
 } from "../../../helpers"
 import * as t from "drizzle-orm/pg-core"
 import { member, organization } from "./organization"
-import { createSelectSchema } from "drizzle-zod"
+import {
+  createInsertSchema,
+  createSelectSchema,
+  createUpdateSchema,
+} from "drizzle-zod"
 
 export type addressType = {
   address1?: string
@@ -97,7 +101,7 @@ export const workspace = pgTable(
       .default("new_business")
       .notNull(),
     goals: onboardingGoalEnum("goals").array().notNull().default([]),
-    deliveryModel: engagementModelEnum("delivery_model")
+    engagementModel: engagementModelEnum("engagement_model")
       .array()
       .notNull()
       .default([]),
@@ -106,7 +110,7 @@ export const workspace = pgTable(
     phone: t.text("phone"),
     website: t.text("website"),
     description: t.text("description"),
-    address: t.jsonb("address").$type<addressType>().notNull(),
+    address: t.jsonb("address").$type<addressType>(),
     setupRequired: t.boolean("setup_required").default(true).notNull(), // Whether the workspace has completed the initial setup process.
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
@@ -178,10 +182,18 @@ export const workspacePolicy = pgTable(
 )
 
 export const WorkspaceSchema = createSelectSchema(workspace)
+export const WorkspaceCreateSchema = createInsertSchema(workspace)
+export const WorkspaceUpdateSchema = createUpdateSchema(workspace)
 export const BusinessEntitySchema = createSelectSchema(businessEntity)
 export const WorkspacePolicySchema = createSelectSchema(workspacePolicy)
 
 export type WorkspaceResponse = ReturnType<typeof WorkspaceSchema.parse>
+export type WorkspaceCreateInput = ReturnType<
+  typeof WorkspaceCreateSchema.parse
+>
+export type WorkspaceUpdateInput = ReturnType<
+  typeof WorkspaceUpdateSchema.parse
+>
 export type BusinessEntityResponse = ReturnType<
   typeof BusinessEntitySchema.parse
 >

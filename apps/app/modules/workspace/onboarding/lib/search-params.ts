@@ -7,14 +7,14 @@ import {
 import {
   OnboardingGoal,
   BusinessStage,
-  DeliveryModel,
+  EngagementModel,
   WorkspaceIndustry,
 } from "@figtree/modules/workspace/types"
 
 export const onboardingParsers = {
   stage: parseAsStringLiteral(BusinessStage),
   industry: parseAsStringLiteral(WorkspaceIndustry),
-  model: parseAsArrayOf(parseAsStringLiteral(DeliveryModel)),
+  model: parseAsArrayOf(parseAsStringLiteral(EngagementModel)),
   goals: parseAsArrayOf(parseAsStringLiteral(OnboardingGoal)),
 }
 

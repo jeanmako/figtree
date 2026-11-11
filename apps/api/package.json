@@ -19,6 +19,7 @@
     "@fastify/cors": "^11.2.0",
     "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
+    "@figtree/modules": "workspace:*",
     "@figtree/shared": "workspace:*",
     "@figtree/trpc": "workspace:*",
     "better-auth": "catalog:",

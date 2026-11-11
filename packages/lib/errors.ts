@@ -1,4 +1,4 @@
-import z from "zod"
+import { z } from "zod"
 
 export const ErrorCodes = {
   bad_request: 400,
@@ -17,31 +17,31 @@ export const ErrorCodes = {
 
 export type ErrorCodeKey = keyof typeof ErrorCodes
 
+export type ErrorStatusCode = (typeof ErrorCodes)[ErrorCodeKey]
+
 export const ErrorCode = z.enum(
   Object.keys(ErrorCodes) as [ErrorCodeKey, ...ErrorCodeKey[]]
 )
 
 export class FigtreeApiError extends Error {
   public readonly code: ErrorCodeKey
-  public readonly statusCode: number
+  public readonly statusCode: ErrorStatusCode
 
-  constructor({ code, message }: { code: ErrorCodeKey; message: string }) {
-    super(message)
+  constructor({
+    code,
+    message,
+    cause,
+  }: {
+    code: ErrorCodeKey
+    message: string
+    cause?: unknown
+  }) {
+    super(message, { cause })
+
     this.name = "FigtreeApiError"
     this.code = code
-    this.statusCode = ErrorCodes[code] // resolved once, carried on the error
-  }
-}
+    this.statusCode = ErrorCodes[code]
 
-export const parseRequestBody = async (req: Request) => {
-  try {
-    return await req.json()
-  } catch (e) {
-    console.error(e)
-    throw new FigtreeApiError({
-      code: "bad_request",
-      message:
-        "Invalid JSON format in request body. Please ensure the request body is a valid JSON object.",
-    })
+    Object.setPrototypeOf(this, new.target.prototype)
   }
 }

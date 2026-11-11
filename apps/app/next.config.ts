@@ -1,3 +1,4 @@
+// next.config.ts
 import type { NextConfig } from "next"
 
 // Internal address first (server-to-server), public URL as fallback.
@@ -11,8 +12,17 @@ if (!apiUrl) {
 }
 
 const nextConfig: NextConfig = {
-  // Workspace packages that export TypeScript source must be compiled by Next
-  transpilePackages: ["@figtree/trpc", "@figtree/ui", "@figtree/shared"],
+  // Workspace packages that export TypeScript source must be compiled by Next.
+  // Includes auth/db/lib because the proxy imports them at runtime.
+  // Drop any that ship compiled output.
+  transpilePackages: [
+    "@figtree/trpc",
+    "@figtree/ui",
+    "@figtree/shared",
+    "@figtree/auth",
+    "@figtree/db",
+    "@figtree/lib",
+  ],
 
   async rewrites() {
     return [
