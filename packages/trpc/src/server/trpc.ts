@@ -103,23 +103,38 @@ export const protectedProcedure = procedure.use(({ ctx, next }) => {
 /**
  * TIER 2: tenancy. The ONLY place a WorkspaceActor is minted. Establishes who and
  * where; what the role may do is checked in services (requirePermission/requireRole).
-export const workspaceProcedure = protectedProcedure.use(async ({ ctx, next }) => {
-  const workspaceId = ctx.session.activeOrganizationId
-  if (!workspaceId) {
-    throw new FigtreeApiError({ code: "forbidden", message: "No active workspace" })
-  }
+ */
+export const workspaceProcedure = protectedProcedure.use(
+  async ({ ctx, next }) => {
+    /** This only workspace as long as we keep updating the active workspace with the setActive mutation.
+     * We may need to find a better way to get the workspaceId from the request, maybe from the slug in the url. */
 
-  const membership = await ctx.modules.workspace.getMembership(ctx.user.id, workspaceId)
-  if (!membership) {
-    throw new FigtreeApiError({ code: "forbidden", message: "Not a member of this workspace" })
-  }
+    const workspaceSlug = ctx.headers.get("x-workspace-slug")
 
-  const actor: WorkspaceActor = {
-    ...ctx.actor,
-    workspaceId,
-    role: membership.role,
-    memberId: membership.id,
+    if (!workspaceSlug) {
+      throw new FigtreeApiError({
+        code: "not_found",
+        message: "Workspace not found",
+      })
+    }
+
+    const membership = await ctx.modules.workspace.getMembership(
+      ctx.user.id,
+      workspaceSlug as string
+    )
+    if (!membership) {
+      throw new FigtreeApiError({
+        code: "not_found",
+        message: "Workspace not found",
+      })
+    }
+
+    const actor: WorkspaceActor = {
+      ...ctx.actor,
+      workspaceId: membership.workspaceId,
+      role: membership.role,
+      memberId: membership.id,
+    }
+    return next({ ctx: { actor } }) // narrows ctx.actor from Actor to WorkspaceActor
   }
-  return next({ ctx: { actor } }) // narrows ctx.actor from Actor to WorkspaceActor
-})
-    */
+)

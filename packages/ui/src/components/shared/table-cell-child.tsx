@@ -107,12 +107,7 @@ export function TableCellChild<T extends React.ElementType = "span">({
 
   if (variant === "badge") {
     return (
-      <Badge
-        variant={badgeVariant}
-        size="sm"
-        className={htmlProps.className}
-        {...props}
-      >
+      <Badge variant={badgeVariant} className={htmlProps.className} {...props}>
         {content}
       </Badge>
     )

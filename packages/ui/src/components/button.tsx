@@ -1,13 +1,12 @@
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import type * as React from "react"
+
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@figtree/ui/components/tooltip"
-import type * as React from "react"
-
 import { cn } from "@figtree/ui/lib/utils"
 
 const buttonVariants = cva(
@@ -19,7 +18,7 @@ const buttonVariants = cva(
     },
     variants: {
       size: {
-        default: "h-7 px-2.5",
+        default: "h-7 px-3",
         icon: "size-7",
         "icon-lg": "size-7.5",
         "icon-sm": "size-6 [&_svg:not([class*='size-'])]:size-3.5",
@@ -51,7 +50,8 @@ const buttonVariants = cva(
   }
 )
 
-export interface ButtonProps extends useRender.ComponentProps<"button"> {
+export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> & {
+  className?: string
   variant?: VariantProps<typeof buttonVariants>["variant"]
   size?: VariantProps<typeof buttonVariants>["size"]
   tooltip?: React.ReactNode
@@ -64,36 +64,54 @@ function Button({
   className,
   variant,
   size,
-  render,
   tooltip,
   tooltipSide = "top",
   tooltipAlign = "center",
   tooltipDelay,
+  disabled,
   ...props
 }: ButtonProps) {
-  const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>["type"] =
-    render ? undefined : "button"
+  const isIconSize = size?.startsWith("icon") ?? false
+  const ariaLabel =
+    props["aria-label"] ??
+    (isIconSize && typeof tooltip === "string" ? tooltip : undefined)
 
-  const defaultProps = {
-    className: cn(buttonVariants({ className, size, variant })),
-    "data-slot": "button",
-    type: typeValue,
+  const button = (
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ className, size, variant }))}
+      disabled={disabled}
+      {...props}
+      aria-label={ariaLabel}
+    />
+  )
+
+  if (!tooltip) return button
+
+  const content = (
+    <TooltipContent side={tooltipSide} align={tooltipAlign}>
+      {tooltip}
+    </TooltipContent>
+  )
+
+  if (disabled) {
+    return (
+      <Tooltip>
+        <TooltipTrigger
+          delay={tooltipDelay}
+          render={<span className="inline-flex" tabIndex={0} />}
+        >
+          {button}
+        </TooltipTrigger>
+        {content}
+      </Tooltip>
+    )
   }
-
-  const buttonElement = useRender({
-    defaultTagName: "button",
-    props: mergeProps<"button">(defaultProps, props),
-    render,
-  })
-
-  if (!tooltip) return buttonElement
 
   return (
     <Tooltip>
-      <TooltipTrigger render={buttonElement} delay={tooltipDelay} />
-      <TooltipContent side={tooltipSide} align={tooltipAlign}>
-        {tooltip}
-      </TooltipContent>
+      <TooltipTrigger delay={tooltipDelay} render={button} />
+      {content}
     </Tooltip>
   )
 }

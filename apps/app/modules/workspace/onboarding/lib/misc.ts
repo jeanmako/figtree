@@ -97,3 +97,63 @@ export function toCreateWorkspaceInput(
     ...values.details,
   })
 }
+
+/* -------------------------------------------------------------------------- */
+/* Status: everything completion is derived from                              */
+/* -------------------------------------------------------------------------- */
+
+// Computed server-side by `setup.status` (see setup.service.ts). Booleans, not
+// counts: the guide only needs "has any", and it keeps numbers off the wire.
+
+import { z } from "zod"
+
+/**
+ * Output of `setup.status`. Booleans only: the guide needs "does the workspace
+ * have any X", and keeping counts off the wire means nothing to leak or drift.
+ * (A boolean also avoids Date serialization questions for `dismissed`.)
+ */
+export const setupStatusSchema = z.object({
+  /** Setup is an owner task. Everyone else never sees the guide. */
+  canManage: z.boolean(),
+  /** `workspace.setupGuideDismissedAt` is set. */
+  dismissed: z.boolean(),
+
+  hasBusinessProfile: z.boolean(),
+  /** Whether to show the "Invite your team" step at all. */
+  expectsTeam: z.boolean(),
+  hasTeammates: z.boolean(),
+  hasInvoiceSettings: z.boolean(),
+
+  hasService: z.boolean(),
+  hasPackage: z.boolean(),
+
+  hasClient: z.boolean(),
+  hasCommitment: z.boolean(),
+  hasRequest: z.boolean(),
+
+  hasSentInvoice: z.boolean(),
+  hasActiveSubscription: z.boolean(),
+})
+
+export type SetupStatus = z.infer<typeof setupStatusSchema>
+
+/**
+ * Dev-only fixture for building the setup guide UI before `setup.status`
+ * exists. Typed, so the compiler flags it when the real shape changes.
+ * Flip flags to preview other states.
+ */
+export const mockSetupStatus: SetupStatus = {
+  canManage: true,
+  dismissed: false,
+  hasBusinessProfile: false,
+  expectsTeam: false,
+  hasTeammates: false,
+  hasInvoiceSettings: false,
+  hasService: false,
+  hasPackage: false,
+  hasClient: false,
+  hasCommitment: false,
+  hasRequest: false,
+  hasSentInvoice: false,
+  hasActiveSubscription: false,
+}

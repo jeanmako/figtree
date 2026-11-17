@@ -17,7 +17,7 @@ import { cn } from "@figtree/ui/lib/utils"
 import { WorkspaceMenu } from "./workspace-menu"
 
 export function AppSidebar(): React.ReactElement {
-  const { slug } = useParams<{ slug: string }>()
+  const { workspace: slug } = useParams<{ workspace: string }>()
   const pathname = usePathname()
 
   const isSettings = pathname.startsWith(`/${slug}/settings`)

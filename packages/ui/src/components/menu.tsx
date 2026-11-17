@@ -213,7 +213,7 @@ function MenuSubTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
-        "flex h-7.5 items-center gap-2 rounded-sm px-2 text-tiny text-super outline-none data-highlighted:bg-alternative-foreground data-highlighted:text-foreground data-inset:ps-8 data-popup-open:bg-alternative-foreground data-popup-open:text-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4.5",
+        "flex h-7.5 cursor-pointer items-center gap-2 rounded-sm px-2 text-tiny font-medium text-super outline-none data-highlighted:bg-alternative-foreground data-highlighted:text-foreground data-inset:ps-8 data-popup-open:bg-alternative-foreground data-popup-open:text-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4.5",
         className
       )}
       data-inset={inset}
@@ -221,7 +221,7 @@ function MenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ms-auto -me-0.5 opacity-80" />
+      <div className="ms-auto w-4 text-right text-[7px] text-quiet">▶</div>
     </MenuPrimitive.SubmenuTrigger>
   )
 }

@@ -13,7 +13,7 @@ export function Card({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "relative flex flex-col overflow-hidden rounded-xl bg-background text-foreground shadow-100 not-dark:bg-clip-padding",
+      "relative flex flex-col rounded-xl bg-background text-foreground shadow-100 not-dark:bg-clip-padding",
       "before:pointer-events-none before:absolute before:inset-0 before:z-2 before:rounded-[12px] before:shadow-box before:content-['']",
       className
     ),
@@ -181,16 +181,18 @@ export function CardDescription({
   className,
   render,
   ...props
-}: useRender.ComponentProps<"div">): React.ReactElement {
+}: useRender.ComponentProps<"span">): React.ReactElement {
   const defaultProps = {
-    className: cn("text-muted-foreground text-sm", className),
+    className: cn("mt-1 text-left", className),
     "data-slot": "card-description",
   }
 
   return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(defaultProps, props),
-    render,
+    defaultTagName: "span",
+    props: mergeProps<"span">(defaultProps, props),
+    render: (
+      <Text as="span" fontWeight="regular" tone="special" variant="headingSm" />
+    ),
   })
 }
 
