@@ -44,75 +44,75 @@ export const NAV_AREAS: NavAreas = {
         items: [
           {
             label: "Home",
-            url: `/`,
+            url: `/${slug}`,
             icon: Icons.home,
             exactMatch: true,
           },
           {
             label: "Priorities",
-            url: `/priorities`,
+            url: `/${slug}/priorities`,
             icon: Icons.cursor,
           },
           {
             label: "Clients",
-            url: `/clients`,
+            url: `/${slug}/clients`,
             icon: Icons.users,
             subNavigationItems: [
               {
                 label: "Companies",
-                url: `/clients/companies`,
+                url: `/${slug}/clients/companies`,
               },
             ],
           },
           {
             label: "Commitments",
-            url: `/commitments`,
+            url: `/${slug}/commitments`,
             icon: Icons.contract,
           },
           {
             label: "Scope Changes",
-            url: `/scope-changes`,
+            url: `/${slug}/scope-changes`,
             icon: Icons.boundary,
           },
           {
             label: "Projects",
-            url: `/projects`,
+            url: `/${slug}/projects`,
             icon: Icons.box,
           },
           {
             label: "Proposals",
-            url: `/proposals`,
+            url: `/${slug}/proposals`,
             icon: Icons.blog,
           },
           {
             label: "Services",
-            url: `/services`,
+            url: `/${slug}/services`,
             icon: Icons.briefcase,
           },
           {
             label: "Pipeline",
-            url: `/pipeline`,
+            url: `/${slug}/pipeline`,
             icon: Icons.kanban,
           },
           {
             label: "Finance",
-            url: `/finance`,
+            url: `/${slug}/finance`,
             icon: Icons.bank,
             subNavigationItems: [
               {
                 label: "Invoices",
-                url: `/finances/invoices`,
+                url: `/${slug}/finances/invoices`,
               },
             ],
           },
           {
             label: "Analytics",
-            url: `/analytics`,
+            url: `/${slug}/analytics`,
             icon: Icons.chart,
             subNavigationItems: [
               {
                 label: "Reports",
-                url: `/analytics/reports`,
+                url: `/${slug}/analytics/reports`,
               },
             ],
           },

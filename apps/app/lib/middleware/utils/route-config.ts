@@ -26,7 +26,7 @@ const SENSITIVE_WORKSPACE_ROUTES = [
 ] as const
 
 export function isSensitiveRoute(pathname: string): boolean {
-  const [, workspaceSlug, section, page] = pathname.split("/")
+  const [workspaceSlug, section, page] = pathname.split("/")
 
   if (!workspaceSlug || !section || !page) {
     return false
@@ -52,6 +52,8 @@ const WORKSPACE_AGNOSTIC_ROUTES = new Set([
   "/dashboard",
   "/login",
   "/signup",
+  "/workspaces",
+  "/settings",
 ])
 
 export function isWorkspaceAgnosticRoute(pathname: string): boolean {

@@ -1,6 +1,6 @@
 "use client"
 
-import { SlugInput } from "@figtree/ui/components/shared/slug-input"
+import { SlugInput } from "@figtree/ui/components/slug-input"
 import {
   FormBase,
   FormControlProps,

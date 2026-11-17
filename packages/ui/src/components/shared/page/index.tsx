@@ -82,7 +82,7 @@ function PageHeader({
     <header
       data-slot="page-header"
       className={cn(
-        "group/page-header flex h-11 items-center border-b px-2",
+        "group/page-header flex h-11 items-center border-b border-border-subtler px-2",
         visuallyHidden && "sr-only min-h-0",
         className
       )}
@@ -391,6 +391,7 @@ function Page({
                   <PageTitleGroup>
                     {title ? (
                       <PageTitle
+                        className={cn(!hasBreadcrumbs && "ps-2")}
                         metadata={titleMetadata}
                         actionGroups={titleActionGroups}
                       >

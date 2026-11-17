@@ -34,6 +34,8 @@ export async function WorkspacesMiddleware(req: NextRequest, user: AuthUser) {
 
   const defaultWorkspace = user.defaultWorkspaceSlug
 
+  console.log(defaultWorkspace, "defaultWorkspace")
+
   // If user has a default workspace, redirect them to it.
   if (defaultWorkspace) {
     let redirectPath = path

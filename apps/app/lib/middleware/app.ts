@@ -4,7 +4,11 @@ import type { AuthUser } from "@figtree/auth/types"
 
 import { getMiddlewareSession } from "./utils/get-session"
 import { parse } from "./utils/parse-request"
-import { isAuthRoute, isSensitiveRoute } from "./utils/route-config"
+import {
+  isAuthRoute,
+  isSensitiveRoute,
+  isWorkspaceAgnosticRoute,
+} from "./utils/route-config"
 import { WorkspacesMiddleware } from "./workspaces"
 import { appRedirect } from "./utils/app-redirect"
 
@@ -50,7 +54,7 @@ export async function AppMiddleware(req: NextRequest) {
     ) {
       return NextResponse.redirect(new URL("/onboarding", req.url))
     } else if (
-      ["/login", "/sign-up", "/workspaces", "/settings"].includes(path) ||
+      isWorkspaceAgnosticRoute(path) ||
       path.startsWith("/settings/")
     ) {
       return WorkspacesMiddleware(req, session.user as AuthUser)

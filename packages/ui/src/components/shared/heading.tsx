@@ -5,7 +5,7 @@ type Props = {
   title?: string
   description?: React.ReactNode
   className?: string
-  variant?: "sm" | "lg"
+  variant?: "sm" | "lg" | "default"
   addOn?: React.ReactNode
 }
 
@@ -13,7 +13,7 @@ function Heading({
   title,
   description,
   className,
-  variant = "sm",
+  variant = "default",
   addOn,
   withGap = false,
 }: Props & { withGap?: boolean }) {
@@ -34,7 +34,13 @@ function Heading({
           >
             <Text
               as="h3"
-              variant={variant == "sm" ? "bodyLg" : "headingXl"}
+              variant={
+                variant == "sm"
+                  ? "bodyLg"
+                  : variant == "default"
+                    ? "bodyXl"
+                    : "headingXl"
+              }
               className={cn(variant == "sm" ? "leading-5.75" : "text-balance")}
             >
               {title}

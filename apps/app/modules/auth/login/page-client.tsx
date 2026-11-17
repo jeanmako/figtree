@@ -63,7 +63,6 @@ export function LoginPageClient({
       <CardContent className="px-5 pt-4">
         <div className="flex w-full flex-col">
           <Heading
-            variant="lg"
             withGap={true}
             title="Log in"
             description="Continue to Figtree"

@@ -1,4 +1,4 @@
-import { protectedProcedure, router } from "../../trpc"
+import { protectedProcedure, router, workspaceProcedure } from "../../trpc"
 import { createWorkspaceInputSchema } from "@figtree/modules/workspace/validators"
 
 export const workspaceRouter = router({
@@ -7,4 +7,7 @@ export const workspaceRouter = router({
     .mutation(({ ctx, input }) =>
       ctx.modules.workspace.create(ctx.actor, input)
     ),
+  current: workspaceProcedure.query(({ ctx }) =>
+    ctx.modules.workspace.getCurrent(ctx.actor)
+  ),
 })

@@ -3,6 +3,7 @@ import {
   organization,
   WorkspaceCreateInput,
   user,
+  member,
 } from "@figtree/db/schemas"
 import { Executor } from "@figtree/db"
 import { Workspace, WorkspaceCreateOutput } from "../types"
@@ -45,6 +46,35 @@ export function createWorkspaceRepo(db: Executor) {
     return row ? toWorkspace(row) : null
   }
 
+  const findMemberBySlug = async (slug: string, userId: string) => {
+    const [row] = await db
+      .select({
+        id: member.id,
+        role: member.role,
+        workspaceId: organization.id,
+      })
+      .from(organization)
+      .innerJoin(
+        member,
+        and(
+          eq(member.organizationId, organization.id),
+          eq(member.userId, userId)
+        )
+      )
+      .where(eq(organization.slug, slug))
+      .limit(1)
+    return row ?? null
+  }
+
+  const resolveSlugById = async (id: string): Promise<string | null> => {
+    const [row] = await db
+      .select({ slug: organization.slug })
+      .from(organization)
+      .where(eq(organization.id, id))
+      .limit(1)
+    return row?.slug ?? null
+  }
+
   /**
    * Sets the user's default workspace only if they have none (their first workspace).
    * A direct write is fine here: defaultWorkspaceSlug is our own custom column, not
@@ -64,6 +94,8 @@ export function createWorkspaceRepo(db: Executor) {
   return {
     insert,
     findById,
+    findMemberBySlug,
+    resolveSlugById,
     setDefaultForUser,
   }
 }

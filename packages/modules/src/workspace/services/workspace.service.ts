@@ -3,8 +3,9 @@ import { FigtreeApiError } from "@figtree/lib/errors"
 import { APIError } from "better-auth/api"
 import { createRepos } from "../../repos"
 import { randomSlug, slugFromName } from "../../shared/slug"
-import type { Actor, AuthApi, Logger } from "../../shared/types"
+import type { Actor, AuthApi, Logger, WorkspaceActor } from "../../shared/types"
 import type { CreateWorkspaceInput } from "../validators"
+import { Workspace } from "../types"
 
 type WorkspaceServiceDeps = {
   db: Database
@@ -203,7 +204,25 @@ export function createWorkspaceService({
     }
   }
 
-  return { create }
+  async function getCurrent(actor: WorkspaceActor): Promise<Workspace> {
+    // Any member may read. Tenancy is already proven by the WorkspaceActor type.
+    const found = await createRepos(db).workspace.findById(actor.workspaceId)
+    if (!found) {
+      throw new FigtreeApiError({
+        code: "not_found",
+        message: "Workspace not found",
+      })
+    }
+    return found
+  }
+  function getMembership(userId: string, slug: string) {
+    return createRepos(db).workspace.findMemberBySlug(slug, userId)
+  }
+  function resolveWorkspaceSlug(workspaceId: string) {
+    return createRepos(db).workspace.resolveSlugById(workspaceId)
+  }
+
+  return { create, getCurrent, getMembership, resolveWorkspaceSlug }
 }
 
 export type WorkspaceService = ReturnType<typeof createWorkspaceService>

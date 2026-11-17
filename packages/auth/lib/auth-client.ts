@@ -36,4 +36,7 @@ export const {
   forgetPassword,
   resetPassword,
   updateUser,
+  organization,
+  useActiveOrganization,
+  useListOrganizations,
 } = authClient
