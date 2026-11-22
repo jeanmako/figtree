@@ -7,6 +7,7 @@ import {
 } from "@figtree/db/schemas"
 import z from "zod"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
+import { workspaceUpdateProfileSchema } from "../validators"
 
 export const BusinessStage = businessStageEnum.enumValues
 export type Stage = (typeof BusinessStage)[number]
@@ -30,3 +31,7 @@ export type Workspace = {
   createdAt: Date
   updatedAt: Date
 }
+
+export type WorkspaceUpdateProfileInput = z.infer<
+  typeof workspaceUpdateProfileSchema
+>

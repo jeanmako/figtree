@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-import Link from "next/link"
 import { useParams, useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { Button } from "@figtree/ui/components/button"
@@ -17,7 +16,6 @@ import {
 } from "@figtree/ui/components/menu"
 import {
   MenuLinkItem,
-  MenuLinkProvider,
   type MenuLink,
 } from "@figtree/ui/components/shared/navigation/menu-link-item"
 import { Text } from "@figtree/ui/components/text"
@@ -85,18 +83,16 @@ export const WorkspaceMenu = () => {
         </div>
       </MenuTrigger>
       <MenuPopup className="min-w-57!">
-        <MenuLinkProvider linkComponent={Link}>
-          {groups.map((group, i) => (
-            <React.Fragment key={i}>
-              {i > 0 && <MenuSeparator />}
-              <MenuGroup>
-                {group.map((item) => (
-                  <MenuLinkItem key={item.href} {...item} />
-                ))}
-              </MenuGroup>
-            </React.Fragment>
-          ))}
-        </MenuLinkProvider>
+        {groups.map((group, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && <MenuSeparator />}
+            <MenuGroup>
+              {group.map((item) => (
+                <MenuLinkItem key={item.href} {...item} />
+              ))}
+            </MenuGroup>
+          </React.Fragment>
+        ))}
       </MenuPopup>
     </Menu>
   )

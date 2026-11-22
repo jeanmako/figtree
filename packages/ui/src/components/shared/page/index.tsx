@@ -43,8 +43,9 @@ import {
   type PagePrimaryAction,
 } from "./page-actions"
 import { Pagination, type PaginationProps } from "./pagination"
+import { ScrollArea } from "@figtree/ui/components/scroll-area"
 
-const pageVariants = cva("mx-auto flow-root w-full px-4 pt-4 sm:px-6 lg:px-6", {
+const pageVariants = cva("mx-auto flow-root w-full px-4 pt-4 pb-6", {
   variants: {
     width: {
       default: "max-w-none",
@@ -63,7 +64,10 @@ function PageContainer({ className, ...props }: PageContainerProps) {
   return (
     <div
       data-slot="page"
-      className={cn("@container h-full w-full bg-surface", className)}
+      className={cn(
+        "@container relative flex h-full min-h-0 w-full flex-col bg-surface",
+        className
+      )}
       {...props}
     />
   )
@@ -82,7 +86,7 @@ function PageHeader({
     <header
       data-slot="page-header"
       className={cn(
-        "group/page-header flex h-11 items-center border-b border-border-subtler px-2",
+        "group/page-header flex h-11 shrink-0 items-center border-b border-border-subtler px-2",
         visuallyHidden && "sr-only min-h-0",
         className
       )}
@@ -223,15 +227,17 @@ function PageContent({
   ...props
 }: PageContentProps) {
   return (
-    <div
-      data-slot="page-content"
-      className={cn(
-        pageVariants({ width }),
-        spaced && "py-2 @lg:pt-5",
-        className
-      )}
-      {...props}
-    />
+    <ScrollArea className="flex-1">
+      <div
+        data-slot="page-content"
+        className={cn(
+          pageVariants({ width }),
+          spaced && "py-2 @lg:py-5",
+          className
+        )}
+        {...props}
+      />
+    </ScrollArea>
   )
 }
 

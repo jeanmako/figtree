@@ -236,10 +236,7 @@ function SetupGuideHeader({
   return (
     <CardHeader
       data-slot="setup-guide-header"
-      className={cn(
-        "flex flex-row items-start justify-between gap-2",
-        className
-      )}
+      className={cn("items-start", className)}
       {...props}
     />
   )
@@ -275,6 +272,7 @@ function SetupGuideDescription({
   return (
     <CardDescription
       data-slot="setup-guide-description"
+      tone="special"
       className={cn(className)}
       {...props}
     />
