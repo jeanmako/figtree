@@ -251,7 +251,7 @@ function FigtreeSetupGuideInner({
   if (completedCount === items.length) return null
 
   return (
-    <Page width="medium" title="Home" primaryAction={<Button>Save</Button>}>
+    <Page width="medium">
       <Heading title="Good evening, let's get to work" className="mb-2" />
       <SetupGuide
         activeSection={activeSection}

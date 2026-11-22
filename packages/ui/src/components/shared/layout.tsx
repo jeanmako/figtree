@@ -1,12 +1,12 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@figtree/ui/lib/utils";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "@figtree/ui/lib/utils"
 
 export interface LayoutProps {
-  children?: React.ReactNode;
+  children?: React.ReactNode
   /** Auto-wraps children in a single default Section, for the common case of one section per Layout. */
-  sectioned?: boolean;
-  className?: string;
+  sectioned?: boolean
+  className?: string
 }
 
 export function Layout({ children, sectioned, className }: LayoutProps) {
@@ -14,33 +14,33 @@ export function Layout({ children, sectioned, className }: LayoutProps) {
     <LayoutSection>{children}</LayoutSection>
   ) : (
     children
-  );
+  )
   return (
     <div
-      className={cn("flex flex-wrap items-start gap-4 mt-4 w-full", className)}
+      className={cn("mt-4 flex w-full flex-wrap items-start gap-4", className)}
     >
       {content}
     </div>
-  );
+  )
 }
 
 const sectionVariants = cva("min-w-0", {
   variants: {
     variant: {
-      default: "flex-[2_2_30rem]",
-      fullWidth: "basis-full",
-      half: "basis-[50%] grow-0",
-      third: "basis-[30%] grow-0",
+      default: "basis-full",
+      grid: "flex-[2_2_30rem]",
+      half: "grow-0 basis-[50%]",
+      third: "grow-0 basis-[30%]",
     },
   },
   defaultVariants: {
     variant: "default",
   },
-});
+})
 
 export interface SectionProps extends VariantProps<typeof sectionVariants> {
-  children?: React.ReactNode;
-  className?: string;
+  children?: React.ReactNode
+  className?: string
 }
 
 export function LayoutSection({ children, variant, className }: SectionProps) {
@@ -51,5 +51,5 @@ export function LayoutSection({ children, variant, className }: SectionProps) {
     >
       {children}
     </div>
-  );
+  )
 }

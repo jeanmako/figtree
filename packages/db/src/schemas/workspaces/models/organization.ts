@@ -7,7 +7,7 @@ import {
 } from "../../../helpers"
 import { user } from "../../auth.schema"
 import * as t from "drizzle-orm/pg-core"
-import { createSelectSchema } from "drizzle-zod"
+import { createSelectSchema, createUpdateSchema } from "drizzle-zod"
 
 export const organization = pgTable("organization", {
   id: idColumn(IdPrefixes.organization).notNull(),
@@ -59,6 +59,7 @@ export const organizationRole = pgTable("organization_role", {
 })
 
 export const OrganizationSchema = createSelectSchema(organization)
+export const OrganizationUpdateSchema = createUpdateSchema(organization)
 export const MemberSchema = createSelectSchema(member)
 export const InvitationSchema = createSelectSchema(invitation)
 export const OrganizationRoleSchema = createSelectSchema(organizationRole)

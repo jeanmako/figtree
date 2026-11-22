@@ -7,6 +7,7 @@ import {
   WorkspaceIndustry,
 } from "../types"
 import { countryCodes } from "@figtree/utils/constants/countries"
+import { OrganizationUpdateSchema, WorkspaceUpdateSchema } from "@figtree/db"
 
 export const createWorkspaceWithOrgNameSchema = z.object({
   name: z.string().nonempty({ error: "The name is required" }),
@@ -42,6 +43,13 @@ export const createWorkspaceInputSchema = z.object({
       error: "Please select an industry",
     }),
   }),
+})
+
+export const workspaceUpdateProfileSchema = OrganizationUpdateSchema.pick({
+  name: true,
+  slug: true,
+}).extend({
+  website: z.url(),
 })
 
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceInputSchema>

@@ -4,7 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type React from "react"
 import { cn } from "@figtree/ui/lib/utils"
-import { Text } from "./text"
+import { Text, textVariants } from "@figtree/ui/components/text"
 
 export function Card({
   className,
@@ -13,7 +13,7 @@ export function Card({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "relative flex flex-col rounded-xl bg-background text-foreground shadow-100 not-dark:bg-clip-padding",
+      "relative flex flex-col rounded-[12px] bg-background text-foreground shadow-100 not-dark:bg-clip-padding",
       "before:pointer-events-none before:absolute before:inset-0 before:z-2 before:rounded-[12px] before:shadow-box before:content-['']",
       className
     ),
@@ -34,7 +34,9 @@ export function CardFrame({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "relative flex flex-col rounded-2xl border bg-background text-foreground shadow-xs/5 [--clip-bottom:-1rem] [--clip-top:-1rem] not-dark:bg-clip-padding before:pointer-events-none before:absolute before:inset-0 before:rounded-2xl before:bg-surface before:shadow-[0_1px_--theme(--color-black/4%)] has-data-[slot=table-container]:overflow-hidden *:data-[slot=card]:-m-px *:data-[slot=card]:bg-clip-padding *:data-[slot=card]:shadow-none *:data-[slot=card]:[clip-path:inset(var(--clip-top)_1px_var(--clip-bottom)_1px_round_var(--radius-2xl)] *:not-first:data-[slot=card]:rounded-t-xl *:not-last:data-[slot=card]:rounded-b-xl *:data-[slot=card]:before:hidden *:not-first:data-[slot=card]:before:rounded-t-[calc(var(--radius-xl)-1px)] *:not-last:data-[slot=card]:before:rounded-b-[calc(var(--radius-xl)-1px)] *:data-[slot=card]:first:[--clip-top:1px] *:data-[slot=card]:last:[--clip-bottom:1px] *:data-[slot=table-container]:-m-px *:data-[slot=table-container]:w-[calc(100%+2px)] dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
+      "relative flex flex-col rounded-xl bg-surface text-foreground shadow-100 not-dark:bg-clip-padding",
+      "before:pointer-events-none before:absolute before:inset-0 before:z-2 before:rounded-[12px] before:shadow-box before:content-['']",
+      "*:data-[slot=card]:shadow-none *:not-first:data-[slot=card]:border-t *:data-[slot=card]:before:hidden *:first:data-[slot=card]:border-b",
       className
     ),
     "data-slot": "card-frame",
@@ -127,7 +129,15 @@ export function CardFrameFooter({
   ...props
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
-    className: cn("px-6 py-4", className),
+    className: cn(
+      "px-4 py-3",
+      textVariants({
+        variant: "headingSm",
+        tone: "quiet",
+        fontWeight: "regular",
+      }),
+      className
+    ),
     "data-slot": "card-frame-footer",
   }
 
@@ -180,10 +190,13 @@ export function CardTitle({
 export function CardDescription({
   className,
   render,
+  tone = "quiet",
   ...props
-}: useRender.ComponentProps<"span">): React.ReactElement {
+}: useRender.ComponentProps<"span"> & {
+  tone?: "quiet" | "special"
+}): React.ReactElement {
   const defaultProps = {
-    className: cn("mt-1 text-left", className),
+    className: cn(className),
     "data-slot": "card-description",
   }
 
@@ -191,7 +204,13 @@ export function CardDescription({
     defaultTagName: "span",
     props: mergeProps<"span">(defaultProps, props),
     render: (
-      <Text as="span" fontWeight="regular" tone="special" variant="headingSm" />
+      <Text
+        as="p"
+        fontWeight="regular"
+        tone={tone}
+        variant="headingSm"
+        className={cn(className)}
+      />
     ),
   })
 }

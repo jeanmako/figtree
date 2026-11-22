@@ -1,4 +1,3 @@
-// menu-link-item.tsx
 "use client"
 
 import * as React from "react"
@@ -10,6 +9,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
 } from "@figtree/ui/components/menu"
+import { Link } from "@figtree/ui/components/link"
 
 interface MenuLinkBase {
   label: string
@@ -38,34 +38,6 @@ interface MenuLink extends MenuLinkBase {
   submenu?: SubmenuItem[]
 }
 
-const MenuLinkContext = React.createContext<{
-  LinkComponent: React.ElementType
-}>({ LinkComponent: "a" })
-
-interface MenuLinkProviderProps {
-  /** Component used for links, for example `next/link`. Defaults to `"a"`. */
-  linkComponent?: React.ElementType
-  children: React.ReactNode
-}
-
-function MenuLinkProvider({
-  linkComponent = "a",
-  children,
-}: MenuLinkProviderProps) {
-  const value = React.useMemo(
-    () => ({ LinkComponent: linkComponent }),
-    [linkComponent]
-  )
-  return (
-    <MenuLinkContext.Provider value={value}>
-      {children}
-    </MenuLinkContext.Provider>
-  )
-}
-
-const externalProps = (external?: boolean) =>
-  external ? { target: "_blank", rel: "noopener noreferrer" } : {}
-
 function MenuLeaf({
   label,
   href,
@@ -78,16 +50,14 @@ function MenuLeaf({
   selected,
   onClick,
 }: MenuLink) {
-  const { LinkComponent } = React.useContext(MenuLinkContext)
-
   return (
     <MenuItem
       render={
         href != null ? (
-          <LinkComponent
+          <Link
             href={href}
+            external={external}
             tabIndex={disabled ? -1 : undefined}
-            {...externalProps(external)}
           />
         ) : undefined
       }
@@ -133,5 +103,5 @@ function MenuLinkItem(props: MenuLink) {
   )
 }
 
-export { MenuLinkItem, MenuLinkProvider }
-export type { MenuLink, MenuLinkProviderProps, SubmenuItem }
+export { MenuLinkItem }
+export type { MenuLink, SubmenuItem }

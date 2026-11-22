@@ -42,7 +42,7 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   return (
     <FieldPrimitive.Label
       className={cn(
-        "inline-flex w-full items-center gap-2 text-tiny/none! font-medium text-foreground",
+        "inline-flex w-full items-center gap-2 text-tiny/tight font-medium text-foreground",
         className
       )}
       data-slot="field-label"
@@ -57,7 +57,7 @@ function FieldDescription({
 }: FieldPrimitive.Description.Props) {
   return (
     <FieldPrimitive.Description
-      className={cn("text-tiny/tight font-medium text-quiet!", className)}
+      className={cn("text-tiny/tight font-regular text-quiet", className)}
       data-slot="field-description"
       {...props}
     />

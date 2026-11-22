@@ -26,6 +26,7 @@ type Props = {
   name: string
   value?: Timezone
   className?: string
+  size?: "default" | "lg" | "2xl"
   onValueChange: (value: Timezone) => void
   onBlur?: () => void
   disabled?: boolean
@@ -45,6 +46,7 @@ export function TimezoneSelector({
   disabled = false,
   isInvalid = false,
   className,
+  size = "lg",
   popupClassName,
   placeholder = "Select timezone",
   searchPlaceholder = "Search...",
@@ -86,8 +88,12 @@ export function TimezoneSelector({
       <ComboboxTrigger
         render={
           <Button
-            className={cn("w-full justify-between bg-quietest px-2", className)}
-            variant="secondary"
+            className={cn(
+              "w-full justify-between rounded-md px-2 text-tiny font-medium! after:rounded-md data-[size=2xl]:rounded-lg data-[size=2xl]:text-sm data-[size=2xl]:after:rounded-lg",
+              className
+            )}
+            variant="outline"
+            size={size}
           />
         }
         id={id}
