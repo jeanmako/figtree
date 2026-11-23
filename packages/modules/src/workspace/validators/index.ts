@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { WorkspaceUpdateSchema } from "@figtree/db/schemas"
 import {
   BusinessStage,
   EngagementModel,
@@ -7,8 +8,8 @@ import {
   WorkspaceIndustry,
 } from "../types"
 import { countryCodes } from "@figtree/utils/constants/countries"
-import { OrganizationUpdateSchema, WorkspaceUpdateSchema } from "@figtree/db"
-
+import { currencyCodes } from "@figtree/utils/constants/currencies"
+import { httpsUrl, slugValidator } from "../../shared/validators"
 export const createWorkspaceWithOrgNameSchema = z.object({
   name: z.string().nonempty({ error: "The name is required" }),
   countryCode: z.enum(countryCodes, { error: "Please select a country" }),
@@ -45,11 +46,36 @@ export const createWorkspaceInputSchema = z.object({
   }),
 })
 
-export const workspaceUpdateProfileSchema = OrganizationUpdateSchema.pick({
-  name: true,
-  slug: true,
-}).extend({
-  website: z.url(),
+export const updateWorkspaceWithOrgSchema = WorkspaceUpdateSchema.omit({
+  createdAt: true,
+  updatedAt: true,
+  archivedAt: true,
+  id: true,
+  status: true,
+})
+  .extend({
+    name: z.string().trim().min(2).max(64),
+    slug: slugValidator,
+    logo: httpsUrl.nullable(),
+  })
+  .partial()
+  .refine((v) => Object.keys(v).length > 0, "Nothing to update")
+
+export const updateWorkspaceProfileSchema = z
+  .strictObject({
+    // Better Auth organization
+    name: z.string().trim().min(2).max(64),
+    slug: slugValidator,
+    // our workspace table
+    website: httpsUrl.nullable(),
+  })
+  .partial()
+  .refine((v) => Object.keys(v).length > 0, "Nothing to update")
+
+export const changeCurrencyInputSchema = z.strictObject({
+  currencyCode: z.enum(currencyCodes), // check against a real ISO 4217 list
+  // The risk-warning checkbox, enforced here too
+  acknowledged: z.literal(true, { error: "Confirm you understand the impact" }),
 })
 
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceInputSchema>

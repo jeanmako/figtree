@@ -5,13 +5,17 @@ import { createRepos } from "../../repos"
 import { randomSlug, slugFromName } from "../../shared/slug"
 import type { Actor, AuthApi, Logger, WorkspaceActor } from "../../shared/types"
 import type { CreateWorkspaceInput } from "../validators"
-import { Workspace } from "../types"
+import { ChangeCurrencyInput, Workspace } from "../types"
+import { UpdateWorkspaceWithOrgInput } from "../types/index"
 
 type WorkspaceServiceDeps = {
   db: Database
   logger: Logger
   auth: AuthApi<
-    "createOrganization" | "deleteOrganization" | "checkOrganizationSlug"
+    | "createOrganization"
+    | "deleteOrganization"
+    | "checkOrganizationSlug"
+    | "updateOrganization"
   >
 }
 
@@ -204,6 +208,78 @@ export function createWorkspaceService({
     }
   }
 
+  async function updateGeneral(
+    actor: WorkspaceActor,
+    input: UpdateWorkspaceWithOrgInput
+  ): Promise<Workspace> {
+    const { name, logo, slug, ...ownColumns } = input
+
+    return db.transaction(async (tx) => {
+      const repos = createRepos(tx)
+
+      const current = await repos.workspace.findById(actor.workspaceId)
+      if (!current) {
+        throw new FigtreeApiError({
+          code: "not_found",
+          message: "Workspace not found",
+        })
+      }
+
+      // 1. Our columns. Runs even for org-only edits so updatedAt always moves.
+      await repos.workspace.update(actor.workspaceId, ownColumns)
+
+      // 2. Better Auth LAST: if it rejects, the throw rolls back step 1.
+      const orgData = {
+        ...(name !== undefined && { name }),
+        ...(logo !== undefined && { logo: logo }),
+      }
+      if (Object.keys(orgData).length > 0) {
+        await auth.api
+          .updateOrganization({
+            body: { organizationId: actor.workspaceId, data: orgData },
+            headers: actor.headers,
+          })
+          .catch((error) => {
+            throw mapAuthError(error, "Failed to update workspace")
+          })
+      }
+
+      // Re-read through the join so the result carries Better Auth's new name/logo
+      const updated = await repos.workspace.findById(actor.workspaceId)
+      if (!updated) {
+        throw new FigtreeApiError({
+          code: "internal_server_error",
+          message: "Failed to update workspace",
+        })
+      }
+      return updated
+    })
+  }
+
+  async function changeCurrency(
+    actor: WorkspaceActor,
+    input: ChangeCurrencyInput
+  ): Promise<Workspace> {
+    return db.transaction(async (tx) => {
+      const repos = createRepos(tx)
+      const current = await repos.workspace.findById(actor.workspaceId)
+      if (!current) {
+        throw new FigtreeApiError({
+          code: "not_found",
+          message: "Workspace not found",
+        })
+      }
+
+      // TODO once invoices/packages exist: refuse (or require conversion) when any
+      // financial document already uses the old currency.
+      await repos.workspace.update(actor.workspaceId, {
+        currencyCode: input.currencyCode,
+      })
+
+      return (await repos.workspace.findById(actor.workspaceId))!
+    })
+  }
+
   async function getCurrent(actor: WorkspaceActor): Promise<Workspace> {
     // Any member may read. Tenancy is already proven by the WorkspaceActor type.
     const found = await createRepos(db).workspace.findById(actor.workspaceId)
@@ -222,7 +298,14 @@ export function createWorkspaceService({
     return createRepos(db).workspace.resolveSlugById(workspaceId)
   }
 
-  return { create, getCurrent, getMembership, resolveWorkspaceSlug }
+  return {
+    create,
+    updateGeneral,
+    changeCurrency,
+    getCurrent,
+    getMembership,
+    resolveWorkspaceSlug,
+  }
 }
 
 export type WorkspaceService = ReturnType<typeof createWorkspaceService>
