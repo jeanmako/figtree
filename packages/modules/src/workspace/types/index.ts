@@ -4,10 +4,15 @@ import {
   engagementModelEnum,
   workspaceStatusEnum,
   industryEnum,
+  WorkspaceUpdateInput,
 } from "@figtree/db/schemas"
 import z from "zod"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
-import { workspaceUpdateProfileSchema } from "../validators"
+import {
+  changeCurrencyInputSchema,
+  updateWorkspaceProfileSchema,
+  updateWorkspaceWithOrgSchema,
+} from "../validators"
 
 export const BusinessStage = businessStageEnum.enumValues
 export type Stage = (typeof BusinessStage)[number]
@@ -32,6 +37,21 @@ export type Workspace = {
   updatedAt: Date
 }
 
-export type WorkspaceUpdateProfileInput = z.infer<
-  typeof workspaceUpdateProfileSchema
+export type UpdateWorkspaceWithOrgInput = z.infer<
+  typeof updateWorkspaceWithOrgSchema
+>
+
+export type UpdateWorkspaceProfileInput = z.infer<
+  typeof updateWorkspaceProfileSchema
+>
+
+export type ChangeCurrencyInput = z.infer<typeof changeCurrencyInputSchema>
+
+// Does not include fields that are handled by Better Auth
+
+export type UpdateWorkspaceInput = Partial<
+  Omit<
+    WorkspaceUpdateInput,
+    "createdAt" | "updatedAt" | "archivedAt" | "status" | "id"
+  >
 >

@@ -7,8 +7,12 @@ import { Button } from "@figtree/ui/components/button"
 import { Icons } from "@figtree/ui/components/icons"
 import { cn } from "@figtree/ui/lib/utils"
 import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "@figtree/ui/components/avatar"
+import {
   Menu,
-  MenuItem,
   MenuPopup,
   MenuTrigger,
   MenuGroup,
@@ -74,7 +78,13 @@ export const WorkspaceMenu = () => {
           />
         }
       >
-        <Icons.logo className="size-5 rounded-md" />
+        <Avatar className="size-6">
+          <AvatarImage
+            src={current?.logo as string | undefined}
+            alt={`${current?.name}-logo`}
+          />
+          <AvatarFallback name={current?.name} />
+        </Avatar>
         <div className="inline-flex flex-1 items-center overflow-hidden">
           <Text truncate variant="headingSm" className="mr-1">
             {current?.name ?? (isPending ? "" : "Workspace")}

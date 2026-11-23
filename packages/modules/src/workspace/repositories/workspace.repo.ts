@@ -6,7 +6,11 @@ import {
   member,
 } from "@figtree/db/schemas"
 import { Executor } from "@figtree/db"
-import { Workspace, WorkspaceCreateOutput } from "../types"
+import {
+  Workspace,
+  WorkspaceCreateOutput,
+  UpdateWorkspaceInput,
+} from "../types"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
 import { and, eq, isNull } from "drizzle-orm"
 
@@ -36,6 +40,17 @@ export function createWorkspaceRepo(db: Executor) {
 
     return createWorkspaceOutputSchema.parse(result)
   }
+
+  const update = async (
+    id: string,
+    changes: UpdateWorkspaceInput
+  ): Promise<void> => {
+    await db
+      .update(workspace)
+      .set({ ...changes, updatedAt: new Date() })
+      .where(eq(workspace.id, id))
+  }
+
   const findById = async (id: string): Promise<Workspace | null> => {
     const [row] = await db
       .select(columns)
@@ -93,6 +108,7 @@ export function createWorkspaceRepo(db: Executor) {
 
   return {
     insert,
+    update,
     findById,
     findMemberBySlug,
     resolveSlugById,

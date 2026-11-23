@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 
 import type { SetupStatus } from "@/modules/workspace/onboarding/lib/misc"
-import { Button, buttonVariants } from "@figtree/ui/components/button"
+import { buttonVariants } from "@figtree/ui/components/button"
 import {
   SetupGuide,
   SetupGuideContent,
