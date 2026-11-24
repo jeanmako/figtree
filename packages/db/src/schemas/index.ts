@@ -1,4 +1,5 @@
 export * from "./auth.schema"
 export * from "./workspaces/models/organization"
 export * from "./workspaces/models/workspace"
+export * from "./workspaces/models/workspace-slug-history"
 export * from "./workspaces/relations"

@@ -1,5 +1,3 @@
-import { pgTable } from "drizzle-orm/pg-core"
-
 import {
   timestampColumn,
   idColumn,
@@ -13,8 +11,9 @@ import {
   createSelectSchema,
   createUpdateSchema,
 } from "drizzle-zod"
+import { eq } from "drizzle-orm"
 
-export type addressType = {
+export type AddressType = {
   address1?: string
   address2?: string
   city?: string
@@ -81,7 +80,7 @@ export const industryEnum = t.pgEnum("industry", [
 
 // TODO: The rest of the workspace schema will be added here later as we go and lock down the necessary configurations and defaults.
 
-export const workspace = pgTable(
+export const workspace = t.pgTable(
   "workspaces",
   {
     id: foreignKeyColumn("id")
@@ -91,7 +90,7 @@ export const workspace = pgTable(
     status: workspaceStatusEnum("status").default("active").notNull(),
     accountOwnerId: foreignKeyColumn("account_owner_id")
       .notNull()
-      .references(() => member.id, { onDelete: "cascade" }),
+      .references(() => member.id, { onDelete: "restrict" }),
     timezone: t.text("timezone").default("UTC").notNull(),
     currencyCode: t.text("currency_code").default("usd").notNull(),
     countryCode: t.text("country_code").default("US").notNull(),
@@ -110,7 +109,7 @@ export const workspace = pgTable(
     phone: t.text("phone"),
     website: t.text("website"),
     description: t.text("description"),
-    address: t.jsonb("address").$type<addressType>(),
+    address: t.jsonb("address").$type<AddressType>(),
     setupRequired: t.boolean("setup_required").default(true).notNull(), // Whether the workspace has completed the initial setup process.
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
@@ -129,7 +128,7 @@ export const workspace = pgTable(
   ]
 )
 
-export const businessEntity = pgTable(
+export const businessEntity = t.pgTable(
   "business_entities",
   {
     id: idColumn(IdPrefixes.businessEntity).notNull(),
@@ -140,7 +139,7 @@ export const businessEntity = pgTable(
     legalName: t.text("legal_name").notNull(),
     primary: t.boolean("primary").default(false).notNull(),
     archived: t.boolean("archived").default(false).notNull(),
-    address: t.jsonb("address").$type<addressType>().notNull(),
+    address: t.jsonb("address").$type<AddressType>().notNull(),
     registrationNumber: t.text("registration_number").unique(), // For now
     taxRegistrationNumber: t.text("tax_registration_number").unique(),
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
@@ -150,16 +149,23 @@ export const businessEntity = pgTable(
   },
   (table) => [
     t.index("business_entities_workspaceId_idx").on(table.workspaceId),
-    t.index("business_entities_primary_idx").on(table.primary),
     t.index("business_entities_archived_idx").on(table.archived),
     t.index("business_entities_businessType_idx").on(table.businessType),
     t
-      .unique("business_entities_unique_idx")
-      .on(table.workspaceId, table.primary),
+      .uniqueIndex("business_entities_primary_uidx")
+      .on(table.workspaceId)
+      .where(eq(table.primary, true)),
+    t
+      .uniqueIndex("business_entities_registration_number_uidx")
+      .on(table.workspaceId, table.registrationNumber),
+
+    t
+      .uniqueIndex("business_entities_tax_registration_number_uidx")
+      .on(table.workspaceId, table.taxRegistrationNumber),
   ]
 )
 
-export const workspacePolicy = pgTable(
+export const workspacePolicy = t.pgTable(
   "workspace_policies",
   {
     id: idColumn(IdPrefixes.policy).notNull(),
@@ -183,7 +189,11 @@ export const workspacePolicy = pgTable(
 
 export const WorkspaceSchema = createSelectSchema(workspace)
 export const WorkspaceCreateSchema = createInsertSchema(workspace)
-export const WorkspaceUpdateSchema = createUpdateSchema(workspace)
+export const WorkspaceUpdateSchema = createUpdateSchema(workspace).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+})
 export const BusinessEntitySchema = createSelectSchema(businessEntity)
 export const WorkspacePolicySchema = createSelectSchema(workspacePolicy)
 
