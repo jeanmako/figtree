@@ -10,6 +10,7 @@ import z from "zod"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
 import {
   changeCurrencyInputSchema,
+  changeSlugInputSchema,
   updateWorkspaceProfileSchema,
   updateWorkspaceWithOrgSchema,
 } from "../validators"
@@ -47,11 +48,10 @@ export type UpdateWorkspaceProfileInput = z.infer<
 
 export type ChangeCurrencyInput = z.infer<typeof changeCurrencyInputSchema>
 
+export type ChangeSlugInput = z.infer<typeof changeSlugInputSchema>
+
 // Does not include fields that are handled by Better Auth
 
 export type UpdateWorkspaceInput = Partial<
-  Omit<
-    WorkspaceUpdateInput,
-    "createdAt" | "updatedAt" | "archivedAt" | "status" | "id"
-  >
+  Omit<WorkspaceUpdateInput, "archivedAt" | "status">
 >

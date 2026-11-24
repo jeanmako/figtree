@@ -1,11 +1,12 @@
 import type { Database } from "@figtree/db"
 import { FigtreeApiError } from "@figtree/lib/errors"
 import { APIError } from "better-auth/api"
-import { createRepos } from "../../repos"
+import { createRepos, type Repos } from "../../repos"
+import { MIN_SLUG_LENGTH, RESERVED_SLUGS } from "@figtree/lib/slugs"
 import { randomSlug, slugFromName } from "../../shared/slug"
 import type { Actor, AuthApi, Logger, WorkspaceActor } from "../../shared/types"
 import type { CreateWorkspaceInput } from "../validators"
-import { ChangeCurrencyInput, Workspace } from "../types"
+import { ChangeCurrencyInput, ChangeSlugInput, Workspace } from "../types"
 import { UpdateWorkspaceWithOrgInput } from "../types/index"
 
 type WorkspaceServiceDeps = {
@@ -94,15 +95,32 @@ export function createWorkspaceService({
     }
   }
 
-  // Name-derived slug first; if empty or taken, random slugs until one is free.
-  async function generateSlug(actor: Actor, name: string): Promise<string> {
-    const fromName = slugFromName(name)
-    if (fromName && (await isSlugAvailable(actor.headers, fromName)))
-      return fromName
+  // Reserved word, retired by another workspace, or in use (Better Auth)?
+  async function isSlugFree(
+    repo: Repos["workspace"],
+    headers: Headers,
+    slug: string,
+    ownWorkspaceId?: string
+  ): Promise<boolean> {
+    if (RESERVED_SLUGS.has(slug)) return false
+    if (await repo.isSlugHeldByOther(slug, ownWorkspaceId)) return false
+    return isSlugAvailable(headers, slug)
+  }
 
+  async function generateSlug(actor: Actor, name: string): Promise<string> {
+    const repo = createRepos(db).workspace
+    const fromName = slugFromName(name)
+
+    // Too-short names ("Jo") fall through to random: the change form wouldn't accept them either
+    if (
+      fromName.length >= MIN_SLUG_LENGTH &&
+      (await isSlugFree(repo, actor.headers, fromName))
+    ) {
+      return fromName
+    }
     for (let attempt = 0; attempt < MAX_RANDOM_SLUG_ATTEMPTS; attempt++) {
       const candidate = randomSlug()
-      if (await isSlugAvailable(actor.headers, candidate)) return candidate
+      if (await isSlugFree(repo, actor.headers, candidate)) return candidate
     }
     throw new FigtreeApiError({
       code: "conflict",
@@ -212,7 +230,7 @@ export function createWorkspaceService({
     actor: WorkspaceActor,
     input: UpdateWorkspaceWithOrgInput
   ): Promise<Workspace> {
-    const { name, logo, slug, ...ownColumns } = input
+    const { name, logo, ...ownColumns } = input
 
     return db.transaction(async (tx) => {
       const repos = createRepos(tx)
@@ -280,6 +298,88 @@ export function createWorkspaceService({
     })
   }
 
+  async function changeSlug(
+    actor: WorkspaceActor,
+    input: ChangeSlugInput
+  ): Promise<Workspace> {
+    const next = input.slug
+
+    return db.transaction(async (tx) => {
+      const repos = createRepos(tx)
+
+      // Two admins renaming at once must not both retire the same "old" slug:
+      // lock the row, then read the slug as it is NOW.
+      await repos.workspace.lockById(actor.workspaceId)
+      const current = await repos.workspace.findById(actor.workspaceId)
+      if (!current) {
+        throw new FigtreeApiError({
+          code: "not_found",
+          message: "Workspace not found",
+        })
+      }
+      if (current.slug === next) return current // nothing to do
+
+      if (
+        !(await isSlugFree(
+          repos.workspace,
+          actor.headers,
+          next,
+          actor.workspaceId
+        ))
+      ) {
+        throw new FigtreeApiError({
+          code: "conflict",
+          message: "That workspace URL isn't available",
+        })
+      }
+
+      // 1. Our side first
+      await repos.workspace.releaseSlug(actor.workspaceId, next) // reclaiming its own old slug
+      await repos.workspace.retireSlug(actor.workspaceId, current.slug) // rule 2: old slug redirects
+      await repos.workspace.rewriteDefaultSlug(current.slug, next) // rule 1
+      await repos.workspace.update(actor.workspaceId, {}) // bumps updatedAt
+
+      // 2. Better Auth LAST: a rejection (permission, or losing a uniqueness race)
+      //    throws and rolls back everything above.
+      await auth.api
+        .updateOrganization({
+          body: { organizationId: actor.workspaceId, data: { slug: next } },
+          headers: actor.headers,
+        })
+        .catch((error) => {
+          if (isSlugTakenError(error)) {
+            throw new FigtreeApiError({
+              code: "conflict",
+              message: "That workspace URL isn't available",
+              cause: error,
+            })
+          }
+          throw mapAuthError(error, "Failed to change workspace URL")
+        })
+
+      const updated = await repos.workspace.findById(actor.workspaceId)
+      if (!updated) {
+        throw new FigtreeApiError({
+          code: "internal_server_error",
+          message: "Failed to change workspace URL",
+        })
+      }
+      return updated
+    })
+  }
+
+  // Old slug → current slug, for the layout's redirect. Members of that workspace only.
+  async function resolveRenamedSlug(
+    actor: Actor,
+    slug: string
+  ): Promise<{ slug: string } | null> {
+    const current = await createRepos(db).workspace.resolveRenamedSlug(
+      slug,
+      actor.userId
+    )
+    return current ? { slug: current } : null
+  }
+
   async function getCurrent(actor: WorkspaceActor): Promise<Workspace> {
     // Any member may read. Tenancy is already proven by the WorkspaceActor type.
     const found = await createRepos(db).workspace.findById(actor.workspaceId)
@@ -300,11 +400,13 @@ export function createWorkspaceService({
 
   return {
     create,
-    updateGeneral,
-    changeCurrency,
     getCurrent,
     getMembership,
+    updateGeneral,
+    changeCurrency,
+    changeSlug,
     resolveWorkspaceSlug,
+    resolveRenamedSlug,
   }
 }
 

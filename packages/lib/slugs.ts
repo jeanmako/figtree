@@ -1,17 +1,22 @@
+export const MIN_SLUG_LENGTH = 3
+export const MAX_SLUG_LENGTH = 48
+
 export const RESERVED_SLUGS = new Set([
   "login",
   "signup",
-  "portal",
-  "forgot-password",
-  "reset-password",
   "onboarding",
   "account",
   "settings",
   "workspaces",
-  "businesses",
   "dashboard",
+  "invite",
+  "verify",
+  "forgot-password",
+  "reset-password",
   "api",
-  "auth",
+  "admin",
+  "app",
+  "www",
 ])
 
 export const validSlugRegex = new RegExp(/^[a-zA-Z0-9\-]+$/)

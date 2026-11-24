@@ -1,8 +1,7 @@
 import { randomInt } from "node:crypto"
 import slugify from "@sindresorhus/slugify"
 import { generateUsername } from "unique-username-generator"
-
-const MAX_SLUG_LENGTH = 48
+import { MAX_SLUG_LENGTH } from "@figtree/lib/slugs"
 
 export function slugFromName(name: string): string {
   return slugify(name, { decamelize: false })

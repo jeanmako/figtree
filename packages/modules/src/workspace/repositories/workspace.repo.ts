@@ -1,6 +1,7 @@
 import {
   workspace,
   organization,
+  workspaceSlugHistory,
   WorkspaceCreateInput,
   user,
   member,
@@ -12,7 +13,7 @@ import {
   UpdateWorkspaceInput,
 } from "../types"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
-import { and, eq, isNull } from "drizzle-orm"
+import { and, eq, isNull, ne } from "drizzle-orm"
 
 const columns = {
   id: workspace.id,
@@ -106,6 +107,95 @@ export function createWorkspaceRepo(db: Executor) {
       .where(and(eq(user.id, userId), isNull(user.defaultWorkspaceSlug)))
   }
 
+  /** Row lock: serializes concurrent renames of one workspace. Only meaningful inside a tx. */
+  const lockById = async (id: string): Promise<void> => {
+    await db
+      .select({ id: workspace.id })
+      .from(workspace)
+      .where(eq(workspace.id, id))
+      .for("update")
+  }
+
+  /** True when `slug` was retired by a DIFFERENT workspace (pass no id to block any retired slug). */
+  const isSlugHeldByOther = async (
+    slug: string,
+    ownWorkspaceId?: string
+  ): Promise<boolean> => {
+    const [row] = await db
+      .select({ slug: workspaceSlugHistory.slug })
+      .from(workspaceSlugHistory)
+      .where(
+        and(
+          eq(workspaceSlugHistory.slug, slug),
+          ownWorkspaceId
+            ? ne(workspaceSlugHistory.workspaceId, ownWorkspaceId)
+            : undefined
+        )
+      )
+      .limit(1)
+    return Boolean(row)
+  }
+
+  const retireSlug = async (
+    workspaceId: string,
+    slug: string
+  ): Promise<void> => {
+    await db
+      .insert(workspaceSlugHistory)
+      .values({ slug, workspaceId })
+      .onConflictDoNothing()
+  }
+
+  /** A workspace taking back its own old slug: it's current again, so it leaves the history. */
+  const releaseSlug = async (
+    workspaceId: string,
+    slug: string
+  ): Promise<void> => {
+    await db
+      .delete(workspaceSlugHistory)
+      .where(
+        and(
+          eq(workspaceSlugHistory.slug, slug),
+          eq(workspaceSlugHistory.workspaceId, workspaceId)
+        )
+      )
+  }
+
+  /** Decision rule 1: users' default follows the rename. Own custom column, so a direct write is fine. */
+  const rewriteDefaultSlug = async (
+    oldSlug: string,
+    newSlug: string
+  ): Promise<void> => {
+    await db
+      .update(user)
+      .set({ defaultWorkspaceSlug: newSlug })
+      .where(eq(user.defaultWorkspaceSlug, oldSlug))
+  }
+
+  /** Old slug → the workspace's CURRENT slug, only if `userId` is a member of that workspace. */
+  const resolveRenamedSlug = async (
+    oldSlug: string,
+    userId: string
+  ): Promise<string | null> => {
+    const [row] = await db
+      .select({ slug: organization.slug })
+      .from(workspaceSlugHistory)
+      .innerJoin(
+        organization,
+        eq(organization.id, workspaceSlugHistory.workspaceId)
+      )
+      .innerJoin(
+        member,
+        and(
+          eq(member.organizationId, organization.id),
+          eq(member.userId, userId)
+        )
+      )
+      .where(eq(workspaceSlugHistory.slug, oldSlug))
+      .limit(1)
+    return row?.slug ?? null
+  }
+
   return {
     insert,
     update,
@@ -113,6 +203,12 @@ export function createWorkspaceRepo(db: Executor) {
     findMemberBySlug,
     resolveSlugById,
     setDefaultForUser,
+    lockById,
+    isSlugHeldByOther,
+    resolveRenamedSlug,
+    releaseSlug,
+    retireSlug,
+    rewriteDefaultSlug,
   }
 }
 

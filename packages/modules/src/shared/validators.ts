@@ -1,6 +1,11 @@
 import z from "zod"
 import slugify from "@sindresorhus/slugify"
-import { validSlugRegex, RESERVED_SLUGS } from "@figtree/lib/reserved-slugs"
+import {
+  validSlugRegex,
+  RESERVED_SLUGS,
+  MIN_SLUG_LENGTH,
+  MAX_SLUG_LENGTH,
+} from "@figtree/lib/slugs"
 
 const httpsUrl = z
   .url()
@@ -8,14 +13,14 @@ const httpsUrl = z
   .refine((u) => u.startsWith("https://"), "Use an https:// URL")
 const emailField = z.string().trim().pipe(z.email())
 
-const slugValidator = z
+const slugSchema = z
   .string()
-  .min(3, "Slug must be at least 3 characters")
-  .max(64, "Slug must be less than 64 characters")
+  .min(MIN_SLUG_LENGTH, "Slug must be at least 3 characters")
+  .max(MAX_SLUG_LENGTH, "Slug must be less than 64 characters")
   .transform((v) => slugify(v))
   .refine((v) => validSlugRegex.test(v), { message: "Invalid slug format" })
   .refine(async (v) => !RESERVED_SLUGS.has(v), {
     message: "Cannot use reserved slugs",
   })
 
-export { httpsUrl, emailField, slugValidator }
+export { httpsUrl, emailField, slugSchema }

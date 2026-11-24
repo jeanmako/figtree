@@ -9,7 +9,8 @@ import {
 } from "../types"
 import { countryCodes } from "@figtree/utils/constants/countries"
 import { currencyCodes } from "@figtree/utils/constants/currencies"
-import { httpsUrl, slugValidator } from "../../shared/validators"
+import { httpsUrl, slugSchema } from "../../shared/validators"
+import { MAX_SLUG_LENGTH } from "@figtree/lib/slugs"
 export const createWorkspaceWithOrgNameSchema = z.object({
   name: z.string().nonempty({ error: "The name is required" }),
   countryCode: z.enum(countryCodes, { error: "Please select a country" }),
@@ -47,15 +48,11 @@ export const createWorkspaceInputSchema = z.object({
 })
 
 export const updateWorkspaceWithOrgSchema = WorkspaceUpdateSchema.omit({
-  createdAt: true,
-  updatedAt: true,
   archivedAt: true,
-  id: true,
   status: true,
 })
   .extend({
-    name: z.string().trim().min(2).max(64),
-    slug: slugValidator,
+    name: z.string().trim().min(3).max(48),
     logo: httpsUrl.nullable(),
   })
   .partial()
@@ -64,8 +61,7 @@ export const updateWorkspaceWithOrgSchema = WorkspaceUpdateSchema.omit({
 export const updateWorkspaceProfileSchema = z
   .strictObject({
     // Better Auth organization
-    name: z.string().trim().min(2).max(64),
-    slug: slugValidator,
+    name: z.string().trim().min(3).max(48),
     // our workspace table
     website: httpsUrl.nullable(),
   })
@@ -76,6 +72,13 @@ export const changeCurrencyInputSchema = z.strictObject({
   currencyCode: z.enum(currencyCodes), // check against a real ISO 4217 list
   // The risk-warning checkbox, enforced here too
   acknowledged: z.literal(true, { error: "Confirm you understand the impact" }),
+})
+
+export const changeSlugInputSchema = z.strictObject({ slug: slugSchema })
+
+// Lookup only: no format rules, because an old slug may predate today's rules
+export const resolveSlugInputSchema = z.strictObject({
+  slug: z.string().trim().toLowerCase().min(1).max(MAX_SLUG_LENGTH),
 })
 
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceInputSchema>
