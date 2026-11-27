@@ -107,7 +107,7 @@
   --link: oklch(0.5043 0.1992 259.39);
   --link-hover: oklch(0.4018 0.1543 258.81);
   --background: oklch(1 0 0);
-  --background-inverse: oklch(0.2241 0 0);
+  --background-inverse: oklch(0.1448 0 0);
   --alternative: oklch(1 0 0);
   --surface: oklch(0.9824 0.0013 286.38);
   --alternative-foreground: oklch(0.9655 0 0);
@@ -136,7 +136,7 @@
   --quiet-inverse: oklch(0.88 0.006 205.9);
   --quieter: oklch(0.683 0 0);
   --quietest: oklch(1 0 0);
-  --subtle: oklch(0.252 0 0);
+  --subtle: oklch(0.2768 0 0);
   --subtler: oklch(0.4829 0.0026 282.54);
   --subtlest: oklch(0.9764 0 0);
   --duper: oklch(0.469 0.0033 282.47);

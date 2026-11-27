@@ -21,12 +21,6 @@ export function useGeneralSettingsForm(workspace: WorkspaceSettings) {
   const form = useAppForm({
     defaultValues: baseline,
     validators: { onChange: workspaceSettingsFormSchema },
-    onSubmitInvalid: () =>
-      document
-        .querySelector<HTMLElement>(
-          '[data-settings-form] [aria-invalid="true"]'
-        )
-        ?.focus(),
     onSubmit: async ({ value, formApi }) => {
       const patch = diffValues(value, baseline)
       if (Object.keys(patch).length === 0) return

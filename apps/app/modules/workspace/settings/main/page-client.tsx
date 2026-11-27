@@ -11,22 +11,31 @@ import {
 import { WorkspaceProfileModal } from "./components/modals/profile-modal"
 import {
   BusinessDetailsCard,
-  BusinessProfileCard,
   ClientContactCard,
   WorkspaceProfileCard,
   RegionalSettingsCard,
 } from "./components/cards/"
+import { useGeneralSettingsForm } from "./hooks/use-general-form"
+import { WorkspaceSettings } from "./form"
 
 type Props = {}
 
+const workspace: WorkspaceSettings = {
+  name: "Figtree",
+  website: "https://figtree.com",
+  timezone: "UTC",
+  fiscalYearStartMonth: 11,
+}
+
 export const GeneralSettingsPageClient = (props: Props) => {
+  const form = useGeneralSettingsForm(workspace)
   const popup = useSettingsModals()
   return (
     <Page width="narrow">
       <Heading title="General" className="mb-2" />
       <Layout>
         <LayoutSection>
-          <WorkspaceProfileCard />
+          <WorkspaceProfileCard form={form} />
         </LayoutSection>
         <LayoutSection>
           <BusinessDetailsCard />
@@ -35,10 +44,7 @@ export const GeneralSettingsPageClient = (props: Props) => {
           <ClientContactCard />
         </LayoutSection>
         <LayoutSection>
-          <RegionalSettingsCard />
-        </LayoutSection>
-        <LayoutSection>
-          <BusinessProfileCard />
+          <RegionalSettingsCard form={form} currencyCode="USD" />
         </LayoutSection>
         <LayoutSection>
           <Section
