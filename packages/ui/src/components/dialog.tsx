@@ -3,6 +3,7 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
+import { textVariants } from "@figtree/ui/components/text"
 import { XIcon } from "lucide-react"
 import type React from "react"
 
@@ -87,7 +88,7 @@ export function DialogPopup({
       >
         <DialogPrimitive.Popup
           className={cn(
-            "relative row-start-2 flex max-h-full min-h-0 w-full max-w-xl min-w-0 flex-col overflow-hidden rounded-xl! bg-background text-foreground shadow-lg outline-none",
+            "relative row-start-2 flex max-h-full min-h-0 w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-xl! bg-background text-foreground shadow-lg outline-none",
             "data-ending-style:opacity-0 data-starting-style:opacity-0",
             "data-ending-style:scale-[0.98] data-starting-style:scale-[0.98]",
             "transition-[scale,opacity,translate] duration-200 ease-in-out",
@@ -123,7 +124,7 @@ export function DialogHeader({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "flex flex-col gap-2 border-b border-border-subtler bg-tertiary px-4 py-3 in-[[data-slot=dialog-popup]:has([data-slot=dialog-panel])]:pb-3",
+      "flex flex-col gap-2 border-b bg-tertiary px-4 py-3 in-[[data-slot=dialog-popup]:has([data-slot=dialog-panel])]:pb-3",
       className
     ),
     "data-slot": "dialog-header",
@@ -146,7 +147,7 @@ export function DialogFooter({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "flex shrink-0 flex-wrap items-center gap-4 border-t p-4",
+      "flex shrink-0 flex-wrap items-center justify-end gap-4 border-t p-4",
       variant === "default" && "border-t border-border-subtler",
       variant === "bare" && "pt-4 pb-6 in-[[data-slot=dialog-panel]]:pt-3",
       className
@@ -183,7 +184,7 @@ export function DialogDescription({
 }: DialogPrimitive.Description.Props): React.ReactElement {
   return (
     <DialogPrimitive.Description
-      className={cn("text-sm text-quiet", className)}
+      className={cn(textVariants({ variant: "headingSm" }), className)}
       data-slot="dialog-description"
       {...props}
     />

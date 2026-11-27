@@ -2,7 +2,7 @@
 
 import { withForm } from "@figtree/ui/hooks/form-hook"
 import { useOnboardingProgress } from "@/modules/workspace/onboarding/hooks/use-onboarding-progress"
-import { STAGE_OPTIONS } from "@/modules/workspace/onboarding/lib/misc"
+import { STAGE_OPTIONS } from "@/modules/workspace/misc"
 import { stageSchema } from "@figtree/modules/workspace/validators"
 import { wizardFormOpts } from "@/modules/workspace/onboarding/lib/wizard"
 import { OnboardingStepCard } from "../../step-card"

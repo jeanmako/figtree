@@ -3,7 +3,7 @@ import {
   supportedIndustries,
   SupportedIndustrySlug,
 } from "@figtree/utils/constants/industries"
-import { WizardValues } from "./wizard"
+import { WizardValues } from "./onboarding/lib/wizard"
 import {
   CreateWorkspaceInput,
   createWorkspaceInputSchema,

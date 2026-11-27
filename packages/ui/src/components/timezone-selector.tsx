@@ -103,7 +103,7 @@ export function TimezoneSelector({
       >
         <ComboboxValue placeholder={placeholder} />
 
-        <Icons.chevronSelector className="text-quiet" />
+        <Icons.chevronSelector className="size-4 text-quiet" />
       </ComboboxTrigger>
 
       <ComboboxPopup aria-label={placeholder} className={popupClassName}>

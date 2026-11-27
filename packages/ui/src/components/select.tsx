@@ -20,8 +20,8 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       className={cn(
         buttonVariants({ size: size, variant: "outline" }),
-        "min-h-7.5 min-w-36 justify-between rounded-md text-left text-tiny font-medium! after:rounded-md",
-        size === "sm" && "min-h-7 gap-1.5 px-2",
+        "min-h-7.5 min-w-36 justify-between rounded-md px-2 text-left text-tiny font-medium! after:rounded-md",
+        size === "sm" && "min-h-7 gap-1.5",
         size === "xs" && "min-h-6 min-w-18",
         size === "lg" && "min-h-8",
         className

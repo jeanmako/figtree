@@ -6,7 +6,7 @@ import { industrySchema } from "@figtree/modules/workspace/validators"
 import { wizardFormOpts } from "@/modules/workspace/onboarding/lib/wizard"
 import { OnboardingStepCard } from "../../step-card"
 import { RadioCard } from "@figtree/ui/components/radio-card"
-import { INDUSTRY_OPTIONS } from "@/modules/workspace/onboarding/lib/misc"
+import { INDUSTRY_OPTIONS } from "@/modules/workspace/misc"
 import { clientEnv } from "@figtree/shared/env/client"
 
 export const IndustryClient = withForm({
