@@ -17,13 +17,13 @@
     "drizzle-orm": "catalog:",
     "drizzle-zod": "^0.8.3",
     "nanoid": "^6.0.1",
-    "pg": "^8.23.0"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@figtree/eslint-config": "workspace:*",
     "@figtree/typescript-config": "workspace:*",
     "@types/pg": "^8.23.1",
-    "drizzle-kit": "^0.31.10",
+    "drizzle-kit": "^0.31.11",
     "eslint": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"

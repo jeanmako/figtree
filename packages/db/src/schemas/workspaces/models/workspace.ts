@@ -11,7 +11,7 @@ import {
   createSelectSchema,
   createUpdateSchema,
 } from "drizzle-zod"
-import { eq } from "drizzle-orm"
+import { sql } from "drizzle-orm"
 
 export type AddressType = {
   address1?: string
@@ -90,9 +90,9 @@ export const workspace = t.pgTable(
     status: workspaceStatusEnum("status").default("active").notNull(),
     accountOwnerId: foreignKeyColumn("account_owner_id")
       .notNull()
-      .references(() => member.id, { onDelete: "restrict" }),
+      .references(() => member.id),
     timezone: t.text("timezone").default("UTC").notNull(),
-    currencyCode: t.text("currency_code").default("usd").notNull(),
+    currencyCode: t.text("currency_code").default("USD").notNull(),
     countryCode: t.text("country_code").default("US").notNull(),
     fiscalYearStartMonth: t.smallint("fiscal_year_start_month"),
     industry: industryEnum("industry").notNull(),
@@ -113,18 +113,30 @@ export const workspace = t.pgTable(
     setupRequired: t.boolean("setup_required").default(true).notNull(), // Whether the workspace has completed the initial setup process.
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
+      .defaultNow()
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     archivedAt: timestampColumn("archived_at"),
     metadata: t.jsonb(), // Additional data such as reason they chose Figtree, how they heard about us, etc. This is for internal use only and will not be shared with clients.
   },
   (table) => [
-    t.index("workspaces_status_idx").on(table.status),
-    t.index("workspaces_accountOwnerId_idx").on(table.accountOwnerId),
-    t.index("workspaces_currencyCode_idx").on(table.currencyCode),
-    t.index("workspaces_countryCode_idx").on(table.countryCode),
-    t.index("workspaces_setupRequired_idx").on(table.setupRequired),
-    t.index("workspaces_archivedAt_idx").on(table.archivedAt),
+    t.index("workspaces_account_owner_id_idx").on(table.accountOwnerId),
+    t.check(
+      "workspaces_country_code_check",
+      sql`${table.countryCode} ~ '^[A-Z]{2}$'`
+    ),
+    t.check(
+      "workspaces_currency_code_check",
+      sql`${table.currencyCode} ~ '^[A-Z]{3}$'`
+    ),
+    t.check(
+      "workspaces_fiscal_month_check",
+      sql`${table.fiscalYearStartMonth} IS NULL OR ${table.fiscalYearStartMonth} BETWEEN 1 AND 12`
+    ),
+    t.check(
+      "workspaces_archived_consistency_check",
+      sql`(${table.status} = 'archived') = (${table.archivedAt} IS NOT NULL)`
+    ),
   ]
 )
 
@@ -140,28 +152,39 @@ export const businessEntity = t.pgTable(
     primary: t.boolean("primary").default(false).notNull(),
     archived: t.boolean("archived").default(false).notNull(),
     address: t.jsonb("address").$type<AddressType>().notNull(),
-    registrationNumber: t.text("registration_number").unique(), // For now
-    taxRegistrationNumber: t.text("tax_registration_number").unique(),
+    registrationNumber: t.text("registration_number"), // For now
+    taxRegistrationNumber: t.text("tax_registration_number"),
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
+      .defaultNow()
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
   },
   (table) => [
-    t.index("business_entities_workspaceId_idx").on(table.workspaceId),
-    t.index("business_entities_archived_idx").on(table.archived),
-    t.index("business_entities_businessType_idx").on(table.businessType),
-    t
-      .uniqueIndex("business_entities_primary_uidx")
-      .on(table.workspaceId)
-      .where(eq(table.primary, true)),
-    t
-      .uniqueIndex("business_entities_registration_number_uidx")
-      .on(table.workspaceId, table.registrationNumber),
+    t.index("business_entities_workspace_id_idx").on(table.workspaceId),
 
     t
-      .uniqueIndex("business_entities_tax_registration_number_uidx")
-      .on(table.workspaceId, table.taxRegistrationNumber),
+      .uniqueIndex("business_entities_one_primary_idx")
+      .on(table.workspaceId)
+      .where(sql`${table.primary} AND NOT ${table.archived}`),
+
+    t
+      .uniqueIndex("business_entities_registration_number_idx")
+      .on(table.workspaceId, table.registrationNumber)
+      .where(
+        sql`${table.registrationNumber} IS NOT NULL AND NOT ${table.archived}`
+      ),
+    t
+      .uniqueIndex("business_entities_tax_registration_number_idx")
+      .on(table.workspaceId, table.taxRegistrationNumber)
+      .where(
+        sql`${table.taxRegistrationNumber} IS NOT NULL AND NOT ${table.archived}`
+      ),
+
+    t.check(
+      "business_entities_primary_not_archived_check",
+      sql`NOT (${table.primary} AND ${table.archived})`
+    ),
   ]
 )
 
@@ -178,6 +201,7 @@ export const workspacePolicy = t.pgTable(
     body: t.jsonb("body").notNull(), // The content of the policy in JSON format.
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
+      .defaultNow()
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
   },

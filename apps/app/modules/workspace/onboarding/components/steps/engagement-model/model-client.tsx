@@ -3,7 +3,7 @@
 import { CheckboxCard } from "@figtree/ui/components/checkbox-card"
 import { withForm } from "@figtree/ui/hooks/form-hook"
 import { useOnboardingProgress } from "@/modules/workspace/onboarding/hooks/use-onboarding-progress"
-import { MODEL_OPTIONS } from "@/modules/workspace/onboarding/lib/misc"
+import { MODEL_OPTIONS } from "@/modules/workspace/misc"
 import { modelSchema } from "@figtree/modules/workspace/validators"
 import { wizardFormOpts } from "@/modules/workspace/onboarding/lib/wizard"
 import { OnboardingStepCard } from "../../step-card"

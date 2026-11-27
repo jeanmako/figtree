@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import type { SetupStatus } from "@/modules/workspace/onboarding/lib/misc"
+import type { SetupStatus } from "@/modules/workspace/misc"
 import { buttonVariants } from "@figtree/ui/components/button"
 import {
   SetupGuide,
@@ -34,7 +34,7 @@ import {
 } from "@figtree/ui/components/shared/setup-guide"
 import { Page } from "@figtree/ui/components/shared/page"
 import { Heading } from "@figtree/ui/components/shared/heading"
-import { mockSetupStatus } from "@/modules/workspace/onboarding/lib/misc"
+import { mockSetupStatus } from "@/modules/workspace/misc"
 
 export type { SetupStatus }
 

@@ -1,17 +1,25 @@
 "use client"
 
 import { useSidebar } from "@figtree/ui/components/sidebar"
-import { AppSidebar } from "@/components/layout/sidebar/app-sidebar"
 import { Button } from "@figtree/ui/components/button"
 import { Icons } from "@figtree/ui/components/icons"
 import { PropsWithChildren } from "react"
 import { cn } from "@figtree/ui/lib/utils"
+import { useParams, usePathname } from "next/navigation"
+import { SettingsSidebar } from "./sidebar/settings-sidebar"
+import { AppSidebar } from "./sidebar/app-sidebar"
 
 export const DashboardLayout = ({ children }: PropsWithChildren) => {
   const { state } = useSidebar()
+  const { workspace: slug } = useParams<{ workspace: string }>()
+  const pathname = usePathname()
+
+  const isSettings = pathname.startsWith(`/${slug}/settings`)
+
+  const sidebar = isSettings ? <SettingsSidebar /> : <AppSidebar />
   return (
     <div className="relative flex min-h-0 flex-1">
-      <AppSidebar />
+      {sidebar}
       <div className="relative flex min-w-0 flex-[1_1_0%] flex-col">
         <div className="relative flex min-h-0 min-w-0 flex-[1_1_0%] flex-col bg-sidebar">
           <main

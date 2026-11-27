@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { isValidSlug } from "@figtree/lib/reserved-slugs"
+import { isValidSlug } from "@figtree/lib/slugs"
 
 import type { AuthUser } from "@figtree/auth/types"
 
