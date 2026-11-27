@@ -1,106 +1,47 @@
-import { Icons } from "@figtree/ui/components/icons"
-import {
-  Clickable,
-  ClickableItem,
-} from "@figtree/ui/components/shared/clickable"
 import { Section } from "@figtree/ui/components/shared/section"
-import {
-  Select,
-  SelectTrigger,
-  SelectItem,
-  SelectContent,
-  SelectValue,
-} from "@figtree/ui/components/select"
-import { TimezoneSelector } from "@figtree/ui/components/timezone-selector"
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "@figtree/ui/components/field"
-type Props = {}
+import { SelectItem } from "@figtree/ui/components/select"
+import { withForm } from "@figtree/ui/hooks/form-hook"
+import { generalFormOptions } from "../../form"
+import { INDUSTRY_OPTIONS } from "@/modules/workspace/constants"
 
-const months = [
-  {
-    value: 1,
-    label: "January",
-  },
-  {
-    value: 2,
-    label: "February",
-  },
-  {
-    value: 3,
-    label: "March",
-  },
-]
+/**
+ * TODO: So far, this section does not make sense. The information inside settings should earn their place
+ * and since we do not have the full picture of Figtree yet, these fields have not earned their place in the settings page.
+ * We should come back to this when there is a clear use for them in the settings. For now, they can influence in the background,
+ * with no user-configurable settings
+ */
 
-export const BusinessProfileCard = (props: Props) => {
-  return (
-    <Section
-      title="Business profile"
-      description="Helps Figtree tailor templates, suggestions, and your setup guide."
-    >
-      <Field>
-        <FieldLabel>Industry</FieldLabel>
-        <Select
-          name="fiscal_year"
-          defaultValue={1}
-          onValueChange={() => {}}
-          items={months}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Select an option" />
-          </SelectTrigger>
-          <SelectContent>
-            {months.map((month) => (
-              <SelectItem key={month.value} value={month.value}>
-                {month.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
-      <Field>
-        <FieldLabel>How you work with clients</FieldLabel>
-        <Select
-          name="fiscal_year"
-          defaultValue={1}
-          onValueChange={() => {}}
-          items={months}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Select an option" />
-          </SelectTrigger>
-          <SelectContent>
-            {months.map((month) => (
-              <SelectItem key={month.value} value={month.value}>
-                {month.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <FieldDescription>Select all that apply.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel>What you want Figtree to help with</FieldLabel>
-        <Select
-          name="fiscal_year"
-          defaultValue={1}
-          onValueChange={() => {}}
-          items={months}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Select an option" />
-          </SelectTrigger>
-          <SelectContent>
-            {months.map((month) => (
-              <SelectItem key={month.value} value={month.value}>
-                {month.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
-    </Section>
-  )
-}
+export const BusinessProfileCard = withForm({
+  ...generalFormOptions,
+  render: ({ form }) => {
+    const id = form.formId
+
+    return (
+      <Section
+        title="Business profile"
+        description="Helps Figtree tailor templates, suggestions, and your setup guide."
+      >
+        Hi
+        {/**
+         *    <form.AppField name="industry">
+          {(field) => (
+            <field.Select
+              id={`${id}-${field.name}`}
+              htmlFor={`${id}-${field.name}`}
+              label="Industry"
+              placeholder="Select an option"
+              items={INDUSTRY_OPTIONS}
+            >
+              {INDUSTRY_OPTIONS.map((industry) => (
+                <SelectItem key={industry.value} value={industry.value}>
+                  {industry.label}
+                </SelectItem>
+              ))}
+            </field.Select>
+          )}
+        </form.AppField>
+         */}
+      </Section>
+    )
+  },
+})

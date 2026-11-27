@@ -34,6 +34,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground hover:bg-primary/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
+        inverse:
+          "bg-primary-foreground text-primary hover:bg-primary-foreground/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         destructive:
           "bg-destructive text-white shadow-xs shadow-destructive/24 hover:bg-destructive/90 [&:is(:disabled,:active,[data-pressed])]:shadow-none",
         ghost:
