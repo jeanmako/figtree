@@ -59,23 +59,6 @@ export const MONTH_OPTIONS = [
   "December",
 ].map((label, i) => ({ value: i + 1, label }))
 
-function offsetLabel(timeZone: string) {
-  return (
-    new Intl.DateTimeFormat("en", { timeZone, timeZoneName: "shortOffset" })
-      .formatToParts(new Date())
-      .find((p) => p.type === "timeZoneName")?.value ?? ""
-  )
-}
-
-export function getTimeZoneOptions() {
-  const zones = Intl.supportedValuesOf("timeZone")
-  if (!zones.includes("UTC")) zones.unshift("UTC") // your DB default isn't in the list
-  return zones.map((value) => ({
-    value,
-    label: `${value.replaceAll("_", " ")} (${offsetLabel(value)})`,
-  }))
-}
-
 export function currencyLabel(code: string) {
   const upper = code.toUpperCase()
   const name =

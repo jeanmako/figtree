@@ -1,5 +1,5 @@
 "use client"
-import { useSettingsModals } from "./hooks/use-settings-modals"
+
 import { Page } from "@figtree/ui/components/shared/page"
 import { Heading } from "@figtree/ui/components/shared/heading"
 import { Section } from "@figtree/ui/components/shared/section"
@@ -8,35 +8,27 @@ import {
   Clickable,
   ClickableItem,
 } from "@figtree/ui/components/shared/clickable"
-import { WorkspaceProfileModal } from "./components/modals/profile-modal"
+import { useSettingsModal } from "@/modules/settings/hooks/create-modal-param"
 import {
   BusinessDetailsCard,
   ClientContactCard,
   WorkspaceProfileCard,
   RegionalSettingsCard,
-} from "./components/cards/"
+} from "./components/cards"
 import { useGeneralSettingsForm } from "./hooks/use-general-form"
-import { WorkspaceSettings } from "./form"
 import { useWorkspaceGeneralDetailsQuery } from "./hooks/workspace-general-detail-query"
 
-type Props = {}
+export function GeneralSettingsPageClient() {
+  const { data: workspace } = useWorkspaceGeneralDetailsQuery() // suspense: always defined
+  const form = useGeneralSettingsForm(workspace)
+  const { open } = useSettingsModal()
 
-export const GeneralSettingsPageClient = (props: Props) => {
-  const { data: workspace } = useWorkspaceGeneralDetailsQuery()
-
-  const form = useGeneralSettingsForm({
-    name: workspace?.profile.name as string,
-    website: workspace?.contact.website as string,
-    timezone: workspace?.regional.timezone as string,
-    fiscalYearStartMonth: workspace?.regional.fiscalYearStartMonth as number,
-  })
-  const popup = useSettingsModals()
   return (
     <Page width="narrow">
       <Heading title="General" className="mb-2" />
       <Layout>
         <LayoutSection>
-          <WorkspaceProfileCard form={form} />
+          <WorkspaceProfileCard form={form} slug={workspace.profile.slug} />
         </LayoutSection>
         <LayoutSection>
           <BusinessDetailsCard />
@@ -45,24 +37,26 @@ export const GeneralSettingsPageClient = (props: Props) => {
           <ClientContactCard />
         </LayoutSection>
         <LayoutSection>
-          <RegionalSettingsCard form={form} currencyCode="USD" />
+          <RegionalSettingsCard
+            form={form}
+            currencyCode={workspace.regional.currencyCode}
+          />
         </LayoutSection>
+        {/* owner only: gate with your role helper once the payload exposes it */}
         <LayoutSection>
-          <Section
-            title="Danger zone"
-            // description="Helps Figtree tailor templates, suggestions, and your setup guide."
-          >
+          <Section title="Danger zone">
             <Clickable>
               <ClickableItem
                 title="Archive workspace"
                 description="Archiving makes this workspace read-only for you, your team, and your clients. You can restore it later."
+                onClick={() => open("archive")}
               />
             </Clickable>
           </Section>
         </LayoutSection>
       </Layout>
 
-      <WorkspaceProfileModal />
+      {/* modals live outside any <form>, all driven by the factory hook */}
     </Page>
   )
 }

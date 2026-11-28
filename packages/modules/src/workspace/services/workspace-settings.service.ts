@@ -95,7 +95,7 @@ export function createWorkspaceSettingsService({
   ): Promise<WorkspaceGeneralSettings> {
     const { name, logo, ...ownColumns } = input
 
-    return db.transaction(async (tx) => {
+    await db.transaction(async (tx) => {
       const repos = createRepos(tx)
 
       const current = await repos.workspace.findById(actor.workspaceId)
@@ -124,16 +124,15 @@ export function createWorkspaceSettingsService({
             throw mapAuthError(error, "Failed to update workspace")
           })
       }
-
-      return readGeneralSettings(createRepos(db), actor)
     })
+    return readGeneralSettings(createRepos(db), actor)
   }
 
   async function changeCurrency(
     actor: WorkspaceActor,
     input: ChangeCurrencyInput
   ): Promise<WorkspaceGeneralSettings> {
-    return db.transaction(async (tx) => {
+    await db.transaction(async (tx) => {
       const repos = createRepos(tx)
       const current = await repos.workspace.findById(actor.workspaceId)
       if (!current) {
@@ -148,9 +147,8 @@ export function createWorkspaceSettingsService({
       await repos.workspace.update(actor.workspaceId, {
         currencyCode: input.currencyCode,
       })
-
-      return readGeneralSettings(createRepos(db), actor)
     })
+    return readGeneralSettings(createRepos(db), actor)
   }
 
   async function getGeneralSettings(

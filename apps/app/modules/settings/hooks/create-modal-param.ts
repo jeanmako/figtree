@@ -23,6 +23,7 @@ export const SETTINGS_MODALS = [
   "address",
   "currency",
   "slug",
+  "archive",
 ] as const
 
 export const useSettingsModal = createModalParam(SETTINGS_MODALS)

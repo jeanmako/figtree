@@ -35,6 +35,7 @@ export const RegionalSettingsCard = withForm({
           <ClickableItem
             title="Currency"
             description="Default for new packages, invoices, and reports."
+            onClick={() => open("currency")}
             rightAddon={
               <div className="flex flex-row items-center gap-x-2">
                 <Badge>{currencyLabel(currencyCode)}</Badge>

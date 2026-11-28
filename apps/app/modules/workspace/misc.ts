@@ -9,6 +9,8 @@ import {
   createWorkspaceInputSchema,
 } from "@figtree/modules/workspace/validators"
 
+// For now, we keep both this and the ones inside ./constants. This one will be used for onboarding only.
+
 export const GOAL_OPTIONS: {
   value: Goal
   title: string

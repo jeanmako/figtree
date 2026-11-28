@@ -1,24 +1,21 @@
 "use client"
 
 import { withForm } from "@figtree/ui/hooks/form-hook"
-import {
-  Clickable,
-  ClickableItem,
-  StaticItem,
-} from "@figtree/ui/components/shared/clickable"
+import { Clickable, StaticItem } from "@figtree/ui/components/shared/clickable"
 import { Icons } from "@figtree/ui/components/icons"
 import { Button } from "@figtree/ui/components/button"
 import { Section } from "@figtree/ui/components/shared/section"
 import { generalFormOptions } from "../../form"
 import { useSettingsModal } from "@/modules/settings/hooks/create-modal-param"
-
-type Props = {}
+import { useNavigationGuard } from "@/modules/settings/hooks/save-bar-context"
 
 export const WorkspaceProfileCard = withForm({
   ...generalFormOptions,
-  render: ({ form }) => {
+  props: { slug: "" },
+  render: function Render({ form, slug }) {
     const id = form.formId
-    const open = useSettingsModal()
+    const { open } = useSettingsModal()
+    const guard = useNavigationGuard()
 
     return (
       <Section
@@ -28,14 +25,16 @@ export const WorkspaceProfileCard = withForm({
         <Clickable>
           <StaticItem
             title="Workspace URL"
-            description="figtree.app/acme-design"
+            description={`figtree.app/${slug}`}
             leftAddon={<Icons.link />}
             rightAddon={
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
-                nativeButton={false}
-                render={<span />}
+                onClick={() => {
+                  if (guard()) open("slug")
+                }}
               >
                 Change
               </Button>
@@ -50,11 +49,9 @@ export const WorkspaceProfileCard = withForm({
                 htmlFor={`${id}-${field.name}`}
                 label="Workspace name"
                 placeholder="Growth"
-                // disabled={pending}
               />
             )}
           </form.AppField>
-
           <form.AppField name="website">
             {(field) => (
               <field.Input
@@ -62,7 +59,7 @@ export const WorkspaceProfileCard = withForm({
                 htmlFor={`${id}-${field.name}`}
                 label="Workspace website"
                 placeholder="https://mysite.com"
-                // disabled={pending}
+                inputMode="url"
               />
             )}
           </form.AppField>
