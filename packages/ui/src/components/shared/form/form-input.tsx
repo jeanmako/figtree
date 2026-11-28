@@ -1,13 +1,15 @@
 "use client"
 
-import { Input } from "@figtree/ui/components/input"
+import { Input, InputProps } from "@figtree/ui/components/input"
 import {
   FormBase,
   FormControlProps,
 } from "@figtree/ui/components/shared/form/form-base"
 import { useFieldContext } from "@figtree/ui/hooks/form-hook"
 
-export function FormInput(props: FormControlProps) {
+export function FormInput(
+  props: FormControlProps & Pick<InputProps, "inputMode">
+) {
   const field = useFieldContext<string>()
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
 
@@ -26,6 +28,7 @@ export function FormInput(props: FormControlProps) {
         aria-invalid={isInvalid}
         disabled={props.disabled}
         className={props.className}
+        inputMode={props.inputMode}
       />
     </FormBase>
   )

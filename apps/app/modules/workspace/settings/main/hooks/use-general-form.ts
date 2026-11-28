@@ -3,17 +3,18 @@
 import { useMemo, useState } from "react"
 import { useSelector } from "@tanstack/react-form"
 import { useAppForm } from "@figtree/ui/hooks/form-hook"
-import { useSaveBar } from "@/modules/settings/hooks/save-bar-context"
-import { useWorkspaceGeneralUpdateMutation } from "@/modules/workspace/settings/main/hooks/workspace-general-update-mutation.ts"
 import { toastManager } from "@figtree/ui/components/toast"
-import { toFormValues, WorkspaceSettings } from "../form"
-import { diffValues } from "@/modules/settings/lib/diff-values"
 import { workspaceSettingsFormSchema } from "@figtree/modules/workspace/validators"
+import { useSaveBar } from "@/modules/settings/hooks/save-bar-context"
+import { diffValues } from "@/modules/settings/lib/diff-values"
+import { useWorkspaceGeneralUpdateMutation } from "@/modules/workspace/settings/main/hooks/workspace-general-update-mutation"
+import { toFormValues, type GeneralSettingsData } from "../form"
 
 const SAVE_TOAST = "settings-save"
 const DISCARD_TOAST = "settings-discard"
 
-export function useGeneralSettingsForm(workspace: WorkspaceSettings) {
+/** Mount only once data exists: the baseline is captured once. */
+export function useGeneralSettingsForm(workspace: GeneralSettingsData) {
   const toast = toastManager
   const update = useWorkspaceGeneralUpdateMutation()
   const [baseline, setBaseline] = useState(() => toFormValues(workspace))
@@ -26,12 +27,7 @@ export function useGeneralSettingsForm(workspace: WorkspaceSettings) {
       if (Object.keys(patch).length === 0) return
       try {
         const saved = await update.mutateAsync(patch)
-        const next = toFormValues({
-          name: saved.name,
-          website: saved.website,
-          timezone: saved.timezone,
-          fiscalYearStartMonth: saved.fiscalYearStartMonth,
-        })
+        const next = toFormValues(saved)
         setBaseline(next)
         formApi.reset(next)
         toast.add({ id: SAVE_TOAST, type: "success", title: "Changes saved" })
@@ -41,7 +37,7 @@ export function useGeneralSettingsForm(workspace: WorkspaceSettings) {
           type: "error",
           priority: "high",
           title: "Couldn't save changes",
-          // description: getErrorMessage(error),
+          description: error instanceof Error ? error.message : undefined,
           actionProps: {
             children: "Try again",
             onClick: () => void formApi.handleSubmit(),
@@ -53,7 +49,6 @@ export function useGeneralSettingsForm(workspace: WorkspaceSettings) {
 
   const values = useSelector(form.store, (s) => s.values)
   const saving = useSelector(form.store, (s) => s.isSubmitting)
-
   const dirty = useMemo(
     () => Object.keys(diffValues(values, baseline)).length > 0,
     [values, baseline]
