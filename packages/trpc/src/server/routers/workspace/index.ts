@@ -38,4 +38,7 @@ export const workspaceRouter = router({
   current: workspaceProcedure.query(({ ctx }) =>
     ctx.modules.workspace.getCurrent(ctx.actor)
   ),
+  generalSettings: workspaceProcedure.query(({ ctx }) =>
+    ctx.modules.workspace.getGeneralSettings(ctx.actor)
+  ),
 })

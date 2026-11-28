@@ -5,7 +5,7 @@ import { z } from "zod"
 
 export type WorkspaceSettings = {
   name: string
-  website: string
+  website: string | null
   timezone: string
   fiscalYearStartMonth: number | null
   // industry: WorkspaceResponse["industry"]

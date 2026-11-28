@@ -17,18 +17,19 @@ import {
 } from "./components/cards/"
 import { useGeneralSettingsForm } from "./hooks/use-general-form"
 import { WorkspaceSettings } from "./form"
+import { useWorkspaceGeneralDetailsQuery } from "./hooks/workspace-general-detail-query"
 
 type Props = {}
 
-const workspace: WorkspaceSettings = {
-  name: "Figtree",
-  website: "https://figtree.com",
-  timezone: "UTC",
-  fiscalYearStartMonth: 11,
-}
-
 export const GeneralSettingsPageClient = (props: Props) => {
-  const form = useGeneralSettingsForm(workspace)
+  const { data: workspace } = useWorkspaceGeneralDetailsQuery()
+
+  const form = useGeneralSettingsForm({
+    name: workspace?.profile.name as string,
+    website: workspace?.contact.website as string,
+    timezone: workspace?.regional.timezone as string,
+    fiscalYearStartMonth: workspace?.regional.fiscalYearStartMonth as number,
+  })
   const popup = useSettingsModals()
   return (
     <Page width="narrow">

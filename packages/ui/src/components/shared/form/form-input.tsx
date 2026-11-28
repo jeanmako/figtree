@@ -18,7 +18,7 @@ export function FormInput(props: FormControlProps) {
         name={field.name}
         placeholder={props.placeholder}
         size={props.size ?? "default"}
-        value={field.state.value}
+        value={field.state.value ?? ""}
         onBlur={field.handleBlur}
         onChange={(e) => {
           field.handleChange(e.target.value)

@@ -6,7 +6,13 @@ import { MIN_SLUG_LENGTH, RESERVED_SLUGS } from "@figtree/lib/slugs"
 import { randomSlug, slugFromName } from "../../shared/slug"
 import type { Actor, AuthApi, Logger, WorkspaceActor } from "../../shared/types"
 import type { CreateWorkspaceInput } from "../validators"
-import { ChangeCurrencyInput, ChangeSlugInput, Workspace } from "../types"
+import {
+  ChangeCurrencyInput,
+  ChangeSlugInput,
+  PublicWorkspace,
+  Workspace,
+  WorkspaceGeneralSettings,
+} from "../types"
 import { UpdateWorkspaceWithOrgInput } from "../types/index"
 
 type WorkspaceServiceDeps = {
@@ -68,6 +74,22 @@ function mapAuthError(error: unknown, fallback: string): FigtreeApiError {
     message: fallback,
     cause: error,
   })
+}
+
+// Opt-in at the boundary: a new column never reaches a client until we add it here.
+function toPublicWorkspace(w: Workspace, memberId: string): PublicWorkspace {
+  return {
+    id: w.id,
+    name: w.name,
+    slug: w.slug,
+    logo: w.logo,
+    status: w.status,
+    timezone: w.timezone,
+    currencyCode: w.currencyCode,
+    countryCode: w.countryCode,
+    setupRequired: w.setupRequired,
+    isAccountOwner: w.accountOwnerId === memberId,
+  }
 }
 
 export function createWorkspaceService({
@@ -133,7 +155,10 @@ export function createWorkspaceService({
    * the owner membership, we own the workspace row. Everything after the org exists
    * sits inside one try block, so ANY failure compensates by deleting the org.
    */
-  async function create(actor: Actor, input: CreateWorkspaceInput) {
+  async function create(
+    actor: Actor,
+    input: CreateWorkspaceInput
+  ): Promise<PublicWorkspace> {
     const slug = await generateSlug(actor, input.name)
 
     // 1. Better Auth creates the org AND the creator's membership (as `creatorRole`)
@@ -201,7 +226,7 @@ export function createWorkspaceService({
 
         await repos.workspace.setDefaultForUser(actor.userId, created.slug)
 
-        return created
+        return toPublicWorkspace(created, ownerMember.id)
       })
     } catch (cause) {
       await auth.api
@@ -229,7 +254,7 @@ export function createWorkspaceService({
   async function updateGeneral(
     actor: WorkspaceActor,
     input: UpdateWorkspaceWithOrgInput
-  ): Promise<Workspace> {
+  ): Promise<PublicWorkspace> {
     const { name, logo, ...ownColumns } = input
 
     return db.transaction(async (tx) => {
@@ -270,14 +295,14 @@ export function createWorkspaceService({
           message: "Failed to update workspace",
         })
       }
-      return updated
+      return toPublicWorkspace(updated, actor.memberId)
     })
   }
 
   async function changeCurrency(
     actor: WorkspaceActor,
     input: ChangeCurrencyInput
-  ): Promise<Workspace> {
+  ): Promise<PublicWorkspace> {
     return db.transaction(async (tx) => {
       const repos = createRepos(tx)
       const current = await repos.workspace.findById(actor.workspaceId)
@@ -294,14 +319,22 @@ export function createWorkspaceService({
         currencyCode: input.currencyCode,
       })
 
-      return (await repos.workspace.findById(actor.workspaceId))!
+      const updated = await repos.workspace.findById(actor.workspaceId)
+
+      if (!updated) {
+        throw new FigtreeApiError({
+          code: "not_found",
+          message: "Workspace not found",
+        })
+      }
+      return toPublicWorkspace(updated, actor.memberId)
     })
   }
 
   async function changeSlug(
     actor: WorkspaceActor,
     input: ChangeSlugInput
-  ): Promise<Workspace> {
+  ): Promise<PublicWorkspace> {
     const next = input.slug
 
     return db.transaction(async (tx) => {
@@ -317,7 +350,9 @@ export function createWorkspaceService({
           message: "Workspace not found",
         })
       }
-      if (current.slug === next) return current // nothing to do
+      if (current.slug === next) {
+        return toPublicWorkspace(current, actor.memberId)
+      }
 
       if (
         !(await isSlugFree(
@@ -364,7 +399,7 @@ export function createWorkspaceService({
           message: "Failed to change workspace URL",
         })
       }
-      return updated
+      return toPublicWorkspace(updated, actor.memberId)
     })
   }
 
@@ -380,7 +415,7 @@ export function createWorkspaceService({
     return current ? { slug: current } : null
   }
 
-  async function getCurrent(actor: WorkspaceActor): Promise<Workspace> {
+  async function getCurrent(actor: WorkspaceActor): Promise<PublicWorkspace> {
     // Any member may read. Tenancy is already proven by the WorkspaceActor type.
     const found = await createRepos(db).workspace.findById(actor.workspaceId)
     if (!found) {
@@ -389,7 +424,66 @@ export function createWorkspaceService({
         message: "Workspace not found",
       })
     }
-    return found
+    return toPublicWorkspace(found, actor.memberId)
+  }
+  async function getGeneralSettings(
+    actor: WorkspaceActor
+  ): Promise<WorkspaceGeneralSettings> {
+    // Legal and tax details: admins and owners. Remove this line to let members read the page.
+    // requirePermission(actor, { organization: ["update"] })
+
+    const row = await createRepos(db).workspace.findGeneralSettings(
+      actor.workspaceId
+    )
+    if (!row)
+      throw new FigtreeApiError({
+        code: "not_found",
+        message: "Workspace not found",
+      })
+    if (!row.slug)
+      throw new Error(`Organization ${actor.workspaceId} has no slug`)
+
+    const isAccountOwner = row.accountOwnerId === actor.memberId
+
+    return {
+      profile: {
+        name: row.name,
+        slug: row.slug,
+        logo: row.logo,
+        description: row.description,
+        industry: row.industry,
+      },
+      contact: {
+        email: row.email,
+        contactEmail: row.contactEmail,
+        phone: row.phone,
+        website: row.website,
+      },
+      address: row.address,
+      regional: {
+        currencyCode: row.currencyCode,
+        countryCode: row.countryCode,
+        timezone: row.timezone,
+        fiscalYearStartMonth: row.fiscalYearStartMonth,
+      },
+      businessDetails: row.entityId
+        ? {
+            id: row.entityId,
+            legalName: row.entityLegalName!, // NOT NULL columns, null only if no entity (handled above)
+            businessType: row.entityBusinessType!,
+            address: row.entityAddress!,
+            registrationNumber: {
+              isSet: row.entityRegistrationIsSet,
+              hint: row.entityRegistrationHint,
+            },
+            taxRegistrationNumber: {
+              isSet: row.entityTaxIsSet,
+              hint: row.entityTaxHint,
+            },
+          }
+        : null,
+      permissions: { isAccountOwner, canChangeCurrency: isAccountOwner }, // mirrors changeCurrency's guard
+    }
   }
   function getMembership(userId: string, slug: string) {
     return createRepos(db).workspace.findMemberBySlug(slug, userId)
@@ -401,6 +495,7 @@ export function createWorkspaceService({
   return {
     create,
     getCurrent,
+    getGeneralSettings,
     getMembership,
     updateGeneral,
     changeCurrency,
