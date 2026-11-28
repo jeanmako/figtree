@@ -1,6 +1,7 @@
 import {
   workspace,
   organization,
+  businessEntity,
   workspaceSlugHistory,
   WorkspaceCreateInput,
   user,
@@ -14,14 +15,30 @@ import {
 } from "../types"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
 import { and, eq, isNull, ne } from "drizzle-orm"
+import { maskedColumn } from "../../shared/masked"
 
 const columns = {
   id: workspace.id,
   name: organization.name,
   slug: organization.slug,
   logo: organization.logo,
-  country: workspace.countryCode,
   accountOwnerId: workspace.accountOwnerId,
+  description: workspace.description,
+  status: workspace.status,
+  industry: workspace.industry,
+  email: workspace.email,
+  contactEmail: workspace.contactEmail,
+  phone: workspace.phone,
+  website: workspace.website,
+  address: workspace.address,
+  currencyCode: workspace.currencyCode,
+  countryCode: workspace.countryCode,
+  timezone: workspace.timezone,
+  fiscalYearStartMonth: workspace.fiscalYearStartMonth,
+  businessStage: workspace.businessStage,
+  goals: workspace.goals,
+  engagementModel: workspace.engagementModel,
+  setupRequired: workspace.setupRequired,
   createdAt: workspace.createdAt,
   updatedAt: workspace.updatedAt,
 }
@@ -60,6 +77,55 @@ export function createWorkspaceRepo(db: Executor) {
       .where(eq(workspace.id, id))
       .limit(1)
     return row ? toWorkspace(row) : null
+  }
+
+  const findGeneralSettings = async (workspaceId: string) => {
+    const registration = maskedColumn(businessEntity.registrationNumber)
+    const tax = maskedColumn(businessEntity.taxRegistrationNumber)
+
+    const [row] = await db
+      .select({
+        // Better Auth organization
+        name: organization.name,
+        slug: organization.slug,
+        logo: organization.logo,
+        // workspace: an explicit list, never getTableColumns()
+        accountOwnerId: workspace.accountOwnerId, // read for isAccountOwner in the service, never returned
+        description: workspace.description,
+        industry: workspace.industry,
+        email: workspace.email,
+        contactEmail: workspace.contactEmail,
+        phone: workspace.phone,
+        website: workspace.website,
+        address: workspace.address,
+        currencyCode: workspace.currencyCode,
+        countryCode: workspace.countryCode,
+        timezone: workspace.timezone,
+        fiscalYearStartMonth: workspace.fiscalYearStartMonth,
+        // primary legal entity. Flat keys on purpose: left-join nullability is predictable that way
+        entityId: businessEntity.id,
+        entityLegalName: businessEntity.legalName,
+        entityBusinessType: businessEntity.businessType,
+        entityAddress: businessEntity.address,
+        entityRegistrationIsSet: registration.isSet,
+        entityRegistrationHint: registration.hint,
+        entityTaxIsSet: tax.isSet,
+        entityTaxHint: tax.hint,
+      })
+      .from(workspace)
+      .innerJoin(organization, eq(organization.id, workspace.id))
+      .leftJoin(
+        businessEntity,
+        and(
+          eq(businessEntity.workspaceId, workspace.id),
+          eq(businessEntity.primary, true),
+          eq(businessEntity.archived, false)
+        )
+      )
+      .where(eq(workspace.id, workspaceId))
+      .limit(1)
+
+    return row ?? null
   }
 
   const findMemberBySlug = async (slug: string, userId: string) => {
@@ -200,6 +266,7 @@ export function createWorkspaceRepo(db: Executor) {
     insert,
     update,
     findById,
+    findGeneralSettings,
     findMemberBySlug,
     resolveSlugById,
     setDefaultForUser,

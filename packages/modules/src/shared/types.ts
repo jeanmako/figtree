@@ -18,3 +18,7 @@ export type Deps = {
   auth: Auth
   logger: Logger
 }
+export type MaskedField = {
+  isSet: boolean
+  hint: string | null
+}
