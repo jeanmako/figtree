@@ -1,4 +1,3 @@
-// context.ts: the shape this init expects (I haven't seen yours)
 import type { CreateFastifyContextOptions } from "@trpc/server/adapters/fastify"
 import { fromNodeHeaders } from "better-auth/node"
 import type { Auth } from "@figtree/auth/types"
