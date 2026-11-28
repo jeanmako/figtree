@@ -1,3 +1,5 @@
+import z from "zod"
+
 import {
   businessStageEnum,
   onboardingGoalEnum,
@@ -10,7 +12,6 @@ import {
   BusinessEntityResponse,
 } from "@figtree/db/schemas"
 import { MaskedField } from "../../shared/types"
-import z from "zod"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
 import {
   changeCurrencyInputSchema,

@@ -8,7 +8,9 @@ import type { Actor, WorkspaceActor } from "@figtree/modules/shared/types"
 import { serverEnv } from "@figtree/shared/env/server"
 import type { Context } from "./context"
 
-/** Compile-time exhaustive: adding an ErrorCodes entry fails here until it's mapped. */
+/** Compile-time exhaustive: adding an ErrorCodes entry fails here until it's mapped.
+ * Thanks Claude for this 😁
+ */
 const trpcCode = {
   bad_request: "BAD_REQUEST",
   unauthorized: "UNAUTHORIZED",
@@ -56,7 +58,7 @@ export const t = initTRPC.context<Context>().create({
   },
 })
 
-/** tRPC wraps whatever a resolver throws, so FigtreeApiError arrives as `cause`. */
+// tRPC wraps whatever a resolver throws, so FigtreeApiError arrives as cause
 const apiErrors = t.middleware(async ({ next }) => {
   const result = await next()
   if (!result.ok && result.error.cause instanceof FigtreeApiError) {
@@ -97,7 +99,7 @@ export const protectedProcedure = procedure.use(({ ctx, next }) => {
     email: user.email,
     headers: ctx.headers,
   }
-  return next({ ctx: { user, session, actor } }) // merged into ctx, now non-null
+  return next({ ctx: { user, session, actor } })
 })
 
 /**
@@ -106,8 +108,7 @@ export const protectedProcedure = procedure.use(({ ctx, next }) => {
  */
 export const workspaceProcedure = protectedProcedure.use(
   async ({ ctx, next }) => {
-    /** This only workspace as long as we keep updating the active workspace with the setActive mutation.
-     * We may need to find a better way to get the workspaceId from the request, maybe from the slug in the url. */
+    // The workspace slug from the URL. Better than what we initially had (the ctive workspace from Better Auth)
 
     const workspaceSlug = ctx.headers.get("x-workspace-slug")
 
@@ -135,6 +136,6 @@ export const workspaceProcedure = protectedProcedure.use(
       role: membership.role,
       memberId: membership.id,
     }
-    return next({ ctx: { actor } }) // narrows ctx.actor from Actor to WorkspaceActor
+    return next({ ctx: { actor } })
   }
 )
