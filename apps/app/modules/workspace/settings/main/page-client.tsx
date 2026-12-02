@@ -1,5 +1,6 @@
 "use client"
 
+import { CurrencyCode } from "@figtree/utils/constants/currencies"
 import { Page } from "@figtree/ui/components/shared/page"
 import { Heading } from "@figtree/ui/components/shared/heading"
 import { Section } from "@figtree/ui/components/shared/section"
@@ -18,7 +19,7 @@ import {
 import { useGeneralSettingsForm } from "./hooks/use-general-form"
 import { useWorkspaceGeneralDetailsQuery } from "./hooks/workspace-general-detail-query"
 import { ChangeCurrencyModal } from "./components/modals/currency-modal"
-import { CurrencyCode } from "@figtree/utils/constants/currencies"
+import { ChangeSlugModal } from "./components/modals/slug-modal"
 
 export function GeneralSettingsPageClient() {
   const { data: workspace } = useWorkspaceGeneralDetailsQuery() // suspense: always defined
@@ -61,6 +62,7 @@ export function GeneralSettingsPageClient() {
       <ChangeCurrencyModal
         currencyCode={workspace.regional.currencyCode as CurrencyCode}
       />
+      <ChangeSlugModal slug={workspace.profile.slug} />
     </Page>
   )
 }

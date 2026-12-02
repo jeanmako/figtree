@@ -1,5 +1,5 @@
 export const MIN_SLUG_LENGTH = 3
-export const MAX_SLUG_LENGTH = 48
+export const MAX_SLUG_LENGTH = 64
 
 export const RESERVED_SLUGS = new Set([
   "login",

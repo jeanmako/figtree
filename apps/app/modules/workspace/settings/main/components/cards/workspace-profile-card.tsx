@@ -24,7 +24,7 @@ export const WorkspaceProfileCard = withForm({
       >
         <Clickable>
           <StaticItem
-            title="Workspace URL"
+            title="Workspace handle"
             description={`figtree.app/${slug}`}
             leftAddon={<Icons.link />}
             rightAddon={

@@ -33,6 +33,7 @@ export const textVariants = cva("", {
 
     tone: {
       default: "text-foreground",
+      inherit: "text-inherit",
       inverse: "text-foreground-inverse",
       quiet: "text-quiet",
       special: "text-super",
