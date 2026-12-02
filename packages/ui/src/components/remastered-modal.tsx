@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import {
   Dialog,
   DialogClose,
@@ -14,49 +13,35 @@ import {
 import { Icons } from "@figtree/ui/components/icons"
 import { Button } from "@figtree/ui/components/button"
 import { cn } from "@figtree/ui/lib/utils"
-import { toastManager } from "@figtree/ui/components/toast"
 
 type Props = {
   icon?: React.ReactNode
   title: string
-  triggerContent?: React.ReactNode
-  actionLabel: string
-  actionFormId?: string
-  action?: () => Promise<{ error: boolean; message?: string }>
+  disabled?: boolean
   children: React.ReactNode
   open: boolean
   onOpenChange: (open: boolean) => void
   className?: string
+  footer?: React.ReactNode // Better to handle form submissing right inside the component instead of relying on the form iD
 }
 
 export const RemasteredModal = ({
   icon,
   title,
-  actionLabel,
-  actionFormId,
-  action,
+  disabled = false,
   open,
   onOpenChange,
   className,
   children,
+  footer,
 }: Props) => {
-  const handleAction = async () => {
-    if (!action) return
-    const data = await action()
-    if (data.error) {
-      toastManager.add({
-        description: data.message ?? "Error",
-        title: "Something went wrong.",
-        type: "error",
-      })
-    } else {
-      onOpenChange(false)
-    }
-  }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPopup
-        className="max-h-[75vh] min-w-150 rounded-[12px] bg-background sm:max-w-max"
+        className={cn(
+          "max-h-[75vh] min-w-140 bg-background sm:max-w-5xl",
+          className
+        )}
         showCloseButton={false}
       >
         <DialogHeader className="flex-row items-center text-super [&_svg:not([class*='size-'])]:size-4.5">
@@ -67,28 +52,24 @@ export const RemasteredModal = ({
               render={
                 <Button
                   variant="ghost"
-                  size="icon"
+                  size="icon-sm"
                   className="[:hover,[data-pressed]]:bg-sidebar-primary"
+                  disabled={disabled}
                 />
               }
             >
-              <Icons.x className="size-4 text-quiet" />
+              <Icons.x className="size-4.5 text-quiet" />
             </DialogClose>
           </div>
         </DialogHeader>
-        <DialogPanel className="flex size-full flex-col px-0 pb-0 in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-header]))]:pt-0">
-          <div className="flex flex-col items-stretch justify-start gap-4 px-4 pt-4 pb-6">
-            {children}
-          </div>
+        <DialogPanel className="flex size-full flex-col items-stretch justify-start gap-4">
+          {children}
         </DialogPanel>
-        <DialogFooter className="sticky z-10 bg-background">
-          {/* <DialogClose render={<Button variant="ghost" size="sm" />}>
-                  Cancel
-                </DialogClose> */}
-          <Button type="submit" form={actionFormId} onClick={handleAction}>
-            {actionLabel}
-          </Button>
-        </DialogFooter>
+        {footer && (
+          <DialogFooter className="sticky z-10 bg-background">
+            {footer}
+          </DialogFooter>
+        )}
       </DialogPopup>
     </Dialog>
   )

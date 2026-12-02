@@ -212,13 +212,15 @@ function ComboboxItem({
   return (
     <ComboboxPrimitive.Item
       className={cn(
-        "grid min-h-8 cursor-default grid-cols-[1fr_1rem] items-center gap-2 overflow-hidden rounded-md py-1 ps-2 pe-4 text-tiny font-medium outline-none in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] data-highlighted:bg-alternative-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.75",
+        "grid min-h-8 cursor-default grid-cols-[1fr_1rem] items-center gap-2 overflow-hidden rounded-md px-2 py-1 text-tiny font-medium outline-none in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)] data-highlighted:bg-alternative-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-3.75",
         className
       )}
       data-slot="combobox-item"
       {...props}
     >
-      <div className="col-start-1 w-full truncate!">{children}</div>
+      <div className="col-start-1 inline-flex w-full items-center truncate!">
+        {children}
+      </div>
       <ComboboxPrimitive.ItemIndicator className="col-start-2">
         <Icons.checkFill />
       </ComboboxPrimitive.ItemIndicator>

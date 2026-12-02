@@ -92,7 +92,7 @@ export const workspace = t.pgTable(
       .notNull()
       .references(() => member.id),
     timezone: t.text("timezone").default("UTC").notNull(),
-    currencyCode: t.text("currency_code").default("USD").notNull(),
+    currencyCode: t.text("currency_code").default("usd").notNull(),
     countryCode: t.text("country_code").default("US").notNull(),
     fiscalYearStartMonth: t.smallint("fiscal_year_start_month"),
     industry: industryEnum("industry").notNull(),
@@ -127,7 +127,7 @@ export const workspace = t.pgTable(
     ),
     t.check(
       "workspaces_currency_code_check",
-      sql`${table.currencyCode} ~ '^[A-Z]{3}$'`
+      sql`${table.currencyCode} ~ '^[a-z]{3}$'`
     ),
     t.check(
       "workspaces_fiscal_month_check",

@@ -17,6 +17,8 @@ import {
 } from "./components/cards"
 import { useGeneralSettingsForm } from "./hooks/use-general-form"
 import { useWorkspaceGeneralDetailsQuery } from "./hooks/workspace-general-detail-query"
+import { ChangeCurrencyModal } from "./components/modals/currency-modal"
+import { CurrencyCode } from "@figtree/utils/constants/currencies"
 
 export function GeneralSettingsPageClient() {
   const { data: workspace } = useWorkspaceGeneralDetailsQuery() // suspense: always defined
@@ -42,7 +44,6 @@ export function GeneralSettingsPageClient() {
             currencyCode={workspace.regional.currencyCode}
           />
         </LayoutSection>
-        {/* owner only: gate with your role helper once the payload exposes it */}
         <LayoutSection>
           <Section title="Danger zone">
             <Clickable>
@@ -57,6 +58,9 @@ export function GeneralSettingsPageClient() {
       </Layout>
 
       {/* modals live outside any <form>, all driven by the factory hook */}
+      <ChangeCurrencyModal
+        currencyCode={workspace.regional.currencyCode as CurrencyCode}
+      />
     </Page>
   )
 }

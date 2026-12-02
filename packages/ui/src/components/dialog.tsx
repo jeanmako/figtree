@@ -88,7 +88,7 @@ export function DialogPopup({
       >
         <DialogPrimitive.Popup
           className={cn(
-            "relative row-start-2 flex max-h-full min-h-0 w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-xl! bg-background text-foreground shadow-lg outline-none",
+            "relative row-start-2 flex max-h-full min-h-0 w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-xl bg-background text-foreground shadow-lg outline-none",
             "data-ending-style:opacity-0 data-starting-style:opacity-0",
             "data-ending-style:scale-[0.98] data-starting-style:scale-[0.98]",
             "transition-[scale,opacity,translate] duration-200 ease-in-out",
@@ -124,7 +124,7 @@ export function DialogHeader({
 }: useRender.ComponentProps<"div">): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "flex flex-col gap-2 border-b bg-tertiary px-4 py-3 in-[[data-slot=dialog-popup]:has([data-slot=dialog-panel])]:pb-3",
+      "relative flex flex-col gap-2 border-b bg-tertiary px-4 py-3 in-[[data-slot=dialog-popup]:has([data-slot=dialog-panel])]:pb-3",
       className
     ),
     "data-slot": "dialog-header",
@@ -147,7 +147,7 @@ export function DialogFooter({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "flex shrink-0 flex-wrap items-center justify-end gap-4 border-t p-4",
+      "flex shrink-0 flex-wrap items-center justify-end gap-2 border-t p-4",
       variant === "default" && "border-t border-border-subtler",
       variant === "bare" && "pt-4 pb-6 in-[[data-slot=dialog-panel]]:pt-3",
       className
@@ -169,7 +169,11 @@ export function DialogTitle({
   return (
     <DialogPrimitive.Title
       className={cn(
-        "truncate font-heading text-sm leading-5 font-semibold",
+        textVariants({
+          variant: "headingMd",
+          truncate: true,
+        }),
+        "font-heading",
         className
       )}
       data-slot="dialog-title"
@@ -201,7 +205,7 @@ export function DialogPanel({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      "px-6 pb-6 in-[[data-slot=dialog-popup]:has([data-slot=dialog-header])]:pt-1 in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-footer]))]:pb-6! in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-footer].border-t))]:pb-1 in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-header]))]:pt-6",
+      "p-4 in-[[data-slot=dialog-popup]:has([data-slot=dialog-header])]:pt-4 in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-footer]))]:pb-4 in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-footer].border-t))]:pb-4 in-[[data-slot=dialog-popup]:not(:has([data-slot=dialog-header]))]:pt-0",
       className
     ),
     "data-slot": "dialog-panel",
