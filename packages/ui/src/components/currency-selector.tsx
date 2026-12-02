@@ -43,7 +43,7 @@ const CurrencyRow = memo(({ item }: { item: CurrencyItem }) => {
       value={item}
       className="gap-x-3 *:data-[slot=combobox-item-child]:space-x-2"
     >
-      <span className="w-10 text-quiet uppercase">{item.code}</span>
+      <span className="block w-10 text-quiet uppercase">{item.code}</span>
       <span className="truncate">{item.label}</span>
     </ComboboxItem>
   )
@@ -134,7 +134,7 @@ export function CurrencySelector({
           <ComboboxInput
             size="sm"
             className="w-full border-none focus:ring-0"
-            placeholder="Search currency..."
+            placeholder="Search currencies..."
             showTrigger={false}
             value={query}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>

@@ -8,7 +8,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-background bg-clip-padding shadow-input ring-ring transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:border-destructive/36 focus-visible:aria-invalid:border-destructive/64 focus-visible:aria-invalid:ring-destructive/48 dark:bg-clip-border dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24 data-disabled:opacity-64 [[data-disabled],[data-checked],[aria-invalid]]:shadow-none",
+        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-background bg-clip-padding shadow-input! ring-ring transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-background aria-invalid:border-destructive/36 focus-visible:aria-invalid:border-destructive/64 focus-visible:aria-invalid:ring-destructive/48 dark:bg-clip-border dark:not-data-checked:bg-input/32 dark:aria-invalid:ring-destructive/24 data-disabled:opacity-64 [[data-disabled],[data-checked],[aria-invalid]]:shadow-none",
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[4px] after:shadow-xs after:content-['']",
         className
       )}
@@ -16,7 +16,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
       {...props}
     >
       <CheckboxPrimitive.Indicator
-        className="absolute -inset-0 flex items-center justify-center rounded-[4px] text-primary-foreground data-indeterminate:text-foreground data-checked:bg-primary data-unchecked:hidden"
+        className="absolute inset-0 flex items-center justify-center rounded-[4px] text-primary-foreground data-indeterminate:text-foreground data-checked:bg-primary data-unchecked:hidden"
         data-slot="checkbox-indicator"
         render={(props, state) => (
           <span {...props}>
