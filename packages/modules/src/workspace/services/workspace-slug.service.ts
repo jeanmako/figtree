@@ -19,7 +19,10 @@ export function createWorkspaceSlugService({
   db,
   auth,
 }: WorkspaceSlugServiceDeps) {
-  async function isAvailable(headers: Headers, slug: string): Promise<boolean> {
+  async function isFreeInAuth(
+    headers: Headers,
+    slug: string
+  ): Promise<boolean> {
     try {
       await auth.api.checkOrganizationSlug({ body: { slug }, headers })
       return true
@@ -37,7 +40,21 @@ export function createWorkspaceSlugService({
   ): Promise<boolean> {
     if (RESERVED_SLUGS.has(slug)) return false
     if (await repo.isSlugHeldByOther(slug, ownWorkspaceId)) return false
-    return isAvailable(headers, slug)
+    return isFreeInAuth(headers, slug)
+  }
+
+  async function checkAvailability(
+    actor: WorkspaceActor,
+    slug: string
+  ): Promise<boolean> {
+    const repos = createRepos(db)
+    /** Better Auth reports a slug as taken if it's already the workspace's current slug.
+     * But we want to report it as available, so we check our own workspace first.
+     */
+    if ((await repos.workspace.resolveSlugById(actor.workspaceId)) === slug) {
+      return true
+    }
+    return isFree(repos.slug, actor.headers, slug, actor.workspaceId)
   }
 
   async function generate(actor: Actor, name: string): Promise<string> {
@@ -139,6 +156,7 @@ export function createWorkspaceSlugService({
   }
 
   return {
+    checkAvailability,
     generate,
     change,
     resolveRenamed,

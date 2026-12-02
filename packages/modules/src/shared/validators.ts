@@ -16,12 +16,23 @@ const emailField = z.string().trim().pipe(z.email())
 
 const slugSchema = z
   .string()
-  .min(MIN_SLUG_LENGTH, "Slug must be at least 3 characters")
-  .max(MAX_SLUG_LENGTH, "Slug must be less than 64 characters")
+  // Normalize first so length, format, and reserved-word checks all run
+  // against the value we actually save. Checking length on the raw input
+  // lets "ab " (3 chars) pass min(3) and then submit as "ab".
   .transform((v) => slugify(v))
-  .refine((v) => validSlugRegex.test(v), { message: "Invalid slug format" })
-  .refine(async (v) => !RESERVED_SLUGS.has(v), {
-    message: "Cannot use reserved slugs",
-  })
+  .pipe(
+    z
+      .string()
+      .min(
+        MIN_SLUG_LENGTH,
+        `Slug must be at least ${MIN_SLUG_LENGTH} characters`
+      )
+      .max(
+        MAX_SLUG_LENGTH,
+        `Slug must be at most ${MAX_SLUG_LENGTH} characters`
+      )
+      .regex(validSlugRegex, "Invalid slug format")
+      .refine((v) => !RESERVED_SLUGS.has(v), "Cannot use reserved slugs")
+  )
 
 export { httpsUrl, emailField, slugSchema }

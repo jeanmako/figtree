@@ -22,6 +22,7 @@ export type FormControlProps = {
   htmlFor?: string
   className?: string
   withToastError?: boolean
+  customInvalid?: boolean
 }
 
 type FormBaseProps = FormControlProps & {
@@ -40,13 +41,15 @@ export function FormBase({
   horizontal,
   htmlFor,
   withToastError = false,
+  customInvalid = false,
 }: FormBaseProps) {
   const field = useFieldContext()
 
   const previousErrorRef = useRef<string | null>(null)
 
-  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
-
+  const isInvalid =
+    customInvalid ||
+    (field.state.meta.isTouched && field.state.meta.errors.length > 0)
   const normalizeFieldErrors = (errors: unknown): string => {
     if (typeof errors === "string") {
       return errors

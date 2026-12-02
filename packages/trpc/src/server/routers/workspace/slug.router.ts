@@ -1,3 +1,4 @@
+import z from "zod"
 import { protectedProcedure, router, workspaceProcedure } from "../../trpc"
 
 import {
@@ -16,4 +17,13 @@ export const workspaceSlugRouter = router({
     .query(({ ctx, input }) =>
       ctx.modules.slugs.resolveRenamed(ctx.actor, input.slug)
     ),
+  checkSlug: workspaceProcedure
+    .input(changeSlugInputSchema)
+    .output(z.object({ available: z.boolean() }))
+    .query(async ({ ctx, input }) => ({
+      available: await ctx.modules.slugs.checkAvailability(
+        ctx.actor,
+        input.slug
+      ),
+    })),
 })

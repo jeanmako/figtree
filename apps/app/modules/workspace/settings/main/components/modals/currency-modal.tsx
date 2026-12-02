@@ -28,8 +28,6 @@ export const ChangeCurrencyModal = ({
     [currencyCode]
   )
 
-  console.log("ChangeCurrencyModal", { currencyCode })
-
   const form = useAppForm({
     defaultValues: {
       currencyCode,
@@ -136,7 +134,7 @@ export const ChangeCurrencyModal = ({
 const WarningBanner = () => {
   return (
     <Alert variant="error">
-      <Icons.info aria-label="Error" role="img" />
+      <Icons.info aria-label="Error" />
       <AlertDescription>
         Changing your currency only affects new records. Existing invoices and
         agreements keep the currency they were created in. Prices on your

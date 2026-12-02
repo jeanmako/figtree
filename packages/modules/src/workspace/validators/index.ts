@@ -84,7 +84,7 @@ const fields = {
   timezone: z.string().refine(isValidTimeZone, "Choose a valid time zone"),
   fiscalYearStartMonth: z.number().int().min(1).max(12),
   /**
-   * For now removed from the user-confiurable settings until they earn a place to be there.
+   * For now removed from the user-configurable settings until they earn a place to be there.
   industry: z.enum(WorkspaceIndustry),
   engagementModel: z.array(z.enum(EngagementModel)).min(1, "Pick at least one"),
   goals: z.array(z.enum(OnboardingGoal)).min(1, "Pick at least one"),

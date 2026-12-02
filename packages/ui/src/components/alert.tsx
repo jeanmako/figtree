@@ -13,8 +13,8 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent dark:bg-input/32 [&>svg]:text-quiet",
-        error: "bg-destructive-chill [&>svg]:text-critical",
-        info: "border-info/32 bg-info/4 [&>svg]:text-info",
+        error: "bg-destructive-chill text-critical [&>svg]:text-critical",
+        info: "bg-info text-info-foreground [&>svg]:text-info-foreground",
         success: "border-success/32 bg-success/4 [&>svg]:text-success",
         warning: "border-warning/32 bg-warning/4 [&>svg]:text-warning",
       },
@@ -44,7 +44,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
         textVariants({
           variant: "headingSm",
           fontWeight: "medium",
-          tone: "critical",
+          tone: "inherit",
         }),
         "[svg~&]:col-start-2",
         className
@@ -65,7 +65,7 @@ function AlertDescription({
         textVariants({
           variant: "headingSm",
           fontWeight: "normal",
-          tone: "critical",
+          tone: "inherit",
         }),
         "[svg~&]:col-start-2",
         className
