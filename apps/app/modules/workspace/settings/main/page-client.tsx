@@ -18,8 +18,7 @@ import {
 } from "./components/cards"
 import { useGeneralSettingsForm } from "./hooks/use-general-form"
 import { useWorkspaceGeneralDetailsQuery } from "./hooks/workspace-general-detail-query"
-import { ChangeCurrencyModal } from "./components/modals/currency-modal"
-import { ChangeSlugModal } from "./components/modals/slug-modal"
+import { GeneralSettingsModals } from "./components/modals"
 
 export function GeneralSettingsPageClient() {
   const { data: workspace } = useWorkspaceGeneralDetailsQuery() // suspense: always defined
@@ -37,7 +36,7 @@ export function GeneralSettingsPageClient() {
           <BusinessDetailsCard />
         </LayoutSection>
         <LayoutSection>
-          <ClientContactCard />
+          <ClientContactCard address={workspace.address} />
         </LayoutSection>
         <LayoutSection>
           <RegionalSettingsCard
@@ -59,10 +58,7 @@ export function GeneralSettingsPageClient() {
       </Layout>
 
       {/* modals live outside any <form>, all driven by the factory hook */}
-      <ChangeCurrencyModal
-        currencyCode={workspace.regional.currencyCode as CurrencyCode}
-      />
-      <ChangeSlugModal slug={workspace.profile.slug} />
+      <GeneralSettingsModals workspace={workspace} />
     </Page>
   )
 }

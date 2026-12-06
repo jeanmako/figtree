@@ -1,3 +1,5 @@
+import { CountryCode } from "@figtree/utils/constants/countries"
+
 import {
   timestampColumn,
   idColumn,
@@ -14,12 +16,12 @@ import {
 import { sql } from "drizzle-orm"
 
 export type AddressType = {
-  address1?: string
+  address1: string
   address2?: string
-  city?: string
+  city: string
   province?: string
-  zip?: string
-  country?: string
+  postalCode?: string
+  countryCode: CountryCode
 }
 
 export const workspaceStatusEnum = t.pgEnum("workspace_statuses", [
@@ -140,13 +142,22 @@ export const workspace = t.pgTable(
   ]
 )
 
+/** Every workspace-owned table declares its tenant FK through this.
+ *  Default is restrict: commitment-bearing data must never vanish with its
+ *  workspace. Settings-type tables opt in to cascade explicitly. */
+
+export const workspaceIdColumn = (opts?: {
+  onDelete?: "cascade" | "restrict"
+}) =>
+  foreignKeyColumn("workspace_id")
+    .notNull()
+    .references(() => workspace.id, { onDelete: opts?.onDelete ?? "restrict" })
+
 export const businessEntity = t.pgTable(
   "business_entities",
   {
     id: idColumn(IdPrefixes.businessEntity).notNull(),
-    workspaceId: foreignKeyColumn("workspace_id")
-      .notNull()
-      .references(() => workspace.id, { onDelete: "cascade" }),
+    workspaceId: workspaceIdColumn({ onDelete: "cascade" }),
     businessType: t.text("business_type").notNull(), // The type of business entity (e.g., LLC, Corporation, Sole Proprietorship, etc.)
     legalName: t.text("legal_name").notNull(),
     primary: t.boolean("primary").default(false).notNull(),
@@ -192,9 +203,7 @@ export const workspacePolicy = t.pgTable(
   "workspace_policies",
   {
     id: idColumn(IdPrefixes.policy).notNull(),
-    workspaceId: foreignKeyColumn("workspace_id")
-      .notNull()
-      .references(() => workspace.id, { onDelete: "cascade" }),
+    workspaceId: workspaceIdColumn({ onDelete: "cascade" }),
     title: t.text("title").notNull(),
     url: t.text("url"), // The public URL of the policy, if applicable.
     type: policyTypeEnum("type").notNull(),

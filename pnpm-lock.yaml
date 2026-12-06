@@ -430,6 +430,9 @@ importers:
       '@figtree/shared':
         specifier: workspace:*
         version: link:../shared
+      '@figtree/utils':
+        specifier: workspace:*
+        version: link:../utils
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2

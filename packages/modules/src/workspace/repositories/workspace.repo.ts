@@ -131,9 +131,11 @@ export function createWorkspaceRepo(db: Executor) {
       .select({
         id: member.id,
         role: member.role,
-        workspaceId: organization.id,
+        workspaceId: workspace.id,
+        workspaceStatus: workspace.status,
       })
       .from(organization)
+      .innerJoin(workspace, eq(workspace.id, organization.id))
       .innerJoin(
         member,
         and(

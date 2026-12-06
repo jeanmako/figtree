@@ -9,7 +9,12 @@ import {
 } from "../types"
 import { countryCodes } from "@figtree/utils/constants/countries"
 import { currencyCodes } from "@figtree/utils/constants/currencies"
-import { httpsUrl, slugSchema } from "../../shared/validators"
+import {
+  httpsUrl,
+  optionalText,
+  slugSchema,
+  text,
+} from "../../shared/validators"
 import { MAX_SLUG_LENGTH } from "@figtree/lib/slugs"
 
 function isValidTimeZone(tz: string) {
@@ -104,6 +109,21 @@ export const changeSlugInputSchema = z.strictObject({ slug: slugSchema })
 // Lookup only: no format rules, because an old slug may predate today's rules
 export const resolveSlugInputSchema = z.strictObject({
   slug: z.string().trim().toLowerCase().min(1).max(MAX_SLUG_LENGTH),
+})
+
+/**
+ * TODO: Later move to a schema that can filter countries that require state/province, and postal code.
+ * To filter through the countries registry.
+ * Details saved inside the Address_requirements.txt file.
+ */
+
+export const addressSchema = z.strictObject({
+  address1: text(200),
+  address2: optionalText(200),
+  city: text(100),
+  province: optionalText(100),
+  postalCode: optionalText(20),
+  countryCode: z.enum(countryCodes, { error: "Please select a country" }),
 })
 
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceInputSchema>

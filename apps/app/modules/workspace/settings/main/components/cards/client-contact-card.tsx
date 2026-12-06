@@ -4,9 +4,15 @@ import {
   ClickableItem,
 } from "@figtree/ui/components/shared/clickable"
 import { Section } from "@figtree/ui/components/shared/section"
-type Props = {}
+import { useSettingsModal } from "@/modules/settings/hooks/create-modal-param"
+import { formatAddress } from "@/modules/workspace/settings/main/misc"
+import { AddressType } from "@figtree/db/schemas"
+type Props = {
+  address: AddressType | null
+}
 
-export const ClientContactCard = (props: Props) => {
+export const ClientContactCard = ({ address }: Props) => {
+  const { open } = useSettingsModal()
   return (
     <Section
       title="Client contact"
@@ -21,7 +27,10 @@ export const ClientContactCard = (props: Props) => {
         <ClickableItem
           leftAddon={<Icons.location />}
           title="Business address"
-          description="Tampa 34056, Florida, United States"
+          description={
+            address ? formatAddress(address) : "Add a business address"
+          }
+          onClick={() => open("address")}
         />
       </Clickable>
     </Section>

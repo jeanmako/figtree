@@ -12,7 +12,7 @@ const alertVariants = cva(
     },
     variants: {
       variant: {
-        default: "bg-transparent dark:bg-input/32 [&>svg]:text-quiet",
+        default: "bg-platinum text-quiet [&>svg]:text-quiet",
         error: "bg-destructive-chill text-critical [&>svg]:text-critical",
         info: "bg-info text-info-foreground [&>svg]:text-info-foreground",
         success: "border-success/32 bg-success/4 [&>svg]:text-success",

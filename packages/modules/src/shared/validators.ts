@@ -35,4 +35,13 @@ const slugSchema = z
       .refine((v) => !RESERVED_SLUGS.has(v), "Cannot use reserved slugs")
   )
 
-export { httpsUrl, emailField, slugSchema }
+const text = (max: number) =>
+  z.string().trim().min(1, "This field is required").max(max)
+
+const optionalText = (max: number) =>
+  z.preprocess(
+    (v: string | undefined) => (v === "" ? undefined : v),
+    text(max).optional()
+  )
+
+export { httpsUrl, emailField, slugSchema, text, optionalText }
