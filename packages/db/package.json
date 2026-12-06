@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@figtree/shared": "workspace:*",
+    "@figtree/utils": "workspace:*",
     "dotenv": "^17.4.2",
     "drizzle-orm": "catalog:",
     "drizzle-zod": "^0.8.3",

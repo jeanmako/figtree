@@ -13,12 +13,15 @@ import {
 } from "@figtree/db/schemas"
 import { MaskedField } from "../../shared/types"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
+import { addressSchema } from "../validators/index"
 import {
   changeCurrencyInputSchema,
   changeSlugInputSchema,
   updateWorkspaceProfileSchema,
   updateWorkspaceWithOrgSchema,
 } from "../validators"
+import { CurrencyCode } from "@figtree/utils/constants/currencies"
+import { CountryCode } from "@figtree/utils/constants/countries"
 
 export const BusinessStage = businessStageEnum.enumValues
 export type Stage = (typeof BusinessStage)[number]
@@ -88,8 +91,8 @@ export type WorkspaceGeneralSettings = {
   }
   address: AddressType | null
   regional: {
-    currencyCode: string
-    countryCode: string
+    currencyCode: CurrencyCode
+    countryCode: CountryCode
     timezone: string
     fiscalYearStartMonth: number | null
   }
@@ -105,6 +108,8 @@ export type WorkspaceGeneralSettings = {
   // UI hints only. The services enforce everything.
   permissions: { isAccountOwner: boolean; canChangeCurrency: boolean }
 }
+
+export type AddressTypeInput = z.infer<typeof addressSchema>
 
 export type UpdateWorkspaceWithOrgInput = z.infer<
   typeof updateWorkspaceWithOrgSchema

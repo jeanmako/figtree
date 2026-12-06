@@ -106,36 +106,50 @@ export const protectedProcedure = procedure.use(({ ctx, next }) => {
  * TIER 2: tenancy. The ONLY place a WorkspaceActor is minted. Establishes who and
  * where; what the role may do is checked in services (requirePermission/requireRole).
  */
-export const workspaceProcedure = protectedProcedure.use(
-  async ({ ctx, next }) => {
-    // The workspace slug from the URL. Better than what we initially had (the ctive workspace from Better Auth)
 
-    const workspaceSlug = ctx.headers.get("x-workspace-slug")
+const tenantProcedure = protectedProcedure.use(async ({ ctx, next }) => {
+  // The workspace slug from the URL, not Better Auth's active organization.
+  const workspaceSlug = ctx.headers.get("x-workspace-slug")
 
-    if (!workspaceSlug) {
-      throw new FigtreeApiError({
-        code: "not_found",
-        message: "Workspace not found",
-      })
-    }
-
-    const membership = await ctx.modules.workspace.getMembership(
-      ctx.user.id,
-      workspaceSlug as string
-    )
-    if (!membership) {
-      throw new FigtreeApiError({
-        code: "not_found",
-        message: "Workspace not found",
-      })
-    }
-
-    const actor: WorkspaceActor = {
-      ...ctx.actor,
-      workspaceId: membership.workspaceId,
-      role: membership.role,
-      memberId: membership.id,
-    }
-    return next({ ctx: { actor } })
+  if (!workspaceSlug) {
+    throw new FigtreeApiError({
+      code: "not_found",
+      message: "Workspace not found",
+    })
   }
-)
+
+  const membership = await ctx.modules.workspace.getMembership(
+    ctx.user.id,
+    workspaceSlug
+  )
+  if (!membership) {
+    throw new FigtreeApiError({
+      code: "not_found",
+      message: "Workspace not found",
+    })
+  }
+
+  const actor: WorkspaceActor = {
+    ...ctx.actor,
+    workspaceId: membership.workspaceId,
+    workspaceStatus: membership.workspaceStatus,
+    role: membership.role,
+    memberId: membership.id,
+  }
+  return next({ ctx: { actor } })
+})
+
+// Default for every workspace route. An archived workspace is readable but not writable
+
+export const workspaceProcedure = tenantProcedure.use(({ ctx, type, next }) => {
+  if (type === "mutation" && ctx.actor.workspaceStatus === "archived") {
+    throw new FigtreeApiError({
+      code: "forbidden",
+      message: "This workspace is archived",
+    })
+  }
+  return next()
+})
+
+// Archive/unarchive ONLY: same tenancy, without the archived-write guard.
+export const workspaceLifecycleProcedure = tenantProcedure
