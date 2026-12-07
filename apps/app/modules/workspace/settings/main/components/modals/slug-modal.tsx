@@ -115,9 +115,12 @@ export function ChangeSlugModal({ slug }: { slug: string }) {
         form.reset()
         setSubmitError(null)
       }}
+      disabled={submitting}
       footer={
         <>
-          <DialogClose render={<Button variant="outline" />}>
+          <DialogClose
+            render={<Button variant="outline" disabled={submitting} />}
+          >
             Cancel
           </DialogClose>
           <Button type="submit" form={form.formId} disabled={!ready}>
@@ -153,6 +156,7 @@ export function ChangeSlugModal({ slug }: { slug: string }) {
               htmlFor={`${form.formId}-${field.name}`}
               label="Workspace URL"
               description={`Use ${MIN_SLUG_LENGTH}–${MAX_SLUG_LENGTH} lowercase letters, numbers, and single hyphens.`}
+              disabled={submitting}
             />
           )}
         </form.AppField>

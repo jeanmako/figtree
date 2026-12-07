@@ -6,6 +6,7 @@ import { ChangeSlugModal } from "@/modules/workspace/settings/main/components/mo
 import { CurrencyCode } from "@figtree/utils/constants/currencies"
 import { BusinessDetailsModal } from "./business-details-modal"
 import { WorkspaceAddressModal } from "./workspace-address-modal"
+import { ContactDetailsModal } from "./workspace-contact-details-modal"
 type Props = {
   workspace: WorkspaceGeneralSettings
 }
@@ -19,6 +20,7 @@ export const GeneralSettingsModals = ({ workspace }: Props) => {
       <ChangeSlugModal slug={workspace.profile.slug} />
       <BusinessDetailsModal />
       <WorkspaceAddressModal workspace={workspace} />
+      <ContactDetailsModal contact={workspace.contact} />
     </>
   )
 }

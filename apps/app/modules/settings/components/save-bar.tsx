@@ -37,7 +37,7 @@ export function SaveBar() {
           ref={pillRef}
           role="region"
           aria-label="Unsaved changes"
-          className="pointer-events-auto flex w-76 items-center justify-between gap-2 rounded-full bg-background-inverse py-1.5 pr-1.5 pl-3 text-sm shadow-lg"
+          className="pointer-events-auto flex min-w-76 items-center justify-between gap-2 rounded-full bg-background-inverse py-1.5 pr-1.5 pl-3 text-sm shadow-lg"
         >
           <span className="inline-flex items-center gap-x-1">
             <Icons.info className="size-5 text-quiet-inverse" aria-hidden />

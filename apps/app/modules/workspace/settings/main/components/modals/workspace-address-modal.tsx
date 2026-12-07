@@ -126,9 +126,12 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
       className="w-140"
       open={key === "address"}
       onOpenChange={handleOpenChange}
+      disabled={submitting}
       footer={
         <>
-          <DialogClose render={<Button variant="outline" />}>
+          <DialogClose
+            render={<Button variant="outline" disabled={submitting} />}
+          >
             Cancel
           </DialogClose>
           <Button
@@ -160,7 +163,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
               id={`${form.formId}-${field.name}`}
               htmlFor={`${form.formId}-${field.name}`}
               label="Same as legal address"
-              disabled={!hasLegal}
+              disabled={!hasLegal || submitting}
               description={
                 hasLegal
                   ? undefined
@@ -185,6 +188,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
                       id={`${form.formId}-${field.name}`}
                       htmlFor={`${form.formId}-${field.name}`}
                       placeholder="Select a country or region"
+                      disabled={submitting}
                     />
                   )}
                 </form.AppField>
@@ -194,6 +198,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
                       label="Address"
                       id={`${form.formId}-${field.name}`}
                       htmlFor={`${form.formId}-${field.name}`}
+                      disabled={submitting}
                     />
                   )}
                 </form.AppField>
@@ -203,6 +208,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
                       label="Apartment, suite, etc."
                       id={`${form.formId}-${field.name}`}
                       htmlFor={`${form.formId}-${field.name}`}
+                      disabled={submitting}
                     />
                   )}
                 </form.AppField>
@@ -213,6 +219,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
                         label="City"
                         id={`${form.formId}-${field.name}`}
                         htmlFor={`${form.formId}-${field.name}`}
+                        disabled={submitting}
                       />
                     )}
                   </form.AppField>
@@ -222,6 +229,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
                         label="Province"
                         id={`${form.formId}-${field.name}`}
                         htmlFor={`${form.formId}-${field.name}`}
+                        disabled={submitting}
                       />
                     )}
                   </form.AppField>
@@ -231,6 +239,7 @@ export const WorkspaceAddressModal = ({ workspace }: Props) => {
                         label="Postal code"
                         id={`${form.formId}-${field.name}`}
                         htmlFor={`${form.formId}-${field.name}`}
+                        disabled={submitting}
                       />
                     )}
                   </form.AppField>

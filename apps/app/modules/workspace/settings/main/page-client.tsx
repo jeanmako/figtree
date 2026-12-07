@@ -36,7 +36,10 @@ export function GeneralSettingsPageClient() {
           <BusinessDetailsCard />
         </LayoutSection>
         <LayoutSection>
-          <ClientContactCard address={workspace.address} />
+          <ClientContactCard
+            address={workspace.address}
+            contact={workspace.contact}
+          />
         </LayoutSection>
         <LayoutSection>
           <RegionalSettingsCard
