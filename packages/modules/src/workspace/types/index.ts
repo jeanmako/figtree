@@ -13,7 +13,10 @@ import {
 } from "@figtree/db/schemas"
 import { MaskedField } from "../../shared/types"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
-import { addressSchema } from "../validators/index"
+import {
+  addressSchema,
+  changeWorkspaceContactDetailsSchema,
+} from "../validators/index"
 import {
   changeCurrencyInputSchema,
   changeSlugInputSchema,
@@ -122,6 +125,10 @@ export type UpdateWorkspaceProfileInput = z.infer<
 export type ChangeCurrencyInput = z.infer<typeof changeCurrencyInputSchema>
 
 export type ChangeSlugInput = z.infer<typeof changeSlugInputSchema>
+
+export type ChangeWorkspaceContactDetailsInput = z.infer<
+  typeof changeWorkspaceContactDetailsSchema
+>
 
 // Does not include fields that are handled by Better Auth
 

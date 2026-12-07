@@ -62,10 +62,15 @@ export const ChangeCurrencyModal = ({
       open={key === "currency"}
       onOpenChange={(open) => {
         if (!open) close()
+        form.reset()
       }}
+      disabled={submitting}
+
       footer={
         <>
-          <DialogClose render={<Button variant="outline" />}>
+          <DialogClose
+            render={<Button variant="outline" disabled={submitting} />}
+          >
             Cancel
           </DialogClose>
           <Button
@@ -99,6 +104,7 @@ export const ChangeCurrencyModal = ({
               id={`${form.formId}-${field.name}`}
               htmlFor={`${form.formId}-${field.name}`}
               label="Currency"
+              disabled={submitting}
             />
           )}
         </form.AppField>
@@ -119,6 +125,7 @@ export const ChangeCurrencyModal = ({
                       id={`${form.formId}-${field.name}`}
                       htmlFor={`${form.formId}-${field.name}`}
                       label="I understand the risk of changing the workspace currency."
+                      disabled={submitting}
                     />
                   )}
                 </form.AppField>

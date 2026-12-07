@@ -9,9 +9,13 @@ import { formatAddress } from "@/modules/workspace/settings/main/misc"
 import { AddressType } from "@figtree/db/schemas"
 type Props = {
   address: AddressType | null
+  contact: {
+    contactEmail: string
+    phone: string | null
+  }
 }
 
-export const ClientContactCard = ({ address }: Props) => {
+export const ClientContactCard = ({ address, contact }: Props) => {
   const { open } = useSettingsModal()
   return (
     <Section
@@ -22,7 +26,8 @@ export const ClientContactCard = ({ address }: Props) => {
         <ClickableItem
           leftAddon={<Icons.building2 />}
           title="Workspace contact details"
-          description="hello@acme.co · No phone number"
+          description={`${contact.contactEmail}${contact.phone ? ` · ${contact.phone}` : "No phone number"}`}
+          onClick={() => open("contact")}
         />
         <ClickableItem
           leftAddon={<Icons.location />}

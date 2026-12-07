@@ -10,7 +10,9 @@ import {
 import { countryCodes } from "@figtree/utils/constants/countries"
 import { currencyCodes } from "@figtree/utils/constants/currencies"
 import {
+  emailField,
   httpsUrl,
+  optionalHttpsUrl,
   optionalText,
   slugSchema,
   text,
@@ -68,7 +70,7 @@ export const updateWorkspaceWithOrgSchema = WorkspaceUpdateSchema.omit({
 })
   .extend({
     name: z.string().trim().min(3).max(48),
-    logo: httpsUrl.nullable(),
+    logo: httpsUrl.nullish(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to update")
@@ -78,14 +80,14 @@ export const updateWorkspaceProfileSchema = z
     // Better Auth organization
     name: z.string().trim().min(3).max(48),
     // our workspace table
-    website: httpsUrl.nullable(),
+    website: httpsUrl.nullish(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to update")
 
 const fields = {
   name: z.string().trim().min(2, "Enter at least 2 characters").max(80),
-  website: httpsUrl.nullable(),
+  website: optionalHttpsUrl,
   timezone: z.string().refine(isValidTimeZone, "Choose a valid time zone"),
   fiscalYearStartMonth: z.number().int().min(1).max(12),
   /**
@@ -109,6 +111,11 @@ export const changeSlugInputSchema = z.strictObject({ slug: slugSchema })
 // Lookup only: no format rules, because an old slug may predate today's rules
 export const resolveSlugInputSchema = z.strictObject({
   slug: z.string().trim().toLowerCase().min(1).max(MAX_SLUG_LENGTH),
+})
+
+export const changeWorkspaceContactDetailsSchema = z.strictObject({
+  contactEmail: emailField,
+  phone: z.string().trim().max(20).nullable(),
 })
 
 /**
