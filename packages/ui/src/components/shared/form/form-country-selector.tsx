@@ -9,7 +9,7 @@ import { CountrySelector } from "@figtree/ui/components/country-selector"
 
 import { useFieldContext } from "@figtree/ui/hooks/form-hook"
 
-import type { CountryCode } from "@figtree/utils/constants/countries"
+import type { CountryOrRegionCode } from "@figtree/location/countries"
 
 type CountrySelectorProps = Omit<FormControlProps, "size"> & {
   size?: "default" | "lg" | "2xl"
@@ -19,7 +19,7 @@ type CountrySelectorProps = Omit<FormControlProps, "size"> & {
 }
 
 export function FormCountrySelector({ size, ...props }: CountrySelectorProps) {
-  const field = useFieldContext<CountryCode>()
+  const field = useFieldContext<CountryOrRegionCode>()
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
 
   return (

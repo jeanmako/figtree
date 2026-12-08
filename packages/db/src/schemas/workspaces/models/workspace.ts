@@ -1,4 +1,4 @@
-import { CountryCode } from "@figtree/utils/constants/countries"
+import { CountryOrRegionCode } from "@figtree/location/countries"
 
 import {
   timestampColumn,
@@ -21,7 +21,7 @@ export type AddressType = {
   city: string
   province?: string
   postalCode?: string
-  countryCode: CountryCode
+  countryCode: CountryOrRegionCode
 }
 
 export const workspaceStatusEnum = t.pgEnum("workspace_statuses", [

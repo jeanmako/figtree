@@ -19,6 +19,7 @@
     "@figtree/trpc": "workspace:*",
     "@figtree/ui": "workspace:*",
     "@figtree/utils": "workspace:*",
+    "@figtree/location": "workspace:*",
     "@sindresorhus/slugify": "catalog:",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "catalog:",

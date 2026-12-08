@@ -230,7 +230,7 @@ const countryNames = {
   TM: "Turkmenistan",
   TN: "Tunisia",
   TO: "Tonga",
-  TR: "Turkey",
+  TR: "Türkiye",
   TT: "Trinidad & Tobago",
   TV: "Tuvalu",
   TW: "Taiwan",
@@ -252,6 +252,7 @@ const countryNames = {
   WF: "Wallis & Futuna",
   WS: "Samoa",
   XK: "Kosovo",
+  XC: "Northern Cyprus",
   YE: "Yemen",
   YT: "Mayotte",
   ZA: "South Africa",
@@ -259,38 +260,60 @@ const countryNames = {
   ZW: "Zimbabwe",
 } as const
 
-// Function to generate Unicode from country code
-function codeToUnicode(code: string) {
-  const OFFSET = 0x1f1e6 // Regional Indicator Symbol A
-  return `U+${(OFFSET + code.charCodeAt(0) - 65).toString(16).toUpperCase()} U+${(OFFSET + code.charCodeAt(1) - 65).toString(16).toUpperCase()}`
+export type CountryOrRegionCode = keyof typeof countryNames
+
+export type CountryOrRegion = {
+  code: CountryOrRegionCode
+  name: string
+  unicode?: string
+  emoji?: string
 }
 
-// Generate the final countries object
+function isTwoLetterCode(code: string): boolean {
+  return /^[A-Z]{2}$/.test(code)
+}
+
+function codeToUnicode(code: string): string | undefined {
+  if (!isTwoLetterCode(code)) return undefined
+
+  const OFFSET = 0x1f1e6
+
+  return [...code]
+    .map(
+      (char) =>
+        `U+${(OFFSET + char.charCodeAt(0) - 65).toString(16).toUpperCase()}`
+    )
+    .join(" ")
+}
+
+function codeToEmoji(code: string): string | undefined {
+  if (!isTwoLetterCode(code)) return undefined
+
+  const OFFSET = 0x1f1e6
+
+  return String.fromCodePoint(
+    ...[...code].map((char) => OFFSET + char.charCodeAt(0) - 65)
+  )
+}
+
 export const countries = Object.fromEntries(
   Object.entries(countryNames).map(([code, name]) => [
     code,
     {
-      code: code as CountryCode,
-      unicode: codeToUnicode(code),
+      code: code as CountryOrRegionCode,
       name,
-      emoji: String.fromCodePoint(
-        0x1f1e6 + (code.charCodeAt(0) - 65),
-        0x1f1e6 + (code.charCodeAt(1) - 65)
-      ),
+      unicode: codeToUnicode(code),
+      emoji: codeToEmoji(code),
     },
   ])
-) as Record<
-  CountryCode,
-  {
-    code: CountryCode
-    unicode: string
-    name: string
-    emoji: string
-  }
->
+) as Record<CountryOrRegionCode, CountryOrRegion>
 
-export type CountryCode = keyof typeof countryNames
-export const countryCodes = Object.keys(countryNames) as [
-  CountryCode,
-  ...CountryCode[],
-]
+export const countryCodes = Object.keys(countryNames) as CountryOrRegionCode[]
+
+export function getCountries(): CountryOrRegion[] {
+  return Object.values(countries)
+}
+
+export function getCountry(code: CountryOrRegionCode): CountryOrRegion {
+  return countries[code]
+}

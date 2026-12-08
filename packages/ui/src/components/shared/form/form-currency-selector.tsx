@@ -8,7 +8,7 @@ import {
 import { CurrencySelector } from "@figtree/ui/components/currency-selector"
 
 import { useFieldContext } from "@figtree/ui/hooks/form-hook"
-import { CurrencyCode } from "@figtree/utils/constants/currencies"
+import { CurrencyCode } from "@figtree/location/currencies"
 
 export function FormCurrencySelector(
   props: FormControlProps & { popupClassName?: string }
