@@ -4,10 +4,7 @@ export function getTimezones() {
   return timezones
 }
 
-export const timezoneValues = timezones.map((timezone) => timezone.tzCode) as [
-  Timezone,
-  ...Timezone[],
-]
+export const timezoneValues = timezones.map(({ tzCode }) => tzCode)
 
 export type Timezone = (typeof timezones)[number]["tzCode"]
 /**
@@ -18,12 +15,16 @@ export type Timezone = (typeof timezones)[number]["tzCode"]
  * @param tz - Timezone string to validate (e.g., 'America/New_York', 'UTC')
  * @returns true if valid IANA timezone, false otherwise
  */
-export function isValidTimezone(tz: string): boolean {
-  try {
-    // Intl.DateTimeFormat will throw if the timezone is invalid
-    Intl.DateTimeFormat(undefined, { timeZone: tz })
-    return true
-  } catch {
-    return false
-  }
+export function isValidTimezone(tz: string): tz is Timezone {
+  return (
+    timezoneValues.includes(tz as Timezone) &&
+    (() => {
+      try {
+        new Intl.DateTimeFormat("en-US", { timeZone: tz })
+        return true
+      } catch {
+        return false
+      }
+    })()
+  )
 }

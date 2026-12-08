@@ -10,6 +10,7 @@
     "@figtree/lib": "workspace:*",
     "@figtree/shared": "workspace:*",
     "@figtree/utils": "workspace:*",
+    "@figtree/location": "workspace:*",
     "@sindresorhus/slugify": "catalog:",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",

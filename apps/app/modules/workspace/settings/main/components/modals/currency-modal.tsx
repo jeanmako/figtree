@@ -9,7 +9,7 @@ import { Icons } from "@figtree/ui/components/icons"
 import { DialogClose } from "@figtree/ui/components/dialog"
 import { useAppForm } from "@figtree/ui/hooks/form-hook"
 import { RemasteredModal } from "@figtree/ui/components/remastered-modal"
-import { CurrencyCode } from "@figtree/utils/constants/currencies"
+import { CurrencyCode } from "@figtree/location/currencies"
 import {
   makeChangeCurrencyFormSchema,
   ChangeCurrencyFormValues,

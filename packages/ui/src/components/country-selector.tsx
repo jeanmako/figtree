@@ -1,6 +1,9 @@
 "use client"
 
-import { countries, type CountryCode } from "@figtree/utils/constants/countries"
+import {
+  countries,
+  type CountryOrRegionCode,
+} from "@figtree/location/countries"
 import {
   Combobox,
   ComboboxEmpty,
@@ -15,10 +18,10 @@ import { Icons } from "@figtree/ui/components/icons"
 import { cn } from "@figtree/ui/lib/utils"
 
 type Props = {
-  value?: CountryCode
+  value?: CountryOrRegionCode
   id?: string
   name: string
-  onValueChange: (value: CountryCode) => void
+  onValueChange: (value: CountryOrRegionCode) => void
   onBlur?: () => void
   disabled?: boolean
   isInvalid?: boolean
@@ -53,7 +56,7 @@ export function CountrySelector({
       onValueChange={(v) => {
         if (typeof v !== "string") return
 
-        onValueChange(v as CountryCode)
+        onValueChange(v as CountryOrRegionCode)
       }}
     >
       <ComboboxTrigger

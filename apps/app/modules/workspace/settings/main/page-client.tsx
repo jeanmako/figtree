@@ -1,6 +1,6 @@
 "use client"
 
-import { CurrencyCode } from "@figtree/utils/constants/currencies"
+import { CurrencyCode } from "@figtree/location/currencies"
 import { Page } from "@figtree/ui/components/shared/page"
 import { Heading } from "@figtree/ui/components/shared/heading"
 import { Section } from "@figtree/ui/components/shared/section"

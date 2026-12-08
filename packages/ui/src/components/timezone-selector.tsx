@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { getTimezones, type Timezone } from "@figtree/utils/constants/timezones"
+import { getTimezones, type Timezone } from "@figtree/location/timezones"
 
 import {
   Combobox,

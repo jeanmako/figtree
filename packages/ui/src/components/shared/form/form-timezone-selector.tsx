@@ -8,7 +8,7 @@ import {
 import { TimezoneSelector } from "@figtree/ui/components/timezone-selector"
 
 import { useFieldContext } from "@figtree/ui/hooks/form-hook"
-import { Timezone } from "@figtree/utils/constants/timezones"
+import { Timezone } from "@figtree/location/timezones"
 
 export function FormTimezoneSelector(
   props: FormControlProps & { popupClassName?: string }

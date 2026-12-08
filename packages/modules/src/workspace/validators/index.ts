@@ -7,8 +7,8 @@ import {
   OnboardingGoal,
   WorkspaceIndustry,
 } from "../types"
-import { countryCodes } from "@figtree/utils/constants/countries"
-import { currencyCodes } from "@figtree/utils/constants/currencies"
+import { countryCodes } from "@figtree/location/countries"
+import { currencyCodes } from "@figtree/location/currencies"
 import {
   emailField,
   httpsUrl,

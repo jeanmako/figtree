@@ -1,0 +1,21 @@
+{
+  "name": "@figtree/location",
+  "version": "0.1.0",
+  "description": "Owns currencies, countries, timezones, etc...",
+  "type": "module",
+  "scripts": {
+    "clean": "rm -rf .turbo node_modules",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@figtree/eslint-config": "workspace:*",
+    "@figtree/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  },
+  "exports": {
+    "./countries": "./src/countries.ts",
+    "./currencies": "./src/currencies.ts",
+    "./timezones": "./src/timezones.ts"
+  }
+}

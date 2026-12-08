@@ -18,7 +18,7 @@ import {
   ALL_CURRENCY_ITEMS,
   CurrencyCode,
   CurrencyItem,
-} from "@figtree/utils/constants/currencies"
+} from "@figtree/location/currencies"
 import { Icons } from "./icons"
 
 type Props = {
