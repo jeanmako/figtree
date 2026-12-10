@@ -35,6 +35,8 @@ import {
 import { Page } from "@figtree/ui/components/shared/page"
 import { Heading } from "@figtree/ui/components/shared/heading"
 import { mockSetupStatus } from "@/modules/workspace/misc"
+import { CountrySelector } from "@figtree/ui/components/country-selector"
+import { PhoneInput } from "@figtree/ui/components/phone-input"
 
 export type { SetupStatus }
 
@@ -335,6 +337,8 @@ function FigtreeSetupGuideInner({
           </SetupGuideSections>
         </SetupGuideContent>
       </SetupGuide>
+      <CountrySelector name="countryCode" onValueChange={() => {}} />
+      <PhoneInput />
     </Page>
   )
 }

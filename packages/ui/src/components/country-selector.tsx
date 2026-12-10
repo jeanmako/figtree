@@ -4,6 +4,7 @@ import {
   countries,
   type CountryOrRegionCode,
 } from "@figtree/location/countries"
+import { CountryFlag } from "@figtree/ui/components/country-flag"
 import {
   Combobox,
   ComboboxEmpty,
@@ -78,7 +79,11 @@ export function CountrySelector({
       >
         {value ? (
           <span className="flex items-center gap-2 truncate text-foreground">
-            <span>{countries[value].emoji}</span>
+            <CountryFlag
+              className="text-xl"
+              countryCode={countries[value].code}
+              emoji={countries[value].emoji}
+            />
             <span>{countries[value].name}</span>
           </span>
         ) : (
@@ -106,7 +111,12 @@ export function CountrySelector({
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item.code} value={item.code}>
-              {item.emoji} {item.name}
+              <CountryFlag
+                className="mr-2 text-xl"
+                countryCode={item.code}
+                emoji={item.emoji}
+              />
+              {item.name}
             </ComboboxItem>
           )}
         </ComboboxList>
