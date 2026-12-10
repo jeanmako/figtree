@@ -1,6 +1,7 @@
 import { Geist_Mono } from "next/font/google"
 import localFont from "next/font/local"
 import "@figtree/ui/globals.css"
+import "flag-icons/css/flag-icons.min.css"
 import { Providers } from "@/components/providers"
 import { cn } from "@figtree/ui/lib/utils"
 

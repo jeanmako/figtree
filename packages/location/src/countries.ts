@@ -31,7 +31,7 @@ const countryNames = {
   BO: "Bolivia",
   "BQ-BO": "Bonaire",
   "BQ-SA": "Saba",
-  "BQ-BE": "Sint Eustatius",
+  "BQ-SE": "Sint Eustatius",
   BR: "Brazil",
   BS: "Bahamas",
   BT: "Bhutan",
