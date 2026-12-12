@@ -1,4 +1,4 @@
-import { CountryOrRegionCode } from "@figtree/location/countries"
+import { CountryCode } from "@figtree/location/countries"
 
 import {
   timestampColumn,
@@ -21,7 +21,7 @@ export type AddressType = {
   city: string
   province?: string
   postalCode?: string
-  countryCode: CountryOrRegionCode
+  countryCode: CountryCode
 }
 
 export const workspaceStatusEnum = t.pgEnum("workspace_statuses", [
@@ -94,7 +94,7 @@ export const workspace = t.pgTable(
       .notNull()
       .references(() => member.id),
     timezone: t.text("timezone").default("UTC").notNull(),
-    currencyCode: t.text("currency_code").default("usd").notNull(),
+    currencyCode: t.text("currency_code").default("USD").notNull(),
     countryCode: t.text("country_code").default("US").notNull(),
     fiscalYearStartMonth: t.smallint("fiscal_year_start_month"),
     industry: industryEnum("industry").notNull(),
@@ -129,7 +129,7 @@ export const workspace = t.pgTable(
     ),
     t.check(
       "workspaces_currency_code_check",
-      sql`${table.currencyCode} ~ '^[a-z]{3}$'`
+      sql`${table.currencyCode} ~ '^[A-Z]{3}$'`
     ),
     t.check(
       "workspaces_fiscal_month_check",

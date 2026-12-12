@@ -1,175 +1,187 @@
+import { z } from "zod"
+
+/**
+  This is Figtree's application-level supported currency list.
+  It is not intended to represent every ISO 4217 currency.
+  Payment-provider support and restrictions should be maintained separately.
+*/
+
 export const SUPPORTED_CURRENCIES = [
-  "usd",
-  "eur",
-  "gbp",
-  "cad",
-  "aud",
-  "aed",
-  "afn",
-  "all",
-  "amd",
-  "ang",
-  "aoa",
-  "ars",
-  "awg",
-  "azn",
-  "bam",
-  "bbd",
-  "bdt",
-  "bgn",
-  "bif",
-  "bmd",
-  "bnd",
-  "bob",
-  "brl",
-  "bsd",
-  "bwp",
-  "byn",
-  "bzd",
-  "cdf",
-  "chf",
-  "clp",
-  "cny",
-  "cop",
-  "crc",
-  "cve",
-  "czk",
-  "djf",
-  "dkk",
-  "dop",
-  "dzd",
-  "egp",
-  "etb",
-  "fjd",
-  "fkp",
-  "gel",
-  "gip",
-  "gmd",
-  "gnf",
-  "gtq",
-  "gyd",
-  "hkd",
-  "hnl",
-  "htg",
-  "huf",
-  "idr",
-  "ils",
-  "inr",
-  "isk",
-  "jmd",
-  "jpy",
-  "kes",
-  "kgs",
-  "khr",
-  "kmf",
-  "krw",
-  "kwd",
-  "kyd",
-  "kzt",
-  "lak",
-  "lbp",
-  "lkr",
-  "lrd",
-  "lsl",
-  "mad",
-  "mdl",
-  "mga",
-  "mkd",
-  "mmk",
-  "mnt",
-  "mop",
-  "mur",
-  "mvr",
-  "mwk",
-  "mxn",
-  "myr",
-  "mzn",
-  "nad",
-  "ngn",
-  "nio",
-  "nok",
-  "npr",
-  "nzd",
-  "omr",
-  "pab",
-  "pen",
-  "pgk",
-  "php",
-  "pkr",
-  "pln",
-  "pyg",
-  "qar",
-  "ron",
-  "rsd",
-  "rub",
-  "rwf",
-  "sar",
-  "sbd",
-  "scr",
-  "sek",
-  "sgd",
-  "shp",
-  "sle",
-  "sos",
-  "srd",
-  "std",
-  "szl",
-  "thb",
-  "tjs",
-  "tnd",
-  "top",
-  "try",
-  "ttd",
-  "twd",
-  "tzs",
-  "uah",
-  "ugx",
-  "uyu",
-  "uzs",
-  "vnd",
-  "vuv",
-  "wst",
-  "xaf",
-  "xcd",
-  "xof",
-  "xpf",
-  "yer",
-  "zar",
-  "zmw",
-  "xcg",
+  "USD",
+  "EUR",
+  "GBP",
+  "CAD",
+  "AUD",
+  "AED",
+  "AFN",
+  "ALL",
+  "AMD",
+  "ANG",
+  "AOA",
+  "ARS",
+  "AWG",
+  "AZN",
+  "BAM",
+  "BBD",
+  "BDT",
+  "BGN",
+  "BIF",
+  "BMD",
+  "BND",
+  "BOB",
+  "BRL",
+  "BSD",
+  "BWP",
+  "BYN",
+  "BZD",
+  "CDF",
+  "CHF",
+  "CLP",
+  "CNY",
+  "COP",
+  "CRC",
+  "CVE",
+  "CZK",
+  "DJF",
+  "DKK",
+  "DOP",
+  "DZD",
+  "EGP",
+  "ETB",
+  "FJD",
+  "FKP",
+  "GEL",
+  "GIP",
+  "GMD",
+  "GNF",
+  "GTQ",
+  "GYD",
+  "HKD",
+  "HNL",
+  "HTG",
+  "HUF",
+  "IDR",
+  "ILS",
+  "INR",
+  "ISK",
+  "JMD",
+  "JPY",
+  "KES",
+  "KGS",
+  "KHR",
+  "KMF",
+  "KRW",
+  "KWD",
+  "KYD",
+  "KZT",
+  "LAK",
+  "LBP",
+  "LKR",
+  "LRD",
+  "LSL",
+  "MAD",
+  "MDL",
+  "MGA",
+  "MKD",
+  "MMK",
+  "MNT",
+  "MOP",
+  "MUR",
+  "MVR",
+  "MWK",
+  "MXN",
+  "MYR",
+  "MZN",
+  "NAD",
+  "NGN",
+  "NIO",
+  "NOK",
+  "NPR",
+  "NZD",
+  "OMR",
+  "PAB",
+  "PEN",
+  "PGK",
+  "PHP",
+  "PKR",
+  "PLN",
+  "PYG",
+  "QAR",
+  "RON",
+  "RSD",
+  "RUB",
+  "RWF",
+  "SAR",
+  "SBD",
+  "SCR",
+  "SEK",
+  "SGD",
+  "SHP",
+  "SLE",
+  "SOS",
+  "SRD",
+  "STN",
+  "SZL",
+  "THB",
+  "TJS",
+  "TND",
+  "TOP",
+  "TRY",
+  "TTD",
+  "TWD",
+  "TZS",
+  "UAH",
+  "UGX",
+  "UYU",
+  "UZS",
+  "VND",
+  "VUV",
+  "WST",
+  "XAF",
+  "XCD",
+  "XOF",
+  "XPF",
+  "YER",
+  "ZAR",
+  "ZMW",
+  "XCG",
 ] as const
 
 export type CurrencyCode = (typeof SUPPORTED_CURRENCIES)[number]
 
 export type Currency = {
-  code: CurrencyCode
-  name: string
-  symbol: string
+  readonly code: CurrencyCode
+  readonly name: string
+  readonly symbol: string
 }
 
-const currencyNameOverrides: Partial<Record<CurrencyCode, string>> = {
-  aed: "UAE Dirham",
-  bam: "Bosnian Convertible Mark",
-  xcg: "Caribbean Guilder",
-}
-
-const pinnedCurrencies: CurrencyCode[] = ["usd", "eur", "gbp"]
+export const currencyCodeSchema = z.enum(SUPPORTED_CURRENCIES, {
+  error: "Please select a currency",
+})
 
 const supportedCurrencySet: ReadonlySet<string> = new Set(SUPPORTED_CURRENCIES)
 
-function getCurrencyDisplayName(code: CurrencyCode, locale = "en-US"): string {
+const currencyNameOverrides: Partial<Record<CurrencyCode, string>> = {
+  AED: "UAE Dirham",
+  BAM: "Bosnian Convertible Mark",
+  XCG: "Caribbean Guilder",
+}
+
+const pinnedCurrencies: readonly CurrencyCode[] = ["USD", "EUR", "GBP"]
+
+export function getCurrencyName(code: CurrencyCode, locale = "en-US"): string {
   const override = currencyNameOverrides[code]
 
   if (override) return override
 
   try {
     return (
-      new Intl.DisplayNames([locale], { type: "currency" }).of(
-        code.toUpperCase()
-      ) ?? code.toUpperCase()
+      new Intl.DisplayNames([locale], {
+        type: "currency",
+      }).of(code) ?? code
     )
   } catch {
-    return code.toUpperCase()
+    return code
   }
 }
 
@@ -181,13 +193,13 @@ export function getCurrencySymbol(
     return (
       new Intl.NumberFormat(locale, {
         style: "currency",
-        currency: code.toUpperCase(),
+        currency: code,
       })
         .formatToParts(0)
-        .find((part) => part.type === "currency")?.value ?? code.toUpperCase()
+        .find((part) => part.type === "currency")?.value ?? code
     )
   } catch {
-    return code.toUpperCase()
+    return code
   }
 }
 
@@ -198,7 +210,7 @@ export function formatCurrency(
 ): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency: code.toUpperCase(),
+    currency: code,
   }).format(amount)
 }
 
@@ -207,38 +219,43 @@ export function normalizeCurrencyCode(
 ): CurrencyCode | null {
   if (typeof value !== "string") return null
 
-  const normalized = value.trim().toLowerCase()
+  const normalized = value.trim().toUpperCase()
 
   if (!supportedCurrencySet.has(normalized)) return null
 
   return normalized as CurrencyCode
 }
 
-export const currencies: Record<CurrencyCode, Currency> = Object.fromEntries(
-  SUPPORTED_CURRENCIES.map((code) => [
-    code,
-    {
-      code,
-      name: getCurrencyDisplayName(code),
-      symbol: getCurrencySymbol(code),
-    },
-  ])
-) as Record<CurrencyCode, Currency>
+export const currencies: Readonly<Record<CurrencyCode, Currency>> =
+  Object.freeze(
+    Object.fromEntries(
+      SUPPORTED_CURRENCIES.map((code) => [
+        code,
+        Object.freeze({
+          code,
+          name: getCurrencyName(code),
+          symbol: getCurrencySymbol(code),
+        }),
+      ])
+    ) as Record<CurrencyCode, Currency>
+  )
 
-export const currencyCodes: CurrencyCode[] = [...SUPPORTED_CURRENCIES]
+export const currencyCodes: readonly CurrencyCode[] = SUPPORTED_CURRENCIES
 
-export const ALL_CURRENCY_ITEMS = Object.values(currencies).sort((a, b) => {
-  const aPin = pinnedCurrencies.indexOf(a.code)
-  const bPin = pinnedCurrencies.indexOf(b.code)
+export const ALL_CURRENCY_ITEMS: readonly Currency[] = Object.freeze(
+  Object.values(currencies).sort((a, b) => {
+    const aPin = pinnedCurrencies.indexOf(a.code)
+    const bPin = pinnedCurrencies.indexOf(b.code)
 
-  if (aPin !== -1 && bPin !== -1) return aPin - bPin
-  if (aPin !== -1) return -1
-  if (bPin !== -1) return 1
+    if (aPin !== -1 && bPin !== -1) return aPin - bPin
+    if (aPin !== -1) return -1
+    if (bPin !== -1) return 1
 
-  return a.name.localeCompare(b.name)
-})
+    return a.name.localeCompare(b.name)
+  })
+)
 
-export function getCurrencies(): Currency[] {
+export function getCurrencies(): readonly Currency[] {
   return ALL_CURRENCY_ITEMS
 }
 

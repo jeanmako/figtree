@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { useCallback, useMemo, memo } from "react"
+import { memo, useCallback, useMemo } from "react"
+
 import { Button } from "@figtree/ui/components/button"
 import {
   Combobox,
@@ -13,12 +14,15 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from "@figtree/ui/components/combobox"
+
 import { cn } from "@figtree/ui/lib/utils"
+
 import {
   ALL_CURRENCY_ITEMS,
-  CurrencyCode,
-  CurrencyItem,
+  type Currency,
+  type CurrencyCode,
 } from "@figtree/location/currencies"
+
 import { Icons } from "./icons"
 
 type Props = {
@@ -26,7 +30,7 @@ type Props = {
   name?: string
   value?: CurrencyCode | null
   onValueChange: (value: CurrencyCode) => void
-  excludeCurrencies?: string[]
+  excludeCurrencies?: readonly CurrencyCode[]
   disabled?: boolean
   isInvalid?: boolean
   placeholder?: string
@@ -35,16 +39,21 @@ type Props = {
   onBlur?: () => void
 }
 
-// Memoize individual items so typing doesn't force all 130+ items to re-render
-const CurrencyRow = memo(({ item }: { item: CurrencyItem }) => {
+// -----------------------------------------------------------------------------
+// Currency row
+// -----------------------------------------------------------------------------
+
+const CurrencyRow = memo(({ item }: { item: Currency }) => {
   return (
     <ComboboxItem
-      key={item.code}
       value={item}
       className="gap-x-3 *:data-[slot=combobox-item-child]:space-x-2"
     >
-      <span className="block w-10 text-quiet uppercase">{item.code}</span>
-      <span className="truncate">{item.label}</span>
+      <span className="block w-10 shrink-0 text-quiet uppercase">
+        {item.code}
+      </span>
+
+      <span className="truncate">{item.name}</span>
     </ComboboxItem>
   )
 })
@@ -67,35 +76,41 @@ export function CurrencySelector({
   const [query, setQuery] = React.useState("")
 
   const baseCurrencies = useMemo(() => {
-    if (!excludeCurrencies || excludeCurrencies.length === 0) {
+    if (!excludeCurrencies?.length) {
       return ALL_CURRENCY_ITEMS
     }
+
     const excludeSet = new Set(excludeCurrencies)
+
     return ALL_CURRENCY_ITEMS.filter((item) => !excludeSet.has(item.code))
   }, [excludeCurrencies])
 
-  // Fast text matching using plain string search without object recreations
   const filteredCurrencies = useMemo(() => {
     const trimmed = query.trim().toLowerCase()
+
     if (!trimmed) return baseCurrencies
 
     return baseCurrencies.filter(
       (item) =>
         item.code.toLowerCase().includes(trimmed) ||
-        item.label.toLowerCase().includes(trimmed)
+        item.name.toLowerCase().includes(trimmed)
     )
   }, [query, baseCurrencies])
 
   const selectedItem = useMemo(
     () =>
-      value ? (ALL_CURRENCY_ITEMS.find((c) => c.code === value) ?? null) : null,
+      value
+        ? (ALL_CURRENCY_ITEMS.find((currency) => currency.code === value) ??
+          null)
+        : null,
     [value]
   )
 
   const handleSelect = useCallback(
-    (item: CurrencyItem | null) => {
-      if (item?.code) {
+    (item: Currency | null) => {
+      if (item) {
         onValueChange(item.code)
+        setQuery("")
       }
     },
     [onValueChange]
@@ -137,13 +152,15 @@ export function CurrencySelector({
             placeholder="Search currencies..."
             showTrigger={false}
             value={query}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setQuery(e.target.value)
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+              setQuery(event.target.value)
             }
             startAddon={<Icons.search className="text-quieter" />}
           />
         </div>
+
         <ComboboxEmpty>No currency found.</ComboboxEmpty>
+
         <ComboboxList>
           {filteredCurrencies.map((item) => (
             <CurrencyRow key={item.code} item={item} />

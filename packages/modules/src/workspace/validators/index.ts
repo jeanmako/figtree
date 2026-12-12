@@ -7,8 +7,8 @@ import {
   OnboardingGoal,
   WorkspaceIndustry,
 } from "../types"
-import { countryCodes } from "@figtree/location/countries"
-import { currencyCodes } from "@figtree/location/currencies"
+import { countryCodeSchema } from "@figtree/location/countries"
+import { currencyCodeSchema } from "@figtree/location/currencies"
 import {
   emailField,
   httpsUrl,
@@ -30,7 +30,7 @@ function isValidTimeZone(tz: string) {
 
 export const createWorkspaceWithOrgNameSchema = z.object({
   name: z.string().nonempty({ error: "The name is required" }),
-  countryCode: z.enum(countryCodes, { error: "Please select a country" }),
+  countryCode: countryCodeSchema,
 })
 export const stageSchema = z.object({
   businessStage: z.enum(BusinessStage, { error: "Please select an option" }),
@@ -52,7 +52,7 @@ export const industrySchema = z.object({
 export const createWorkspaceInputSchema = z.object({
   name: z.string().nonempty({ error: "The name is required" }),
   workspace: z.object({
-    countryCode: z.enum(countryCodes, { error: "Please select a country" }),
+    countryCode: countryCodeSchema,
     businessStage: z.enum(BusinessStage, { error: "Please select an option" }),
     goals: z.array(z.enum(OnboardingGoal)).min(1, "Select at least one goal"),
     engagementModel: z
@@ -101,7 +101,7 @@ const fields = {
 export const workspaceSettingsFormSchema = z.object(fields)
 
 export const changeCurrencyInputSchema = z.strictObject({
-  currencyCode: z.enum(currencyCodes), // check against a real ISO 4217 list
+  currencyCode: currencyCodeSchema, // check against a real ISO 4217 list
   // The risk-warning checkbox, enforced here too
   acknowledged: z.literal(true, { error: "Confirm you understand the impact" }),
 })
@@ -130,7 +130,7 @@ export const addressSchema = z.strictObject({
   city: text(100),
   province: optionalText(100),
   postalCode: optionalText(20),
-  countryCode: z.enum(countryCodes, { error: "Please select a country" }),
+  countryCode: countryCodeSchema,
 })
 
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceInputSchema>
