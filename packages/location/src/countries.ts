@@ -1,319 +1,108 @@
-const countryNames = {
-  AC: "Ascension Island",
-  AD: "Andorra",
-  AE: "United Arab Emirates",
-  AF: "Afghanistan",
-  AG: "Antigua & Barbuda",
-  AI: "Anguilla",
-  AL: "Albania",
-  AM: "Armenia",
-  AO: "Angola",
-  AQ: "Antarctica",
-  AR: "Argentina",
-  AS: "American Samoa",
-  AT: "Austria",
-  AU: "Australia",
-  AW: "Aruba",
-  AX: "Åland Islands",
-  AZ: "Azerbaijan",
-  BA: "Bosnia & Herzegovina",
-  BB: "Barbados",
-  BD: "Bangladesh",
-  BE: "Belgium",
-  BF: "Burkina Faso",
-  BG: "Bulgaria",
-  BH: "Bahrain",
-  BI: "Burundi",
-  BJ: "Benin",
-  BL: "St. Barthélemy",
-  BM: "Bermuda",
-  BN: "Brunei",
-  BO: "Bolivia",
-  "BQ-BO": "Bonaire",
-  "BQ-SA": "Saba",
-  "BQ-SE": "Sint Eustatius",
-  BR: "Brazil",
-  BS: "Bahamas",
-  BT: "Bhutan",
-  BW: "Botswana",
-  BY: "Belarus",
-  BZ: "Belize",
-  CA: "Canada",
-  CC: "Cocos (Keeling) Islands",
-  CD: "Congo - Kinshasa",
-  CF: "Central African Republic",
-  CG: "Congo - Brazzaville",
-  CH: "Switzerland",
-  CI: "Côte d’Ivoire",
-  CK: "Cook Islands",
-  CL: "Chile",
-  CM: "Cameroon",
-  CN: "China",
-  CO: "Colombia",
-  CR: "Costa Rica",
-  CU: "Cuba",
-  CV: "Cape Verde",
-  CW: "Curaçao",
-  CX: "Christmas Island",
-  CY: "Cyprus",
-  CZ: "Czechia",
-  DE: "Germany",
-  DG: "Diego Garcia",
-  DJ: "Djibouti",
-  DK: "Denmark",
-  DM: "Dominica",
-  DO: "Dominican Republic",
-  DZ: "Algeria",
-  EA: "Ceuta & Melilla",
-  EC: "Ecuador",
-  EE: "Estonia",
-  EG: "Egypt",
-  EH: "Western Sahara",
-  ER: "Eritrea",
-  ES: "Spain",
-  ET: "Ethiopia",
-  EU: "European Union",
-  FI: "Finland",
-  FJ: "Fiji",
-  FK: "Falkland Islands",
-  FM: "Micronesia",
-  FO: "Faroe Islands",
-  FR: "France",
-  GA: "Gabon",
-  GB: "United Kingdom",
-  GD: "Grenada",
-  GE: "Georgia",
-  GF: "French Guiana",
-  GG: "Guernsey",
-  GH: "Ghana",
-  GI: "Gibraltar",
-  GL: "Greenland",
-  GM: "Gambia",
-  GN: "Guinea",
-  GP: "Guadeloupe",
-  GQ: "Equatorial Guinea",
-  GR: "Greece",
-  GS: "South Georgia & South Sandwich Islands",
-  GT: "Guatemala",
-  GU: "Guam",
-  GW: "Guinea-Bissau",
-  GY: "Guyana",
-  HK: "Hong Kong SAR China",
-  HM: "Heard & McDonald Islands",
-  HN: "Honduras",
-  HR: "Croatia",
-  HT: "Haiti",
-  HU: "Hungary",
-  IC: "Canary Islands",
-  ID: "Indonesia",
-  IE: "Ireland",
-  IL: "Israel",
-  IM: "Isle of Man",
-  IN: "India",
-  IO: "British Indian Ocean Territory",
-  IQ: "Iraq",
-  IR: "Iran",
-  IS: "Iceland",
-  IT: "Italy",
-  JE: "Jersey",
-  JM: "Jamaica",
-  JO: "Jordan",
-  JP: "Japan",
-  KE: "Kenya",
-  KG: "Kyrgyzstan",
-  KH: "Cambodia",
-  KI: "Kiribati",
-  KM: "Comoros",
-  KN: "St. Kitts & Nevis",
-  KP: "North Korea",
-  KR: "South Korea",
-  KW: "Kuwait",
-  KY: "Cayman Islands",
-  KZ: "Kazakhstan",
-  LA: "Laos",
-  LB: "Lebanon",
-  LC: "St. Lucia",
-  LI: "Liechtenstein",
-  LK: "Sri Lanka",
-  LR: "Liberia",
-  LS: "Lesotho",
-  LT: "Lithuania",
-  LU: "Luxembourg",
-  LV: "Latvia",
-  LY: "Libya",
-  MA: "Morocco",
-  MC: "Monaco",
-  MD: "Moldova",
-  ME: "Montenegro",
-  MF: "St. Martin",
-  MG: "Madagascar",
-  MH: "Marshall Islands",
-  MK: "North Macedonia",
-  ML: "Mali",
-  MM: "Myanmar (Burma)",
-  MN: "Mongolia",
-  MO: "Macau SAR China",
-  MP: "Northern Mariana Islands",
-  MQ: "Martinique",
-  MR: "Mauritania",
-  MS: "Montserrat",
-  MT: "Malta",
-  MU: "Mauritius",
-  MV: "Maldives",
-  MW: "Malawi",
-  MX: "Mexico",
-  MY: "Malaysia",
-  MZ: "Mozambique",
-  NA: "Namibia",
-  NC: "New Caledonia",
-  NE: "Niger",
-  NF: "Norfolk Island",
-  NG: "Nigeria",
-  NI: "Nicaragua",
-  NL: "Netherlands",
-  NO: "Norway",
-  NP: "Nepal",
-  NR: "Nauru",
-  NU: "Niue",
-  NZ: "New Zealand",
-  OM: "Oman",
-  PA: "Panama",
-  PE: "Peru",
-  PF: "French Polynesia",
-  PG: "Papua New Guinea",
-  PH: "Philippines",
-  PK: "Pakistan",
-  PL: "Poland",
-  PM: "St. Pierre & Miquelon",
-  PN: "Pitcairn Islands",
-  PR: "Puerto Rico",
-  PS: "Palestinian Territories",
-  PT: "Portugal",
-  PW: "Palau",
-  PY: "Paraguay",
-  QA: "Qatar",
-  RE: "Réunion",
-  RO: "Romania",
-  RS: "Serbia",
-  RU: "Russia",
-  RW: "Rwanda",
-  SA: "Saudi Arabia",
-  SB: "Solomon Islands",
-  SC: "Seychelles",
-  SD: "Sudan",
-  SE: "Sweden",
-  SG: "Singapore",
-  SH: "St. Helena",
-  SI: "Slovenia",
-  SJ: "Svalbard & Jan Mayen",
-  SK: "Slovakia",
-  SL: "Sierra Leone",
-  SM: "San Marino",
-  SN: "Senegal",
-  SO: "Somalia",
-  SR: "Suriname",
-  SS: "South Sudan",
-  ST: "São Tomé & Príncipe",
-  SV: "El Salvador",
-  SX: "Sint Maarten",
-  SY: "Syria",
-  SZ: "Eswatini",
-  TA: "Tristan da Cunha",
-  TC: "Turks & Caicos Islands",
-  TD: "Chad",
-  TF: "French Southern Territories",
-  TG: "Togo",
-  TH: "Thailand",
-  TJ: "Tajikistan",
-  TK: "Tokelau",
-  TL: "Timor-Leste",
-  TM: "Turkmenistan",
-  TN: "Tunisia",
-  TO: "Tonga",
-  TR: "Türkiye",
-  TT: "Trinidad & Tobago",
-  TV: "Tuvalu",
-  TW: "Taiwan",
-  TZ: "Tanzania",
-  UA: "Ukraine",
-  UG: "Uganda",
-  UM: "U.S. Outlying Islands",
-  UN: "United Nations",
-  US: "United States of America",
-  UY: "Uruguay",
-  UZ: "Uzbekistan",
-  VA: "Vatican City",
-  VC: "St. Vincent & Grenadines",
-  VE: "Venezuela",
-  VG: "British Virgin Islands",
-  VI: "U.S. Virgin Islands",
-  VN: "Vietnam",
-  VU: "Vanuatu",
-  WF: "Wallis & Futuna",
-  WS: "Samoa",
-  XK: "Kosovo",
-  XC: "Northern Cyprus",
-  YE: "Yemen",
-  YT: "Mayotte",
-  ZA: "South Africa",
-  ZM: "Zambia",
-  ZW: "Zimbabwe",
-} as const
+import { z } from "zod"
 
-export type CountryOrRegionCode = keyof typeof countryNames
+import {
+  countries,
+  type CountryCode,
+  type CountryCurrencyCode,
+} from "./countries.data"
 
-export type CountryOrRegion = {
-  code: CountryOrRegionCode
+export { countries }
+export type {
+  Country,
+  CountryCode,
+  CountryCurrencyCode,
+  CountryCurrency,
+  CountryData,
+} from "./countries.data"
+
+export type CountryInfo = {
+  code: CountryCode
   name: string
-  unicode?: string
-  emoji?: string
+  flag: string
+  currencies: CountryCurrencyCode[]
+  languages: string[]
 }
 
-function isTwoLetterCode(code: string): boolean {
-  return /^[A-Z]{2}$/.test(code)
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" })
+
+const exceptionalCountryNames: Partial<Record<CountryCode, string>> = {
+  XK: "Kosovo",
 }
 
-function codeToUnicode(code: string): string | undefined {
-  if (!isTwoLetterCode(code)) return undefined
+export function getCountryName(code: CountryCode): string {
+  const normalizedCode = code.toUpperCase() as CountryCode
+  const name =
+    exceptionalCountryNames[normalizedCode] ?? regionNames.of(normalizedCode)
 
-  const OFFSET = 0x1f1e6
-
-  return [...code]
-    .map(
-      (char) =>
-        `U+${(OFFSET + char.charCodeAt(0) - 65).toString(16).toUpperCase()}`
-    )
-    .join(" ")
+  return name && name !== normalizedCode ? name : normalizedCode
 }
 
-function codeToEmoji(code: string): string | undefined {
-  if (!isTwoLetterCode(code)) return undefined
-
-  const OFFSET = 0x1f1e6
-
-  return String.fromCodePoint(
-    ...[...code].map((char) => OFFSET + char.charCodeAt(0) - 65)
-  )
-}
-
-export const countries = Object.fromEntries(
-  Object.entries(countryNames).map(([code, name]) => [
-    code,
+export const countriesByCode = Object.fromEntries(
+  countries.map((country) => [
+    country.code,
     {
-      code: code as CountryOrRegionCode,
-      name,
-      unicode: codeToUnicode(code),
-      emoji: codeToEmoji(code),
+      code: country.code,
+      name: getCountryName(country.code),
+      flag: country.flag,
+      currencies: Object.keys(country.currencies) as CountryCurrencyCode[],
+      languages: [...country.languages],
     },
   ])
-) as Record<CountryOrRegionCode, CountryOrRegion>
+) as Record<CountryCode, CountryInfo>
 
-export const countryCodes = Object.keys(countryNames) as CountryOrRegionCode[]
+export const countryCodes = countries.map((country) => country.code) as [
+  CountryCode,
+  ...CountryCode[],
+]
 
-export function getCountries(): CountryOrRegion[] {
-  return Object.values(countries)
+export const countryNames = Object.fromEntries(
+  Object.values(countriesByCode).map((country) => [country.code, country.name])
+) as Record<CountryCode, string>
+
+export const countryFlags = Object.fromEntries(
+  Object.values(countriesByCode).map((country) => [country.code, country.flag])
+) as Record<CountryCode, string>
+
+export const countryCurrencies = Object.fromEntries(
+  Object.values(countriesByCode).map((country) => [
+    country.code,
+    country.currencies,
+  ])
+) as Record<CountryCode, CountryCurrencyCode[]>
+
+export const countryLanguages = Object.fromEntries(
+  Object.values(countriesByCode).map((country) => [
+    country.code,
+    country.languages,
+  ])
+) as Record<CountryCode, string[]>
+
+export const countryList = Object.values(countriesByCode).sort((a, b) =>
+  a.name.localeCompare(b.name, "en")
+)
+
+// Zod schemas
+
+export const countryCodeSchema = z.enum(countryCodes)
+
+export function getCountries(): CountryInfo[] {
+  return countryList
 }
 
-export function getCountry(code: CountryOrRegionCode): CountryOrRegion {
-  return countries[code]
+export function getCountry(code: string): CountryInfo | undefined {
+  return Object.hasOwn(countriesByCode, code)
+    ? countriesByCode[code as CountryCode]
+    : undefined
+}
+
+export function isCountryCode(code: string): code is CountryCode {
+  return Object.hasOwn(countriesByCode, code)
+}
+
+export function getCountryCurrencies(code: string): CountryCurrencyCode[] {
+  return getCountry(code)?.currencies ?? []
+}
+
+export function getCountryLanguages(code: string): string[] {
+  return getCountry(code)?.languages ?? []
 }

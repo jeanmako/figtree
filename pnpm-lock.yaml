@@ -563,6 +563,10 @@ importers:
         version: 7.0.2
 
   packages/location:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@figtree/eslint-config':
         specifier: workspace:*
