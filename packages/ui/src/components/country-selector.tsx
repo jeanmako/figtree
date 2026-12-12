@@ -1,9 +1,14 @@
 "use client"
 
+import { useMemo } from "react"
+
 import {
-  countries,
-  type CountryOrRegionCode,
+  countryList,
+  getCountry,
+  isCountryCode,
+  type CountryCode,
 } from "@figtree/location/countries"
+
 import { CountryFlag } from "@figtree/ui/components/country-flag"
 import {
   Combobox,
@@ -19,10 +24,10 @@ import { Icons } from "@figtree/ui/components/icons"
 import { cn } from "@figtree/ui/lib/utils"
 
 type Props = {
-  value?: CountryOrRegionCode
+  value?: CountryCode
   id?: string
   name: string
-  onValueChange: (value: CountryOrRegionCode) => void
+  onValueChange: (value: CountryCode) => void
   onBlur?: () => void
   disabled?: boolean
   isInvalid?: boolean
@@ -49,16 +54,25 @@ export function CountrySelector({
   emptyMessage = "No country found.",
   popupClassName,
 }: Props) {
+  const selectedCountry = useMemo(
+    () => (value ? getCountry(value) : undefined),
+    [value]
+  )
+
+  const handleValueChange = (nextValue: unknown) => {
+    if (typeof nextValue !== "string" || !isCountryCode(nextValue)) {
+      return
+    }
+
+    onValueChange(nextValue)
+  }
+
   return (
     <Combobox
       name={name}
-      items={Object.values(countries)}
+      items={countryList}
       value={value ?? ""}
-      onValueChange={(v) => {
-        if (typeof v !== "string") return
-
-        onValueChange(v as CountryOrRegionCode)
-      }}
+      onValueChange={handleValueChange}
     >
       <ComboboxTrigger
         render={
@@ -77,14 +91,15 @@ export function CountrySelector({
         onBlur={onBlur}
         aria-invalid={isInvalid}
       >
-        {value ? (
+        {selectedCountry ? (
           <span className="flex items-center gap-2 truncate text-foreground">
             <CountryFlag
               className="text-xl"
-              countryCode={countries[value].code}
-              emoji={countries[value].emoji}
+              countryCode={selectedCountry.code}
+              emoji={selectedCountry.flag}
             />
-            <span>{countries[value].name}</span>
+
+            <span>{selectedCountry.name}</span>
           </span>
         ) : (
           <span className="truncate text-secondary-foreground">
@@ -112,10 +127,11 @@ export function CountrySelector({
           {(item) => (
             <ComboboxItem key={item.code} value={item.code}>
               <CountryFlag
-                className="mr-2 text-xl"
+                className="mr-2 text-lg"
                 countryCode={item.code}
-                emoji={item.emoji}
+                emoji={item.flag}
               />
+
               {item.name}
             </ComboboxItem>
           )}
