@@ -155,9 +155,15 @@ export type Currency = {
   readonly symbol: string
 }
 
-export const currencyCodeSchema = z.enum(SUPPORTED_CURRENCIES, {
-  error: "Please select a currency",
-})
+export const currencyCodeSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .pipe(
+    z.enum(SUPPORTED_CURRENCIES, {
+      error: "Please select a currency",
+    })
+  )
 
 const supportedCurrencySet: ReadonlySet<string> = new Set(SUPPORTED_CURRENCIES)
 
