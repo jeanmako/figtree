@@ -1,8 +1,6 @@
 import { Section } from "@figtree/ui/components/shared/section"
-import { SelectItem } from "@figtree/ui/components/select"
 import { withForm } from "@figtree/ui/hooks/form-hook"
 import { generalFormOptions } from "../../form"
-import { INDUSTRY_OPTIONS } from "@/modules/workspace/constants"
 
 /**
  * TODO: So far, this section does not make sense. The information inside settings should earn their place
@@ -14,8 +12,6 @@ import { INDUSTRY_OPTIONS } from "@/modules/workspace/constants"
 export const BusinessProfileCard = withForm({
   ...generalFormOptions,
   render: ({ form }) => {
-    const id = form.formId
-
     return (
       <Section
         title="Business profile"

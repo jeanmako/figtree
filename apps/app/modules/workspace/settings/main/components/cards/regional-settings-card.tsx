@@ -12,8 +12,6 @@ import { generalFormOptions } from "../../form"
 import { useSettingsModal } from "@/modules/settings/hooks/create-modal-param"
 import Link from "next/link"
 
-type Props = {}
-
 export const RegionalSettingsCard = withForm({
   ...generalFormOptions,
   props: { currencyCode: "USD" },

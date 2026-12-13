@@ -4,9 +4,8 @@ import {
 } from "@figtree/ui/components/shared/clickable"
 import { Section } from "@figtree/ui/components/shared/section"
 import { useSettingsModal } from "@/modules/settings/hooks/create-modal-param"
-type Props = {}
 
-export const BusinessDetailsCard = (props: Props) => {
+export const BusinessDetailsCard = () => {
   const { open } = useSettingsModal()
   return (
     <Section

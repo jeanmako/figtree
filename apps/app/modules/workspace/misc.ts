@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { Goal, Model, Stage } from "@figtree/modules/workspace/types"
 import {
   supportedIndustries,
@@ -106,14 +107,6 @@ export function toCreateWorkspaceInput(
 
 // Computed server-side by `setup.status` (see setup.service.ts). Booleans, not
 // counts: the guide only needs "has any", and it keeps numbers off the wire.
-
-import { z } from "zod"
-import {
-  MAX_SLUG_LENGTH,
-  MIN_SLUG_LENGTH,
-  RESERVED_SLUGS,
-  validSlugRegex,
-} from "@figtree/lib/slugs"
 
 /**
  * Output of `setup.status`. Booleans only: the guide needs "does the workspace

@@ -145,7 +145,7 @@ const WarningBanner = () => {
       <AlertDescription>
         Changing your currency only affects new records. Existing invoices and
         agreements keep the currency they were created in. Prices on your
-        packages and services won't convert automatically, so review them
+        packages and services won&apos;t convert automatically, so review them
         afterward.
       </AlertDescription>
     </Alert>

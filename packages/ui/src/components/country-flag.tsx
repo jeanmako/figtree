@@ -41,7 +41,6 @@ function CountryFlagImage({
       role="img"
       aria-label={`${code.toUpperCase()} flag`}
       draggable={false}
-      onError={() => setHasError(true)}
     />
   )
 }

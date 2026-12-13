@@ -20,7 +20,23 @@
     "dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["SERVER_API_URL", "NEXT_PUBLIC_SERVER_URL"]
+      "passThroughEnv": [
+        "NODE_ENV",
+        "PORT",
+        "CLIENT_ORIGIN",
+        "SERVER_API_URL",
+        "DATABASE_URL",
+        "DATABASE_PASSWORD",
+        "UPSTASH_REDIS_REST_URL",
+        "UPSTASH_REDIS_REST_TOKEN",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "RESEND_API_KEY",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ]
     }
   }
 }
