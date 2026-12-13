@@ -1,10 +1,6 @@
 "use client"
 
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronsUpDownIcon,
-} from "lucide-react"
+import { Icons } from "@figtree/ui/components/icons"
 import type * as React from "react"
 import { DayPicker } from "react-day-picker"
 import { cn } from "@figtree/ui/lib/utils"
@@ -28,7 +24,7 @@ export function Calendar({
     day: "size-(--cell-size) text-sm py-px",
     day_button: cn(
       buttonClassNames,
-      "in-data-disabled:text-muted-foreground/72 in-data-outside:text-muted-foreground/72 outline-none focus-visible:z-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 in-data-disabled:pointer-events-none in-data-disabled:line-through in-data-selected:bg-primary in-data-selected:text-primary-foreground in-data-selected:in-data-outside:text-primary-foreground in-[.range-end:not(.range-start)]:rounded-s-none in-[.range-middle]:rounded-none in-[.range-middle]:in-data-selected:bg-accent in-[.range-middle]:in-data-selected:text-foreground in-[.range-start:not(.range-end)]:rounded-e-none in-[[data-selected]:not(.range-middle)]:transition-[color,background-color,border-radius,box-shadow]"
+      "in-data-disabled:text-muted-foreground/72 in-data-outside:text-muted-foreground/72 outline-none focus-visible:z-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 in-data-selected:bg-primary in-data-selected:text-primary-foreground in-data-selected:in-data-outside:text-primary-foreground in-data-disabled:pointer-events-none in-data-disabled:line-through in-[.range-end:not(.range-start)]:rounded-s-none in-[.range-middle]:rounded-none in-[.range-middle]:in-data-selected:bg-accent in-[.range-middle]:in-data-selected:text-foreground in-[.range-start:not(.range-end)]:rounded-e-none in-[[data-selected]:not(.range-middle)]:transition-[color,background-color,border-radius,box-shadow]"
     ),
     dropdown: "absolute bg-popover inset-0 opacity-0",
     dropdown_root:
@@ -80,7 +76,7 @@ export function Calendar({
     }): React.ReactElement => {
       if (orientation === "left") {
         return (
-          <ChevronLeftIcon
+          <Icons.chevronLeft
             className={cn(className, "rtl:rotate-180")}
             {...props}
             aria-hidden="true"
@@ -90,7 +86,7 @@ export function Calendar({
 
       if (orientation === "right") {
         return (
-          <ChevronRightIcon
+          <Icons.chevronRight
             className={cn(className, "rtl:rotate-180")}
             {...props}
             aria-hidden="true"
@@ -99,7 +95,7 @@ export function Calendar({
       }
 
       return (
-        <ChevronsUpDownIcon
+        <Icons.chevronSelector
           className={className}
           {...props}
           aria-hidden="true"

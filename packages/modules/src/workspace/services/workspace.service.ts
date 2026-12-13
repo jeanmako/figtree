@@ -88,6 +88,11 @@ export function createWorkspaceService({
           ...input.workspace,
           id: organization.id,
           accountOwnerId: ownerMember.id,
+          /**
+           * TODO: default currency should be based on the available currencies for the countryCode
+           * using our updated countries registry. Now hardcoded to "USD"
+           */
+          currencyCode: "USD",
         })
 
         // Re-read so the result has the joined org fields (name, slug, logo).

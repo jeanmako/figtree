@@ -83,6 +83,7 @@ export const DatePickerField = React.forwardRef<
           >
             <Calendar
               mode="single"
+              required
               selected={dateValue}
               captionLayout="dropdown"
               disabled={disabled}
@@ -90,7 +91,7 @@ export const DatePickerField = React.forwardRef<
                 onChange?.(date || null)
                 setOpen(false)
               }}
-              initialFocus
+              // initialFocus
             />
           </PopoverContent>
         </Popover>

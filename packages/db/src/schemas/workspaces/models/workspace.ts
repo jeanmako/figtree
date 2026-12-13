@@ -1,4 +1,5 @@
-import { CountryCode } from "@figtree/location/countries"
+import { CountryCode, countryCodeSchema } from "@figtree/location/countries"
+import { CurrencyCode, currencyCodeSchema } from "@figtree/location/currencies"
 
 import {
   timestampColumn,
@@ -94,8 +95,16 @@ export const workspace = t.pgTable(
       .notNull()
       .references(() => member.id),
     timezone: t.text("timezone").default("UTC").notNull(),
-    currencyCode: t.text("currency_code").default("USD").notNull(),
-    countryCode: t.text("country_code").default("US").notNull(),
+    countryCode: t
+      .text("country_code")
+      .$type<CountryCode>()
+      .default("US")
+      .notNull(),
+    currencyCode: t
+      .text("currency_code")
+      .$type<CurrencyCode>()
+      .default("USD")
+      .notNull(),
     fiscalYearStartMonth: t.smallint("fiscal_year_start_month"),
     industry: industryEnum("industry").notNull(),
     businessStage: businessStageEnum("business_stage")
@@ -221,12 +230,20 @@ export const workspacePolicy = t.pgTable(
 )
 
 export const WorkspaceSchema = createSelectSchema(workspace)
-export const WorkspaceCreateSchema = createInsertSchema(workspace)
-export const WorkspaceUpdateSchema = createUpdateSchema(workspace).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
+export const WorkspaceCreateSchema = createInsertSchema(workspace).extend({
+  countryCode: countryCodeSchema,
+  currencyCode: currencyCodeSchema,
 })
+export const WorkspaceUpdateSchema = createUpdateSchema(workspace)
+  .omit({
+    id: true,
+    createdAt: true,
+    updatedAt: true,
+  })
+  .extend({
+    countryCode: countryCodeSchema,
+    currencyCode: currencyCodeSchema,
+  })
 export const BusinessEntitySchema = createSelectSchema(businessEntity)
 export const WorkspacePolicySchema = createSelectSchema(workspacePolicy)
 

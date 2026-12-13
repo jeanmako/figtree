@@ -83,9 +83,15 @@ export const countryList = Object.values(countriesByCode).sort((a, b) =>
 
 // Zod schemas
 
-export const countryCodeSchema = z.enum(countryCodes, {
-  error: "Please select a country",
-})
+export const countryCodeSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .pipe(
+    z.enum(countryCodes, {
+      error: "Please select a country",
+    })
+  )
 
 export function getCountries(): CountryInfo[] {
   return countryList

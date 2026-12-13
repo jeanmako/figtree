@@ -24,7 +24,7 @@ import {
   updateWorkspaceWithOrgSchema,
 } from "../validators"
 import { CurrencyCode } from "@figtree/location/currencies"
-import { CountryOrRegionCode } from "@figtree/location/countries"
+import { CountryCode } from "@figtree/location/countries"
 
 export const BusinessStage = businessStageEnum.enumValues
 export type Stage = (typeof BusinessStage)[number]
@@ -95,7 +95,7 @@ export type WorkspaceGeneralSettings = {
   address: AddressType | null
   regional: {
     currencyCode: CurrencyCode
-    countryCode: CountryOrRegionCode
+    countryCode: CountryCode
     timezone: string
     fiscalYearStartMonth: number | null
   }
