@@ -3,9 +3,7 @@ import { RemasteredModal } from "@figtree/ui/components/remastered-modal"
 import { useSettingsModal } from "@/modules/settings/hooks/create-modal-param"
 import { Button } from "@figtree/ui/components/button"
 
-type Props = {}
-
-export const BusinessDetailsModal = (props: Props) => {
+export const BusinessDetailsModal = () => {
   const { key, close } = useSettingsModal()
   return (
     <RemasteredModal

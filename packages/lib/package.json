@@ -3,10 +3,6 @@
   "version": "0.1.0",
   "description": "",
   "type": "module",
-  "scripts": {
-    "lint": "eslint . --ext .ts,.js,.tsx,.jsx",
-    "lint:fix": "eslint . --ext .ts,.js,.tsx,.jsx --fix"
-  },
   "dependencies": {
     "@figtree/shared": "workspace:*",
     "@upstash/ratelimit": "^2.0.8",

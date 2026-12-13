@@ -27,19 +27,19 @@ type LinkProps = {
 function Link({ href, external, children, ...props }: LinkProps) {
   const Component = React.useContext(LinkContext)
 
-  return (
-    <Component
-      href={href}
-      {...props}
-      {...(external
+  return React.createElement(
+    Component,
+    {
+      href,
+      ...props,
+      ...(external
         ? {
             target: "_blank",
             rel: "noopener noreferrer",
           }
-        : {})}
-    >
-      {children}
-    </Component>
+        : {}),
+    },
+    children
   )
 }
 

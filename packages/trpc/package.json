@@ -4,16 +4,20 @@
   "private": true,
   "description": "The tRPC package for Figtree. It includes the server and client setup.",
   "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
   "dependencies": {
     "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
     "@figtree/lib": "workspace:*",
-    "@figtree/utils": "workspace:*",
     "@figtree/location": "workspace:*",
-    "@figtree/shared": "workspace:*",
     "@figtree/modules": "workspace:*",
-    "@trpc/server": "catalog:",
+    "@figtree/shared": "workspace:*",
+    "@figtree/utils": "workspace:*",
     "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
     "@trpc/tanstack-react-query": "catalog:",
     "better-auth": "catalog:",
     "superjson": "^2.2.6",
@@ -25,8 +29,9 @@
   "devDependencies": {
     "@figtree/eslint-config": "workspace:*",
     "@figtree/typescript-config": "workspace:*",
-    "@types/node": "catalog:",
     "@tanstack/react-query": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
     "typescript": "catalog:"
   },
   "exports": {

@@ -22,11 +22,11 @@
     "@figtree/modules": "workspace:*",
     "@figtree/shared": "workspace:*",
     "@figtree/trpc": "workspace:*",
+    "@trpc/server": "catalog:",
     "better-auth": "catalog:",
     "fastify": "catalog:",
     "fastify-plugin": "^5.1.0",
     "fastify-type-provider-zod": "^6.1.0",
-    "@trpc/server": "catalog:",
     "tsx": "catalog:",
     "zod": "catalog:"
   },
@@ -36,6 +36,7 @@
     "@types/node": "catalog:",
     "dotenv": "^17.4.2",
     "dotenv-cli": "^11.0.0",
+    "eslint": "catalog:",
     "typescript": "catalog:"
   }
 }

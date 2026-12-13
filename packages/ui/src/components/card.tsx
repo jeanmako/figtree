@@ -189,7 +189,6 @@ export function CardTitle({
 
 export function CardDescription({
   className,
-  render,
   tone = "quiet",
   ...props
 }: useRender.ComponentProps<"span"> & {

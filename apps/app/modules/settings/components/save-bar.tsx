@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { CircleAlertIcon } from "lucide-react"
 import { Button } from "@figtree/ui/components/button"
 
 import { useSaveBarActions, useSaveBarState } from "../hooks/save-bar-context"

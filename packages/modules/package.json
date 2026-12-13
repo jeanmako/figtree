@@ -4,13 +4,17 @@
   "private": true,
   "type": "module",
   "description": "Shared modules for Figtree",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
   "dependencies": {
     "@figtree/auth": "workspace:*",
     "@figtree/db": "workspace:*",
     "@figtree/lib": "workspace:*",
+    "@figtree/location": "workspace:*",
     "@figtree/shared": "workspace:*",
     "@figtree/utils": "workspace:*",
-    "@figtree/location": "workspace:*",
     "@sindresorhus/slugify": "catalog:",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",
@@ -21,6 +25,7 @@
     "@figtree/eslint-config": "workspace:^",
     "@figtree/typescript-config": "workspace:*",
     "@types/node": "catalog:",
+    "eslint": "catalog:",
     "typescript": "catalog:"
   },
   "exports": {

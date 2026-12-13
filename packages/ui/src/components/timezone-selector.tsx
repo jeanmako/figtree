@@ -1,7 +1,5 @@
 "use client"
 
-import * as React from "react"
-
 import { getTimezones, type Timezone } from "@figtree/location/timezones"
 
 import {
@@ -16,9 +14,7 @@ import {
 } from "@figtree/ui/components/combobox"
 
 import { Button } from "@figtree/ui/components/button"
-
 import { Icons } from "@figtree/ui/components/icons"
-
 import { cn } from "@figtree/ui/lib/utils"
 
 type Props = {
@@ -53,20 +49,6 @@ export function TimezoneSelector({
   emptyMessage = "No timezone found.",
 }: Props) {
   const timezones = getTimezones()
-
-  const [currentBrowserTimezone, setCurrentBrowserTimezone] =
-    React.useState<Timezone | null>(null)
-
-  React.useEffect(() => {
-    try {
-      const browserTimezone = Intl.DateTimeFormat().resolvedOptions()
-        .timeZone as Timezone
-
-      setCurrentBrowserTimezone(browserTimezone)
-    } catch (error) {
-      console.warn("Failed to detect browser timezone:", error)
-    }
-  }, [])
 
   const items = timezones.map((timezone) => ({
     value: timezone.tzCode,
@@ -119,20 +101,11 @@ export function TimezoneSelector({
         <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
 
         <ComboboxList>
-          {(item) => {
-            const isBrowserTimezone = item.value === currentBrowserTimezone
-
-            return (
-              <ComboboxItem key={item.value} value={item}>
-                {item.timezone.name}
-
-                {/* {isBrowserTimezone && (
-                    <span className="text-tiny text-quiet">Local</span>
-                  )}
-                </div> */}
-              </ComboboxItem>
-            )
-          }}
+          {(item) => (
+            <ComboboxItem key={item.value} value={item}>
+              {item.timezone.name}
+            </ComboboxItem>
+          )}
         </ComboboxList>
       </ComboboxPopup>
     </Combobox>
