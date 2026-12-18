@@ -57,8 +57,9 @@ export const IdPrefixes = {
   changeOrder: "co_",
 
   // Support
+  person: "per_",
+  client: "cli_",
   contact: "con_",
-  company: "com_",
   service: "svc_",
   addon: "adn_",
   loginAttempt: "lat_", // For the lockout table we just built!
