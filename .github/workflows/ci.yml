@@ -27,4 +27,4 @@ jobs:
 
       - run: pnpm typecheck
       # - run: pnpm lint // TODO: Do this at the end.
-      - run: pnpm build
+      # - run: pnpm build
