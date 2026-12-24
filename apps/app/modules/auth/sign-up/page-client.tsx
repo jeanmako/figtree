@@ -133,7 +133,7 @@ const SignUpFlow = () => {
           </div> */}
         </div>
         <div className="py-1.5 pr-1.5">
-          <div className="h-full w-full rounded-lg bg-blue-700"></div>
+          <div className="h-full w-full rounded-lg bg-tertiary"></div>
         </div>
       </CardContent>
     </Card>

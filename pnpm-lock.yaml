@@ -200,6 +200,9 @@ catalogs:
     fastify:
       specifier: 5.12.7
       version: 5.12.7
+    libphonenumber-js:
+      specifier: 1.13.19
+      version: 1.13.19
     react:
       specifier: 19.3.0
       version: 19.3.0
@@ -614,6 +617,9 @@ importers:
       drizzle-orm:
         specifier: 'catalog:'
         version: 0.45.4(@types/pg@8.23.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(pg@8.23.1)
+      libphonenumber-js:
+        specifier: 'catalog:'
+        version: 1.13.19
       unique-username-generator:
         specifier: ^1.5.1
         version: 1.5.1
@@ -645,12 +651,6 @@ importers:
       '@t3-oss/env-core':
         specifier: ^0.13.11
         version: 0.13.11(typescript@6.0.3)(zod@4.6.7)
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-      libphonenumber-js:
-        specifier: ^1.13.12
-        version: 1.13.12
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -764,8 +764,8 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       libphonenumber-js:
-        specifier: ^1.13.18
-        version: 1.13.18
+        specifier: 'catalog:'
+        version: 1.13.19
       lucide-react:
         specifier: ^1.41.0
         version: 1.41.0(react@19.3.0)
@@ -3105,9 +3105,6 @@ packages:
       supports-color:
         optional: true
 
-  decimal.js@10.6.0:
-    resolution: {integrity: sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==}
-
   dedent@1.7.2:
     resolution: {integrity: sha512-WzMx3mW98SN+zn3hgemf4OzdmyNhhhKz5Ay0pUfQiMQ3e1g+xmTJWp/pKdwKVXhdSkAEGIIzqeuWrL3mV/AXbA==}
     peerDependencies:
@@ -4085,11 +4082,8 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  libphonenumber-js@1.13.12:
-    resolution: {integrity: sha512-uLVeV1c9OTk6qkdqnj+mpMD+ZdnZ0szVyWu58HwMmpwkHA1gCEkyjd3veZQXDnuw9KEwSRjcc9B1pS9XKIN1fA==}
-
-  libphonenumber-js@1.13.18:
-    resolution: {integrity: sha512-2Llz3WJHYERXg0S23G9oSK2FX2eVDwjJlNiCaujI7CPedP44tFfChBv6f63hzuHQJnkIXoMOxQZ0M+XmEKjc3Q==}
+  libphonenumber-js@1.13.19:
+    resolution: {integrity: sha512-8M4x3urCocM+QsOy5jX4GQkWFBMCBQEw9GUO8ydnWmeiZhRV9cRLFAnDR/dkwEnlJWNGfe8sBL2/xaAiOf4yNw==}
 
   light-my-request@6.6.0:
     resolution: {integrity: sha512-CHYbu8RtboSIoVsHZ6Ye4cj4Aw/yg2oAFimlF7mNvfDV192LR7nDiKtSIfCuLT7KokPSTn/9kfVLm5OGN0A28A==}
@@ -7287,8 +7281,6 @@ snapshots:
     optionalDependencies:
       supports-color: 7.2.0
 
-  decimal.js@10.6.0: {}
-
   dedent@1.7.2: {}
 
   deep-is@0.1.4: {}
@@ -8344,9 +8336,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  libphonenumber-js@1.13.12: {}
-
-  libphonenumber-js@1.13.18: {}
+  libphonenumber-js@1.13.19: {}
 
   light-my-request@6.6.0:
     dependencies:

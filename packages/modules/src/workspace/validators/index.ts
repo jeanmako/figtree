@@ -10,12 +10,10 @@ import {
 import { countryCodeSchema } from "@figtree/location/countries"
 import { currencyCodeSchema } from "@figtree/location/currencies"
 import {
-  emailField,
+  emailSchema,
   httpsUrl,
   optionalHttpsUrl,
-  optionalText,
   slugSchema,
-  text,
 } from "../../shared/validators"
 import { MAX_SLUG_LENGTH } from "@figtree/lib/slugs"
 
@@ -114,23 +112,8 @@ export const resolveSlugInputSchema = z.strictObject({
 })
 
 export const changeWorkspaceContactDetailsSchema = z.strictObject({
-  contactEmail: emailField,
+  contactEmail: emailSchema,
   phone: z.string().trim().max(20).nullable(),
-})
-
-/**
- * TODO: Later move to a schema that can filter countries that require state/province, and postal code.
- * To filter through the countries registry.
- * Details saved inside the Address_requirements.txt file.
- */
-
-export const addressSchema = z.strictObject({
-  address1: text(200),
-  address2: optionalText(200),
-  city: text(100),
-  province: optionalText(100),
-  postalCode: optionalText(20),
-  countryCode: countryCodeSchema,
 })
 
 export type CreateWorkspaceInput = z.infer<typeof createWorkspaceInputSchema>
