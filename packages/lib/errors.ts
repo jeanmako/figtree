@@ -26,21 +26,26 @@ export const ErrorCode = z.enum(
 export class FigtreeApiError extends Error {
   public readonly code: ErrorCodeKey
   public readonly statusCode: ErrorStatusCode
+  // FigtreeApiError gains client-safe details
+  public readonly details?: Record<string, unknown>
 
   constructor({
     code,
     message,
     cause,
+    details,
   }: {
     code: ErrorCodeKey
     message: string
     cause?: unknown
+    details?: Record<string, unknown>
   }) {
     super(message, { cause })
 
     this.name = "FigtreeApiError"
     this.code = code
     this.statusCode = ErrorCodes[code]
+    this.details = details // goes to the client: never put internals or secrets in it
 
     Object.setPrototypeOf(this, new.target.prototype)
   }

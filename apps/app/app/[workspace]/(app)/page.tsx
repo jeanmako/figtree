@@ -337,8 +337,6 @@ function FigtreeSetupGuideInner({
           </SetupGuideSections>
         </SetupGuideContent>
       </SetupGuide>
-      <CountrySelector name="countryCode" onValueChange={() => {}} />
-      <PhoneInput />
     </Page>
   )
 }

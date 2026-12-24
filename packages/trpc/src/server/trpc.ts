@@ -53,6 +53,7 @@ export const t = initTRPC.context<Context>().create({
         // Our code for every expected failure, so clients branch on one field.
         // (`data.code` is already tRPC's own, hence the distinct name.)
         apiCode: apiError?.code ?? (zodError ? ("bad_request" as const) : null),
+        apiDetails: apiError?.details ?? null,
       },
     }
   },

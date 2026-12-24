@@ -16,6 +16,7 @@
     "@figtree/shared": "workspace:*",
     "@figtree/utils": "workspace:*",
     "@sindresorhus/slugify": "catalog:",
+    "libphonenumber-js": "catalog:",
     "better-auth": "catalog:",
     "drizzle-orm": "catalog:",
     "unique-username-generator": "^1.5.1",

@@ -6,17 +6,41 @@ import {
   MIN_SLUG_LENGTH,
   MAX_SLUG_LENGTH,
 } from "@figtree/lib/slugs"
+import { countryCodeSchema } from "@figtree/location/countries"
+import parsePhoneNumberFromString from "libphonenumber-js"
+
+export const emptyToUndefined = (v: string | undefined) =>
+  v === "" ? undefined : v
+export const emptyToNull = (v: string | null) => (v === "" ? null : v)
 
 export const httpsUrl = z.httpUrl()
 export const optionalHttpsUrl = z.preprocess(
-  (v: string | undefined) => (v === "" ? undefined : v),
+  emptyToUndefined,
   httpsUrl.optional()
 )
 
-export const emailField = z
+export const emailSchema = z
   .string()
   .trim()
+  .toLowerCase()
+  .max(254)
   .pipe(z.email({ error: "Enter a valid email address" }))
+
+// Stored as E.164. Requires the country code ("+90 ..."): there is no workspace default here.
+export const phoneSchema = z
+  .string()
+  .trim()
+  .transform((value, ctx) => {
+    const parsed = parsePhoneNumberFromString(value)
+    if (!parsed?.isValid()) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Enter a valid phone number including the country code",
+      })
+      return z.NEVER
+    }
+    return parsed.number
+  })
 
 export const slugSchema = z
   .string()
@@ -43,7 +67,19 @@ export const text = (max: number) =>
   z.string().trim().min(1, "This field is required").max(max)
 
 export const optionalText = (max: number) =>
-  z.preprocess(
-    (v: string | undefined) => (v === "" ? undefined : v),
-    text(max).optional()
-  )
+  z.preprocess(emptyToUndefined, text(max).optional())
+
+/**
+ * TODO: Later move to a schema that can filter countries that require state/province, and postal code.
+ * To filter through the countries registry.
+ * Details saved inside the Address_requirements.txt file.
+ */
+
+export const addressSchema = z.strictObject({
+  address1: text(200),
+  address2: optionalText(200),
+  city: text(100),
+  province: optionalText(100),
+  postalCode: optionalText(20),
+  countryCode: countryCodeSchema,
+})
