@@ -13,10 +13,8 @@ import {
 } from "@figtree/db/schemas"
 import { MaskedField } from "../../shared/types"
 import { createWorkspaceOutputSchema } from "../validators/outputs"
-import {
-  addressSchema,
-  changeWorkspaceContactDetailsSchema,
-} from "../validators/index"
+import { addressSchema } from "../../shared/validators"
+import { changeWorkspaceContactDetailsSchema } from "../validators/index"
 import {
   changeCurrencyInputSchema,
   changeSlugInputSchema,

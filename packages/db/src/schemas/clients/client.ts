@@ -15,30 +15,36 @@ import {
   type AddressType,
 } from "../workspaces/models/workspace"
 
+/**
+ * Rules that apply: X-D13, M1.1-D03, M1.2-D04 (docs/decisions.md).
+ */
+
 export const clientTypeEnum = t.pgEnum("client_types", [
   "individual",
-  "organization",
+  "company",
 ])
 
 /**
  * A party: the counterparty of commitments. The ONLY table other resources
- * reference (M1.2-D17). Never deleted, only archived (D11). Type is immutable (D07).
+ * reference. Never deleted, only archived (X-D13). Type is immutable.
  */
+
 export const client = t.pgTable(
   "clients",
   {
     id: idColumn(IdPrefixes.client).notNull(),
-    workspaceId: workspaceIdColumn(), // restrict: clients outlive their workspace's commitments
+    workspaceId: workspaceIdColumn(), // restrict: clients outlive their workspace's commitments (X-D13)
     type: clientTypeEnum("type").notNull(),
     // the person's name, or the organization's. For an individual it is a
-    // denormalized copy of the person's name, synced by the service (M1.3-D15)
+    // union of the person's first name and last name, synced by the service (M1.3-D15)
     name: t.text("name").notNull(),
     note: t.text("note"), // internal only, never in any client-facing view
     clientSince: t.date("client_since", { mode: "string" }), // when the relationship began, if before Figtree
     address: t.jsonb("address").$type<AddressType>(), // party address, snapshotted into commitments
+    website: t.text("website"),
     createdBy: foreignKeyColumn("created_by").references(() => member.id, {
       onDelete: "set null",
-    }), // audit only (M1.1-D02)
+    }), // audit only
     archivedAt: timestampColumn("archived_at"),
     createdAt: timestampColumn("created_at").defaultNow().notNull(),
     updatedAt: timestampColumn("updated_at")
@@ -56,63 +62,64 @@ export const client = t.pgTable(
   ]
 )
 
-/** Individual contact detail. The client IS the person: no company contact record exists (D08). */
-export const contact = t.pgTable(
-  "contacts",
+/** Individual detail. The client IS the person: no contact record exists. */
+export const clientIndividual = t.pgTable(
+  "client_individuals",
   {
     clientId: foreignKeyColumn("client_id").primaryKey(),
     workspaceId: workspaceIdColumn(),
     // repeated on purpose: pinned by CHECK, enforced by the composite FK below
     type: clientTypeEnum("type").notNull().default("individual"),
-    personId: foreignKeyColumn("person_id").notNull(),
+    personId: foreignKeyColumn("person_id").notNull(), // fitstName, lastName, email, phone live there
   },
   (table) => [
     t
       .foreignKey({
-        name: "contacts_client_fk",
+        name: "client_individuals_client_fk",
         columns: [table.clientId, table.workspaceId, table.type],
         foreignColumns: [client.id, client.workspaceId, client.type],
       })
       .onDelete("cascade"),
     t
       .foreignKey({
-        name: "contacts_person_fk",
+        name: "client_individuals_person_fk",
         columns: [table.personId, table.workspaceId],
         foreignColumns: [person.id, person.workspaceId],
       })
       .onDelete("restrict"), // a referenced person is never deleted
     // a person is the individual client at most once
-    t.unique("contacts_person_id_unique").on(table.personId),
-    t.check("contacts_type_check", sql`${table.type} = 'individual'`),
+    t.unique("client_individuals_person_id_unique").on(table.personId),
+    t.check("client_individuals_type_check", sql`${table.type} = 'individual'`),
   ]
 )
 
-/** Company detail: one contracting legal entity (D09). Contacts attach here only. */
-export const company = t.pgTable(
-  "companies",
+/** Company detail: one contracting legal entity. Contacts attach here only. */
+export const clientCompany = t.pgTable(
+  "client_companies",
   {
     clientId: foreignKeyColumn("client_id").primaryKey(),
     workspaceId: workspaceIdColumn(),
-    type: clientTypeEnum("type").notNull().default("organization"),
+    type: clientTypeEnum("type").notNull().default("company"),
     legalName: t.text("legal_name"), // as on the signed SOW, if different from name
-    // default recipient, never authority (M1.3-D04, D17). Must be one of THIS
+    // default recipient, never authority (M1.3-D04). Must be one of THIS
     // company's active contacts; the service guarantees "active".
     mainContactId: foreignKeyColumn("main_contact_id"),
   },
+  // The explicit return type breaks the type-inference loop with client_contacts
   (table): t.PgTableExtraConfigValue[] => [
     t
       .foreignKey({
-        name: "companies_client_fk",
+        name: "client_companies_client_fk",
         columns: [table.clientId, table.workspaceId, table.type],
         foreignColumns: [client.id, client.workspaceId, client.type],
       })
       .onDelete("cascade"),
-    // the main contact belongs to this company and workspace (NULL = none set).
+    // The main contact belongs to this company and workspace (NULL = none set).
     // NO ACTION, not restrict: deleting the client removes this row and its
     // contacts in one statement, and the check runs at the end of it.
     t
       .foreignKey({
-        name: "companies_main_contact_fk",
+        name: "client_companies_main_contact_fk",
         columns: [table.mainContactId, table.workspaceId, table.clientId],
         foreignColumns: [
           companyContact.id,
@@ -121,17 +128,17 @@ export const company = t.pgTable(
         ],
       })
       .onDelete("no action"),
-    // target for contacts' composite FK
+    // target for client_contacts' composite FK
     t
-      .unique("companies_client_id_workspace_id_unique")
+      .unique("client_companies_client_id_workspace_id_unique")
       .on(table.clientId, table.workspaceId),
-    t.check("companies_type_check", sql`${table.type} = 'organization'`),
+    t.check("client_companies_type_check", sql`${table.type} = 'company'`),
   ]
 )
 
 export const ClientSchema = createSelectSchema(client)
-export const ContactSchema = createSelectSchema(contact)
-export const CompanySchema = createSelectSchema(company)
+export const ClientIndividualSchema = createSelectSchema(clientIndividual)
+export const ClientCompanySchema = createSelectSchema(clientCompany)
 
 export type ClientType = (typeof clientTypeEnum.enumValues)[number]
 export type ClientRow = ReturnType<typeof ClientSchema.parse>
