@@ -7,11 +7,14 @@ import {
   MAX_SLUG_LENGTH,
 } from "@figtree/lib/slugs"
 import { countryCodeSchema } from "@figtree/location/countries"
+<<<<<<< Updated upstream
 import parsePhoneNumberFromString from "libphonenumber-js"
 
 export const emptyToUndefined = (v: string | undefined) =>
   v === "" ? undefined : v
 export const emptyToNull = (v: string | null) => (v === "" ? null : v)
+=======
+>>>>>>> Stashed changes
 
 export const httpsUrl = z.httpUrl()
 export const optionalHttpsUrl = z.preprocess(
@@ -67,7 +70,14 @@ export const text = (max: number) =>
   z.string().trim().min(1, "This field is required").max(max)
 
 export const optionalText = (max: number) =>
+<<<<<<< Updated upstream
   z.preprocess(emptyToUndefined, text(max).optional())
+=======
+  z.preprocess(
+    (v: string | undefined) => (v === "" ? undefined : v),
+    text(max).optional()
+  )
+>>>>>>> Stashed changes
 
 /**
  * TODO: Later move to a schema that can filter countries that require state/province, and postal code.
