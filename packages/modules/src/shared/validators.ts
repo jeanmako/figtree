@@ -68,6 +68,7 @@ export const text = (max: number) =>
 
 export const optionalText = (max: number) =>
   z.preprocess(emptyToUndefined, text(max).optional())
+  z.preprocess(emptyToUndefined, text(max).optional())
 
 /**
  * TODO: Later move to a schema that can filter countries that require state/province, and postal code.
