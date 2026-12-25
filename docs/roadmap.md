@@ -37,24 +37,18 @@ Every milestone and sub-milestone will have the following structure.
 
 ### **Decision governance**
 
-I propose three statuses:
+I propose four statuses:
 
-| Status   | Meaning                                                          |
-| -------- | ---------------------------------------------------------------- |
-| Accepted | Settled decision. Implement accordingly.                         |
-| Proposed | My recommendation, awaiting your review and acceptance.          |
-| Deferred | Deliberately postponed; not a blocker for the current milestone. |
-| Superseded | Replaced by a later decision that names it. Added once decisions moved to `decisions.md`. |
+| Status     | Meaning                                                          |
+| ---------- | ---------------------------------------------------------------- |
+| Accepted   | Settled decision. Implement accordingly.                         |
+| Proposed   | My recommendation, awaiting your review and acceptance.          |
+| Deferred   | Deliberately postponed; not a blocker for the current milestone. |
+| Superseded | Replaced by a later decision that names it.                      |
 
 We will not reopen an accepted decision simply because another implementation approach is interesting. We revisit it only if implementation reveals a concrete contradiction, significant technical constraint, or material product problem.
 
-We should also distinguish between:
-
-- **Product decisions:** Already settled by the product specification and Decision Register.
-- **Implementation decisions:** Decisions we make while translating the specification into working software.
-- **Technical decisions:** Choices about data representation, transactions, APIs, component boundaries and so on.
-
-The implementation register supplements the product Decision Register; it does not replace it.
+A decision is a rule that forms a cornerstone of Figtree or a reason for restraint inside it: breaking it would break a product promise, not just require a refactor. Design choices, field lists, naming, constraints and how a module works are not decisions. They live in the schema, the tests, module READMEs and PR descriptions. Most sub-milestones have no decision of their own, and the decision tables below for Milestones 2 to 7 should be filtered the same way when each sub-milestone is reviewed. The implementation register ([`decisions.md`](decisions.md)) supplements the product Decision Register in `product-spec.md`; it does not replace it.
 
 # **2. Figtree implementation roadmap**
 
@@ -90,13 +84,13 @@ Foundation
 
 **Decisions register**
 
-Tracked in [`decisions.md`](decisions.md), section M1.1.
+Decision: M1.1-D03, in [`decisions.md`](decisions.md).
 
 #### **1.2 — Client management**
 
 **Goal:** Allow a workspace to identify the external party with whom it enters into commitments.
 
-**Approach:** Introduce a workspace-owned Client resource. A client is either an individual or a company (M1.2-D17); the specification defines no client types, so this split is a Figtree decision. Keep the initial information set practical: identity, address, and the person or company details a commitment needs.
+**Approach:** Introduce a workspace-owned Client resource. A client is either an individual or a company; the specification defines no client types, so this split is a design choice made here. Keep the initial information set practical: identity, address, and the person or company details a commitment needs.
 
 **Reasoning:** A client is a reusable relationship. It should not be duplicated every time a new commitment is created. At the same time, a client record should not become a container for the actual terms of a commitment.
 
@@ -104,13 +98,13 @@ Tracked in [`decisions.md`](decisions.md), section M1.1.
 
 **Decisions register**
 
-Tracked in [`decisions.md`](decisions.md), section M1.2.
+Decision: M1.2-D04, in [`decisions.md`](decisions.md).
 
 #### **1.3 — People and contacts**
 
 **Goal:** Represent the individuals involved in a client relationship and distinguish their roles from their authority.
 
-**Approach:** Introduce people (one record per human) and contacts (a person's membership in a company client). Commitment participants and their roles are introduced with the commitment in 2.1, because they need a commitment to reference (M1.3-D06, D07).
+**Approach:** Introduce people (one record per human) and contacts (a person's membership in a company client). Commitment participants and their roles are introduced with the commitment in 2.1, because they need a commitment to reference.
 
 **Reasoning:** The person who communicates a request may not be the person authorized to approve a commercial change. A reusable contact record and a commitment-specific role solve different problems.
 
@@ -118,7 +112,7 @@ Tracked in [`decisions.md`](decisions.md), section M1.2.
 
 **Decisions register**
 
-Tracked in [`decisions.md`](decisions.md), section M1.3.
+Decision: M1.3-D04, in [`decisions.md`](decisions.md).
 
 **Milestone 1 exit condition**
 
@@ -153,7 +147,7 @@ Shopify's order snapshot principle is particularly relevant: a transaction must 
 
 **Goal:** Establish the Commitment as the central domain resource.
 
-**Approach:** Define its identity, workspace ownership, client relationship, participants, establishment state and lifecycle. Keep the commitment distinct from its baseline and its subsequent changes. Participants take the shape recorded in M1.3-D07.
+**Approach:** Define its identity, workspace ownership, client relationship, participants, establishment state and lifecycle. Keep the commitment distinct from its baseline and its subsequent changes. A participant is (commitment, client, optional contact, role): the contact is empty for an individual client and, when present, belongs to the commitment's client. A role is descriptive; authority is separate.
 
 **Reasoning:** The commitment is not merely a document or a collection of deliverables. It is the continuing record around which execution, requests and commercial decisions are organized.
 
@@ -844,6 +838,17 @@ Planned
 
 One important clarification: the Accepted entries in these registers reflect decisions already established in the product direction. The Proposed entries are implementation recommendations, not decisions I am claiming you have already approved.
 
-## **6. Current position**
+## **6. Open questions**
 
-Progress and the code that implements each decision are tracked in the implementation log at the end of [`decisions.md`](decisions.md).
+- **Business entity.** Multi-country entity types and identifiers, and the relationship with Stripe. To be settled
+  before commitments snapshot the provider's identity.
+- **Client access (Milestones 2 to 5).** Link recipients and verification, identity snapshots on approvals, revoking
+  access when a contact is archived, and how an individual client's authority is granted.
+
+## **7. Current position**
+
+| Sub-milestone                      | App repo PRs                                                | Status      |
+| ---------------------------------- | ----------------------------------------------------------- | ----------- |
+| 1.1 Workspace as business boundary | [#41](https://github.com/jeanmako/figtree/pull/41)          | complete    |
+| 1.2 Client management              | [#50](https://github.com/jeanmako/figtree/pull/50) (schema) | in progress |
+| 1.3 People and contacts            | [#50](https://github.com/jeanmako/figtree/pull/50) (schema) | in progress |
