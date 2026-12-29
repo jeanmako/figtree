@@ -3,90 +3,110 @@ import { clientTypeEnum } from "@figtree/db/schemas"
 import {
   addressSchema,
   emailSchema,
-  emptyToNull,
-  emptyToUndefined,
+  entityId,
+  isoDateNotFuture,
+  localeSchema,
   phoneSchema,
-} from "../../shared/validators"
+  text,
+  websiteSchema,
+} from "../../shared/validators/primitives"
+import { addressed, patchOf } from "../../shared/validators/patch"
 
-const entityId = z.string().trim().min(1).max(64)
-const name = z.string().trim().min(1).max(160)
-const note = z.string().trim().max(5000)
+const note = text(5000)
 
-const clientSince = z.iso
-  .date()
-  .refine(
-    (d) => d <= new Date().toISOString().slice(0, 10),
-    "Can't be in the future"
-  )
-
-const newPersonShape = {
-  name,
-  email: z.preprocess(emptyToUndefined, emailSchema.optional()),
-  phone: z.preprocess(emptyToUndefined, phoneSchema.optional()),
+const personFields = {
+  firstName: text(80),
+  lastName: text(80).optional(),
+  email: emailSchema.optional(),
+  phone: phoneSchema.optional(),
+  locale: localeSchema.optional(),
 }
-export const newPersonInput = z.strictObject(newPersonShape)
 
-/** Link an existing person, or create a new one (the email-exists conflict tells the UI to switch to link). */
-export const personSourceInput = z.discriminatedUnion("mode", [
+export const newPersonSchema = z.strictObject(personFields)
+
+/** Link an existing person, or create one. An email-exists conflict tells the UI to switch to link. */
+export const personSourceSchema = z.discriminatedUnion("mode", [
   z.strictObject({ mode: z.literal("link"), personId: entityId }),
-  z.strictObject({ mode: z.literal("new"), ...newPersonShape }),
+  z.strictObject({ mode: z.literal("new"), ...personFields }),
 ])
 
-export const updatePersonInput = z.strictObject({
-  id: entityId,
-  patch: z
-    .strictObject({
-      name,
-      email: z.preprocess(emptyToNull, emailSchema.nullable()), // null clears
-      phone: z.preprocess(emptyToNull, phoneSchema.nullable()),
-    })
-    .partial()
-    .refine((v) => Object.keys(v).length > 0, "Nothing to update"),
+export const personPatch = patchOf({
+  firstName: text(80),
+  lastName: text(80).nullable(),
+  email: emailSchema.nullable(),
+  phone: phoneSchema.nullable(),
+  locale: localeSchema.nullable(),
 })
+export const personUpdateSchema = addressed(personPatch)
 
-export const personIdInput = z.strictObject({ id: entityId })
-export const searchPeopleInput = z.strictObject({
+export const personIdSchema = z.strictObject({ id: entityId })
+
+export const peopleSearchSchema = z.strictObject({
   q: z.string().trim().min(1).max(100),
   limit: z.number().int().min(1).max(25).default(10),
 })
 
 const clientDetails = {
-  note: z.preprocess(emptyToUndefined, note.optional()),
-  clientSince: z.preprocess(emptyToUndefined, clientSince.optional()),
-  address: addressSchema.optional(),
+  note: note.nullable(),
+  website: websiteSchema.nullable(),
+  clientSince: isoDateNotFuture.nullable(),
+  address: addressSchema.nullable(),
 }
 
-export const createIndividualClientInput = z.strictObject({
-  person: personSourceInput,
-  ...clientDetails,
-})
-export const createCompanyClientInput = z.strictObject({
-  name,
-  legalName: z.preprocess(emptyToUndefined, name.optional()),
+/** An individual's `name` is derived from the person (first + last), so it is not an input here. */
+export const individualClientCreateSchema = z.strictObject({
+  person: personSourceSchema,
   ...clientDetails,
 })
 
-/** `type` is deliberately absent: it is immutable, and the strict object rejects it. */
-export const updateClientInput = z.strictObject({
-  id: entityId,
-  patch: z
-    .strictObject({
-      name,
-      legalName: z.preprocess(emptyToNull, name.nullable()),
-      note: z.preprocess(emptyToNull, note.nullable()),
-      clientSince: z.preprocess(emptyToNull, clientSince.nullable()),
-      address: addressSchema.nullable(),
-    })
-    .partial()
-    .refine((v) => Object.keys(v).length > 0, "Nothing to update"),
+export const companyClientCreateSchema = z.strictObject({
+  name: text(160),
+  legalName: text(160).optional(),
+  ...clientDetails,
 })
 
-export const clientIdInput = z.strictObject({ id: entityId })
+/**
+ * `type` is deliberately absent (immutable): the strict object rejects it.
+ * `name` and `legalName` are company-only. The service rejects them for individuals,
+ * whose name comes from the person record.
+ */
+export const clientPatch = patchOf({
+  name: text(160),
+  legalName: text(160).nullable(),
+  note: note.nullable(),
+  website: websiteSchema.nullable(),
+  clientSince: isoDateNotFuture.nullable(),
+  address: addressSchema.nullable(),
+})
+export const clientUpdateSchema = addressed(clientPatch)
 
-export const listClientsInput = z.strictObject({
-  q: z.string().trim().max(100).optional(),
+export const clientIdSchema = z.strictObject({ id: entityId })
+
+export const clientsListSchema = z.strictObject({
+  q: z.string().trim().max(100).optional(), // "" is allowed and treated as no search by the service
   type: z.enum(clientTypeEnum.enumValues).optional(),
   archived: z.enum(["active", "archived", "all"]).default("active"),
   page: z.number().int().min(1).default(1),
   pageSize: z.number().int().min(1).max(100).default(25),
+})
+
+// `isMainContact` is an INSTRUCTION, not a stored column: the service turns it into a
+// change of companies.main_contact_id. On read it is derived from that pointer.
+export const companyContactAddSchema = z.strictObject({
+  clientId: entityId,
+  person: personSourceSchema,
+  title: text(120).optional(),
+  isMainContact: z.boolean().optional(), // omitted: the first active contact becomes main
+})
+
+export const companyContactPatch = patchOf({
+  title: text(120).nullable(),
+  isMainContact: z.boolean(), // true = make main, false = stop being main (no-op for a non-main contact)
+})
+export const updateContactSchema = addressed(companyContactPatch)
+
+export const contactIdSchema = z.strictObject({ id: entityId })
+export const companyContactsListSchema = z.strictObject({
+  clientId: entityId,
+  includeArchived: z.boolean().default(false),
 })

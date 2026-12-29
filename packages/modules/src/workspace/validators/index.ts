@@ -11,10 +11,9 @@ import { countryCodeSchema } from "@figtree/location/countries"
 import { currencyCodeSchema } from "@figtree/location/currencies"
 import {
   emailSchema,
-  httpsUrl,
-  optionalHttpsUrl,
   slugSchema,
-} from "../../shared/validators"
+  websiteSchema,
+} from "../../shared/validators/primitives"
 import { MAX_SLUG_LENGTH } from "@figtree/lib/slugs"
 
 function isValidTimeZone(tz: string) {
@@ -68,7 +67,7 @@ export const updateWorkspaceWithOrgSchema = WorkspaceUpdateSchema.omit({
 })
   .extend({
     name: z.string().trim().min(3).max(48),
-    logo: httpsUrl.nullish(),
+    logo: websiteSchema.nullish(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to update")
@@ -78,14 +77,14 @@ export const updateWorkspaceProfileSchema = z
     // Better Auth organization
     name: z.string().trim().min(3).max(48),
     // our workspace table
-    website: httpsUrl.nullish(),
+    website: websiteSchema.nullish(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to update")
 
 const fields = {
   name: z.string().trim().min(2, "Enter at least 2 characters").max(80),
-  website: optionalHttpsUrl,
+  website: websiteSchema.optional(),
   timezone: z.string().refine(isValidTimeZone, "Choose a valid time zone"),
   fiscalYearStartMonth: z.number().int().min(1).max(12),
   /**
