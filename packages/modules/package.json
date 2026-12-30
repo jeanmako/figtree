@@ -33,6 +33,8 @@
     "./workspace/types": "./src/workspace/types/index.ts",
     "./workspace/validators": "./src/workspace/validators/index.ts",
     ".": "./src/index.ts",
-    "./shared/types": "./src/shared/types.ts"
+    "./shared/types": "./src/shared/types.ts",
+    "./clients/types": "./src/clients/types/index.ts",
+    "./clients/validators": "./src/clients/validators/index.ts"
   }
 }
