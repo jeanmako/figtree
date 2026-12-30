@@ -16,10 +16,10 @@ const note = text(5000)
 
 const personFields = {
   firstName: text(80),
-  lastName: text(80).optional(),
-  email: emailSchema.optional(),
-  phone: phoneSchema.optional(),
-  locale: localeSchema.optional(),
+  lastName: text(80).nullable(),
+  email: emailSchema.nullable(),
+  phone: phoneSchema.nullable(),
+  locale: localeSchema.nullable(),
 }
 
 export const newPersonSchema = z.strictObject(personFields)
@@ -52,6 +52,8 @@ const clientDetails = {
   clientSince: isoDateNotFuture.nullable(),
   address: addressSchema.nullable(),
 }
+
+export const clientDetailsSchema = z.strictObject(clientDetails) // used only for its type
 
 /** An individual's `name` is derived from the person (first + last), so it is not an input here. */
 export const individualClientCreateSchema = z.strictObject({
@@ -103,10 +105,10 @@ export const companyContactPatch = patchOf({
   title: text(120).nullable(),
   isMainContact: z.boolean(), // true = make main, false = stop being main (no-op for a non-main contact)
 })
-export const updateContactSchema = addressed(companyContactPatch)
+export const companyContactUpdateSchema = addressed(companyContactPatch)
 
-export const contactIdSchema = z.strictObject({ id: entityId })
+export const companyContactIdSchema = z.strictObject({ id: entityId })
 export const companyContactsListSchema = z.strictObject({
   clientId: entityId,
-  includeArchived: z.boolean().default(false),
+  archived: z.enum(["active", "archived", "all"]).default("active"),
 })
