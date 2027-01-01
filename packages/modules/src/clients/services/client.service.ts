@@ -11,13 +11,14 @@ import {
 } from "../errors"
 import type {
   Client,
-  ClientPage,
   ClientPatch,
   CompanyClientCreateInput,
   IndividualClientCreateInput,
   ClientsListInput,
+  ClientListItem,
 } from "../types"
 import type { PersonService } from "./person.service"
+import { Page, toPage } from "../../shared/validators/list"
 
 type Deps = { db: Database; person: Pick<PersonService, "createInTx"> } // a narrow port, not the whole service
 
@@ -46,20 +47,20 @@ export function createClientService({ db, person }: Deps) {
     async list(
       actor: WorkspaceActor,
       input: ClientsListInput
-    ): Promise<ClientPage> {
+    ): Promise<Page<ClientListItem>> {
       const { items, total } = await createRepos(db).clients.list(
         actor.workspaceId,
         {
-          q: input.q || undefined,
-          type: input.type,
+          q: input.q,
           archived: input.archived,
+          sort: input.sort,
+          filter: input.filter,
           limit: input.pageSize,
           offset: (input.page - 1) * input.pageSize,
         }
       )
-      return { items, total, page: input.page, pageSize: input.pageSize }
+      return toPage(items, total, input.page, input.pageSize)
     },
-
     async createIndividual(
       actor: WorkspaceActor,
       input: IndividualClientCreateInput

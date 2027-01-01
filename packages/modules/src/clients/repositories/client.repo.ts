@@ -17,16 +17,19 @@ import {
   clientIndividual,
   person,
 } from "@figtree/db/schemas"
-import type { ClientType } from "@figtree/db/schemas"
 import type { Executor } from "@figtree/db"
 import { escapeLike } from "../../shared/sql"
 import type {
   Client,
   ClientBasePatch,
   ClientListItem,
+  ClientListQuery,
+  ClientSortKey,
   NewClientBase,
 } from "../types"
 import { toPersonSummary } from "./person.repo"
+import { clientFilterFields } from "../validators"
+import { compileFilter, FilterColumns } from "../../shared/sql/filter"
 
 // Subtype joins. Every one is tied to the base row's workspace, so a join can't cross tenants.
 const individualOn = and(
@@ -42,13 +45,19 @@ const companyOn = and(
   eq(clientCompany.workspaceId, client.workspaceId)
 )
 
-export type ClientListFilters = {
-  q?: string
-  type?: ClientType
-  archived: "active" | "archived" | "all"
-  limit: number
-  offset: number
-}
+// The registry (validators) and the columns (here) are tied together: a filter field with no column won't compile
+const filterColumns = {
+  name: client.name,
+  type: client.type,
+  email: person.email,
+  clientSince: client.clientSince,
+} satisfies Record<keyof typeof clientFilterFields, FilterColumns[string]>
+
+const sortExpressions = {
+  name: sql`lower(${client.name})`,
+  clientSince: sql`${client.clientSince}`,
+  createdAt: client.createdAt,
+} satisfies Record<ClientSortKey, SQL | typeof client.createdAt>
 
 const detailColumns = {
   id: client.id,
@@ -119,11 +128,11 @@ function toClient(row: DetailRow): Client {
   }
 }
 
-function listWhere(workspaceId: string, f: ClientListFilters): SQL | undefined {
+function listWhere(workspaceId: string, f: ClientListQuery): SQL | undefined {
   const pattern = f.q ? `%${escapeLike(f.q)}%` : null
   return and(
+    // The tenant boundary is ANDed OUTSIDE the user-supplied filter tree, so an `or` group can't widen it
     eq(client.workspaceId, workspaceId),
-    f.type ? eq(client.type, f.type) : undefined,
     f.archived === "active"
       ? isNull(client.archivedAt)
       : f.archived === "archived"
@@ -131,7 +140,8 @@ function listWhere(workspaceId: string, f: ClientListFilters): SQL | undefined {
         : undefined,
     pattern
       ? or(ilike(client.name, pattern), ilike(person.email, pattern))
-      : undefined
+      : undefined,
+    f.filter ? compileFilter(f.filter, filterColumns) : undefined
   )
 }
 
@@ -149,9 +159,10 @@ export function createClientRepo(db: Executor) {
 
     async list(
       workspaceId: string,
-      f: ClientListFilters
+      f: ClientListQuery
     ): Promise<{ items: ClientListItem[]; total: number }> {
       const where = listWhere(workspaceId, f)
+      const expr = sortExpressions[f.sort.key]
 
       const [items, [totals]] = await Promise.all([
         db
@@ -165,41 +176,21 @@ export function createClientRepo(db: Executor) {
             phone: person.phone,
           })
           .from(client)
-          .leftJoin(
-            clientIndividual,
-            and(
-              eq(clientIndividual.clientId, client.id),
-              eq(clientIndividual.workspaceId, client.workspaceId)
-            )
-          )
-          .leftJoin(
-            person,
-            and(
-              eq(person.id, clientIndividual.personId),
-              eq(person.workspaceId, client.workspaceId)
-            )
-          )
+          .leftJoin(clientIndividual, individualOn)
+          .leftJoin(person, personOn)
           .where(where)
-          .orderBy(asc(sql`lower(${client.name})`), asc(client.id))
+          // NULLS LAST in both directions, then id: a total order, so pages never overlap or skip rows
+          .orderBy(
+            sql`${expr} ${sql.raw(f.sort.dir)} NULLS LAST`,
+            asc(client.id)
+          ) // dir is a validated enum
           .limit(f.limit)
           .offset(f.offset),
         db
           .select({ total: count() })
           .from(client)
-          .leftJoin(
-            clientIndividual,
-            and(
-              eq(clientIndividual.clientId, client.id),
-              eq(clientIndividual.workspaceId, client.workspaceId)
-            )
-          )
-          .leftJoin(
-            person,
-            and(
-              eq(person.id, clientIndividual.personId),
-              eq(person.workspaceId, client.workspaceId)
-            )
-          )
+          .leftJoin(clientIndividual, individualOn)
+          .leftJoin(person, personOn)
           .where(where),
       ])
       return { items, total: totals?.total ?? 0 }

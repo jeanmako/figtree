@@ -23,6 +23,17 @@ export type CompanyContactsListInput = z.output<
   typeof v.companyContactsListSchema
 >
 
+export const CLIENT_SORT_KEYS = ["name", "clientSince", "createdAt"] as const
+export type ClientSortKey = (typeof CLIENT_SORT_KEYS)[number]
+
+export const TEXT_OPS = [
+  "is",
+  "is_not",
+  "contains",
+  "not_contains",
+  "starts_with",
+] as const
+
 /** The stored columns. */
 export type PersonRecord = {
   id: string
@@ -71,13 +82,6 @@ export type ClientListItem = Pick<
   phone: string | null
 }
 
-export type ClientPage = {
-  items: ClientListItem[]
-  total: number
-  page: number
-  pageSize: number
-}
-
 /** The membership row. */
 export type CompanyContact = {
   id: string
@@ -98,6 +102,13 @@ export type NewClientBase = ClientDetailsInput & {
   createdBy: string
 }
 export type ClientBasePatch = Omit<ClientPatch, "legalName"> // legalName lives on the company row
+export type ClientListQuery = Pick<
+  ClientsListInput,
+  "q" | "archived" | "sort" | "filter"
+> & {
+  limit: number
+  offset: number
+}
 export type NewCompanyContact = Pick<
   CompanyContact,
   "clientId" | "personId" | "title"
