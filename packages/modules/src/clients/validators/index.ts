@@ -11,6 +11,14 @@ import {
   websiteSchema,
 } from "../../shared/validators/primitives"
 import { addressed, patchOf } from "../../shared/validators/patch"
+import { CLIENT_SORT_KEYS, TEXT_OPS } from "../types"
+import {
+  archivedShape,
+  pageShape,
+  searchShape,
+  sortOf,
+} from "../../shared/validators/list"
+import { filterOf, FilterRegistry } from "../../shared/validators/filter"
 
 const note = text(5000)
 
@@ -84,12 +92,28 @@ export const clientUpdateSchema = addressed(clientPatch)
 
 export const clientIdSchema = z.strictObject({ id: entityId })
 
+export const clientFilterFields = {
+  name: { ops: TEXT_OPS, value: text(160) },
+  type: {
+    ops: ["is", "is_not", "in", "not_in"],
+    value: z.enum(clientTypeEnum.enumValues),
+  },
+  email: {
+    ops: [...TEXT_OPS, "is_set", "is_not_set"], // individuals only: companies have no email here
+    value: z.string().trim().toLowerCase().min(1).max(254), // not emailSchema: "contains" needs partial values
+  },
+  clientSince: {
+    ops: ["is", "gt", "gte", "lt", "lte", "between", "is_set", "is_not_set"],
+    value: z.iso.date(), // not isoDateNotFuture: filtering by a future date is harmless
+  },
+} satisfies FilterRegistry
+
 export const clientsListSchema = z.strictObject({
-  q: z.string().trim().max(100).optional(), // "" is allowed and treated as no search by the service
-  type: z.enum(clientTypeEnum.enumValues).optional(),
-  archived: z.enum(["active", "archived", "all"]).default("active"),
-  page: z.number().int().min(1).default(1),
-  pageSize: z.number().int().min(1).max(100).default(25),
+  ...searchShape,
+  ...archivedShape,
+  ...pageShape,
+  sort: sortOf(CLIENT_SORT_KEYS, { key: "name", dir: "asc" }),
+  filter: filterOf(clientFilterFields).optional(),
 })
 
 // `isMainContact` is an INSTRUCTION, not a stored column: the service turns it into a
